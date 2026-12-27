@@ -1,0 +1,777 @@
+"use strict";
+
+import powerbi from "powerbi-visuals-api";
+import { FormattingSettingsService } from "powerbi-visuals-utils-formattingmodel";
+import "./../style/visual.less";
+
+import VisualConstructorOptions = powerbi.extensibility.visual.VisualConstructorOptions;
+import VisualUpdateOptions = powerbi.extensibility.visual.VisualUpdateOptions;
+import IVisual = powerbi.extensibility.visual.IVisual;
+import IVisualHost = powerbi.extensibility.visual.IVisualHost;
+import IVisualEventService = powerbi.extensibility.IVisualEventService;
+import ISelectionManager = powerbi.extensibility.ISelectionManager;
+import VisualTooltipDataItem = powerbi.extensibility.VisualTooltipDataItem;
+
+import { VisualFormattingSettingsModel } from "./settings";
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+const ARC_CX = 120;
+const ARC_CY = 112;
+const ARC_R = 76;
+const START_DEG = 160;
+const SWEEP_DEG = 220;
+
+interface ColorPair {
+    dot: string;
+    arc: string;
+    text: string;
+    badgeBg: string;
+}
+
+type Band = "bad" | "okay" | "good";
+
+function clamp(val: number, min: number, max: number): number {
+    return Math.min(max, Math.max(min, val));
+}
+
+function formatNumberLocale(val: number, locale: string, minFrac: number, maxFrac: number, useGrouping: boolean): string {
+    try {
+        return new Intl.NumberFormat(locale || undefined, {
+            minimumFractionDigits: minFrac,
+            maximumFractionDigits: maxFrac,
+            useGrouping
+        }).format(val);
+    } catch {
+        return val.toFixed(maxFrac);
+    }
+}
+
+function formatWithDax(val: number, formatString: string | undefined, locale: string): string | null {
+    if (!formatString) {
+        return null;
+    }
+    const sections = formatString.split(";");
+    const activeSection = val < 0 && sections[1]
+        ? sections[1]
+        : (val === 0 && sections[2] ? sections[2] : sections[0]);
+    const clean = activeSection.replace(/"[^"]*"/g, "");
+    const isPercent = clean.includes("%");
+    const scaled = isPercent ? val * 100 : val;
+    const useGrouping = clean.includes(",");
+    const forcePlus = val > 0 && clean.trimStart().startsWith("+");
+
+    const decMatch = clean.match(/\.([0#]+)/);
+    let minFrac = 0;
+    let maxFrac = 0;
+    if (decMatch) {
+        const fracSpec = decMatch[1];
+        maxFrac = fracSpec.length;
+        minFrac = (fracSpec.match(/0/g) || []).length;
+    }
+
+    const formatted = formatNumberLocale(
+        val < 0 && sections[1] ? Math.abs(scaled) : scaled,
+        locale,
+        minFrac,
+        maxFrac,
+        useGrouping
+    );
+    const signPrefix = val < 0 && sections[1] && clean.includes("-") ? "-" : (forcePlus ? "+" : "");
+    return `${signPrefix}${formatted}${isPercent ? "%" : ""}`;
+}
+
+function ptDeg(deg: number): [number, number] {
+    const rad = (deg * Math.PI) / 180;
+    return [ARC_CX + ARC_R * Math.cos(rad), ARC_CY + ARC_R * Math.sin(rad)];
+}
+
+function arcDeg(d1: number, d2: number): string {
+    const [x1, y1] = ptDeg(d1);
+    const [x2, y2] = ptDeg(d2);
+    const largeArc = d2 - d1 > 180 ? 1 : 0;
+    return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${ARC_R} ${ARC_R} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+}
+
+function normalizeHex(input: string | undefined, fallback: string): string {
+    if (!input) {
+        return fallback;
+    }
+    const trimmed = input.trim();
+    if (/^#[0-9a-fA-F]{6}$/.test(trimmed)) {
+        return trimmed;
+    }
+    if (/^#[0-9a-fA-F]{3}$/.test(trimmed)) {
+        return `#${trimmed[1]}${trimmed[1]}${trimmed[2]}${trimmed[2]}${trimmed[3]}${trimmed[3]}`;
+    }
+    return fallback;
+}
+
+function hexToRgb(hex: string): [number, number, number] {
+    const n = parseInt(hex.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+function rgbToHex(r: number, g: number, b: number): string {
+    const toHex = (v: number) => Math.round(clamp(v, 0, 255)).toString(16).padStart(2, "0");
+    return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+}
+
+function rgbToHsl(r: number, g: number, b: number): [number, number, number] {
+    const rn = r / 255;
+    const gn = g / 255;
+    const bn = b / 255;
+    const max = Math.max(rn, gn, bn);
+    const min = Math.min(rn, gn, bn);
+    let h = 0;
+    let s = 0;
+    const l = (max + min) / 2;
+
+    if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        if (max === rn) {
+            h = ((gn - bn) / d + (gn < bn ? 6 : 0)) / 6;
+        } else if (max === gn) {
+            h = ((bn - rn) / d + 2) / 6;
+        } else {
+            h = ((rn - gn) / d + 4) / 6;
+        }
+    }
+    return [h * 360, s, l];
+}
+
+function hslToRgb(h: number, s: number, l: number): [number, number, number] {
+    const hn = (((h % 360) + 360) % 360) / 360;
+    if (s === 0) {
+        const v = Math.round(l * 255);
+        return [v, v, v];
+    }
+    const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+    const p = 2 * l - q;
+    const hue2rgb = (tIn: number): number => {
+        let t = tIn;
+        if (t < 0) { t += 1; }
+        if (t > 1) { t -= 1; }
+        if (t < 1 / 6) { return p + (q - p) * 6 * t; }
+        if (t < 1 / 2) { return q; }
+        if (t < 2 / 3) { return p + (q - p) * (2 / 3 - t) * 6; }
+        return p;
+    };
+    return [
+        hue2rgb(hn + 1 / 3) * 255,
+        hue2rgb(hn) * 255,
+        hue2rgb(hn - 1 / 3) * 255
+    ];
+}
+
+function relLuminance([r, g, b]: [number, number, number]): number {
+    const f = (c: number) => {
+        const cn = c / 255;
+        return cn <= 0.03928 ? cn / 12.92 : Math.pow((cn + 0.055) / 1.055, 2.4);
+    };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+}
+
+function contrastRatio(a: [number, number, number], b: [number, number, number]): number {
+    const l1 = relLuminance(a);
+    const l2 = relLuminance(b);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+}
+
+function blendRgba(fg: [number, number, number], alpha: number, bg: [number, number, number]): [number, number, number] {
+    return [
+        fg[0] * alpha + bg[0] * (1 - alpha),
+        fg[1] * alpha + bg[1] * (1 - alpha),
+        fg[2] * alpha + bg[2] * (1 - alpha)
+    ];
+}
+
+function buildColorPair(baseHex: string, isDark: boolean): ColorPair {
+    const rgb = hexToRgb(baseHex);
+    const [h, s] = rgbToHsl(rgb[0], rgb[1], rgb[2]);
+    const surfaceRgb: [number, number, number] = isDark ? [28, 32, 43] : [255, 255, 255];
+    const badgeAlpha = isDark ? 0.22 : 0.16;
+    const badgeComposite = blendRgba(rgb, badgeAlpha, surfaceRgb);
+
+    const arcSat = s < 0.08 ? s : clamp(s, 0.42, 0.74);
+    const arcLight = isDark ? 0.34 : 0.84;
+    const arcRgb = hslToRgb(h, arcSat, arcLight);
+
+    const targetContrast = 4.8;
+    const textSat = s < 0.08 ? s : clamp(s, 0.38, 0.78);
+    let lo = isDark ? 0.52 : 0.12;
+    let hi = isDark ? 0.94 : 0.58;
+    let bestRgb = hslToRgb(h, textSat, isDark ? 0.80 : 0.32);
+
+    for (let step = 0; step < 20; step++) {
+        const mid = (lo + hi) / 2;
+        const cand = hslToRgb(h, textSat, mid);
+        const minC = Math.min(contrastRatio(cand, surfaceRgb), contrastRatio(cand, badgeComposite));
+        if (minC >= targetContrast) {
+            bestRgb = cand;
+            if (isDark) {
+                hi = mid;
+            } else {
+                lo = mid;
+            }
+        } else {
+            if (isDark) {
+                lo = mid;
+            } else {
+                hi = mid;
+            }
+        }
+    }
+
+    return {
+        dot: baseHex,
+        arc: rgbToHex(arcRgb[0], arcRgb[1], arcRgb[2]),
+        text: rgbToHex(bestRgb[0], bestRgb[1], bestRgb[2]),
+        badgeBg: `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${badgeAlpha})`
+    };
+}
+
+function createSvgEl<K extends keyof SVGElementTagNameMap>(
+    tag: K,
+    attrs: Record<string, string>
+): SVGElementTagNameMap[K] {
+    const el = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+        el.setAttribute(k, v);
+    }
+    return el;
+}
+
+export class Visual implements IVisual {
+    private host: IVisualHost;
+    private events: IVisualEventService;
+    private selectionManager: ISelectionManager;
+    private root: HTMLDivElement;
+    private landingPageEl: HTMLDivElement;
+    private svg: SVGSVGElement;
+    private trackPath: SVGPathElement;
+    private activePath: SVGPathElement;
+    private minLabelEl: SVGTextElement;
+    private maxLabelEl: SVGTextElement;
+    private markerEl: SVGCircleElement;
+    private scoreTextEl: SVGTextElement;
+    private unitTextEl: SVGTextElement;
+    private badgeRectEl: SVGRectElement;
+    private badgeTextEl: SVGTextElement;
+
+    private tooltipItems: VisualTooltipDataItem[] = [];
+    private isLandingPageOn: boolean = false;
+    private formattingSettings: VisualFormattingSettingsModel;
+    private formattingSettingsService: FormattingSettingsService;
+
+    private readonly trackD: string = arcDeg(START_DEG, START_DEG + SWEEP_DEG);
+    private readonly ltrPills: Record<Band, string> = {
+        bad: arcDeg(160.0, 293.2),
+        okay: arcDeg(312.8, 337.2),
+        good: arcDeg(356.8, 380.0)
+    };
+
+    constructor(options: VisualConstructorOptions) {
+        this.host = options.host;
+        this.events = options.host.eventService;
+        this.selectionManager = options.host.createSelectionManager();
+        this.formattingSettingsService = new FormattingSettingsService();
+        this.formattingSettings = new VisualFormattingSettingsModel();
+
+        this.root = document.createElement("div");
+        this.root.className = "ltr-nps-gauge-root";
+        options.element.appendChild(this.root);
+
+        // Native Power BI right-click context menu
+        this.root.addEventListener("contextmenu", (event: MouseEvent) => {
+            event.preventDefault();
+            this.selectionManager.showContextMenu({}, {
+                x: event.clientX,
+                y: event.clientY
+            });
+        });
+
+        // Landing page (shown before any Score measure is bound)
+        this.landingPageEl = this.createLandingPage();
+        this.landingPageEl.style.display = "none";
+        this.root.appendChild(this.landingPageEl);
+
+        this.svg = createSvgEl("svg", {
+            viewBox: "0 0 240 168",
+            preserveAspectRatio: "xMidYMid meet",
+            role: "img",
+            tabindex: "0",
+            "aria-label": "LTR, NPS & Closed Loop Gauge"
+        });
+
+        // Native Power BI Tooltips (supports default & Report Page Tooltips)
+        this.svg.addEventListener("mouseover", (event: MouseEvent) => {
+            if (this.tooltipItems.length > 0) {
+                this.host.tooltipService.show({
+                    dataItems: this.tooltipItems,
+                    identities: [],
+                    coordinates: [event.clientX, event.clientY],
+                    isTouchEvent: false
+                });
+            }
+        });
+        this.svg.addEventListener("mousemove", (event: MouseEvent) => {
+            if (this.tooltipItems.length > 0) {
+                this.host.tooltipService.move({
+                    dataItems: this.tooltipItems,
+                    identities: [],
+                    coordinates: [event.clientX, event.clientY],
+                    isTouchEvent: false
+                });
+            }
+        });
+        this.svg.addEventListener("mouseout", () => {
+            this.host.tooltipService.hide({
+                immediately: true,
+                isTouchEvent: false
+            });
+        });
+
+        const defs = createSvgEl("defs", {});
+        const filter = createSvgEl("filter", {
+            id: "pbi-dot-shadow",
+            x: "-60%",
+            y: "-60%",
+            width: "220%",
+            height: "220%"
+        });
+        const dropShadow = createSvgEl("feDropShadow", {
+            dx: "0",
+            dy: "1.5",
+            stdDeviation: "1.8",
+            "flood-color": "#0F172A",
+            "flood-opacity": "0.22"
+        });
+        filter.appendChild(dropShadow);
+        defs.appendChild(filter);
+        this.svg.appendChild(defs);
+
+        this.trackPath = createSvgEl("path", {
+            d: this.trackD,
+            fill: "none",
+            stroke: "rgba(148,163,184,0.24)",
+            "stroke-width": "22",
+            "stroke-linecap": "round"
+        });
+        this.svg.appendChild(this.trackPath);
+
+        this.activePath = createSvgEl("path", {
+            d: "",
+            fill: "none",
+            "stroke-width": "22",
+            "stroke-linecap": "round"
+        });
+        this.svg.appendChild(this.activePath);
+
+        const [xMin] = ptDeg(START_DEG);
+        const [xMax] = ptDeg(START_DEG + SWEEP_DEG);
+
+        this.minLabelEl = createSvgEl("text", {
+            x: xMin.toFixed(2),
+            y: "163",
+            "text-anchor": "middle",
+            "font-size": "11",
+            "font-weight": "500"
+        });
+        this.minLabelEl.style.fontVariantNumeric = "tabular-nums";
+        this.svg.appendChild(this.minLabelEl);
+
+        this.maxLabelEl = createSvgEl("text", {
+            x: xMax.toFixed(2),
+            y: "163",
+            "text-anchor": "middle",
+            "font-size": "11",
+            "font-weight": "500"
+        });
+        this.maxLabelEl.style.fontVariantNumeric = "tabular-nums";
+        this.svg.appendChild(this.maxLabelEl);
+
+        this.markerEl = createSvgEl("circle", {
+            cx: "120",
+            cy: "36",
+            r: "6.6",
+            stroke: "#FFFFFF",
+            "stroke-width": "2.5",
+            filter: "url(#pbi-dot-shadow)"
+        });
+        this.svg.appendChild(this.markerEl);
+
+        this.scoreTextEl = createSvgEl("text", {
+            x: "120",
+            y: "112",
+            "text-anchor": "middle",
+            "font-size": "40",
+            "font-weight": "600",
+            "letter-spacing": "-0.02em"
+        });
+        this.scoreTextEl.style.fontVariantNumeric = "tabular-nums";
+        this.svg.appendChild(this.scoreTextEl);
+
+        this.unitTextEl = createSvgEl("text", {
+            x: "120",
+            y: "117",
+            "text-anchor": "middle",
+            "font-size": "12",
+            "font-weight": "500",
+            "fill-opacity": "0.78"
+        });
+        this.unitTextEl.textContent = "Days";
+        this.unitTextEl.style.display = "none";
+        this.svg.appendChild(this.unitTextEl);
+
+        this.badgeRectEl = createSvgEl("rect", {
+            x: "76",
+            y: "126",
+            width: "88",
+            height: "24",
+            rx: "12"
+        });
+        this.svg.appendChild(this.badgeRectEl);
+
+        this.badgeTextEl = createSvgEl("text", {
+            x: "120",
+            y: "142.5",
+            "text-anchor": "middle",
+            "font-size": "13",
+            "font-weight": "600"
+        });
+        this.svg.appendChild(this.badgeTextEl);
+
+        this.root.appendChild(this.svg);
+    }
+
+    private createLandingPage(): HTMLDivElement {
+        const container = document.createElement("div");
+        container.className = "landing-page";
+
+        const iconSvg = createSvgEl("svg", {
+            viewBox: "0 0 240 168",
+            width: "96",
+            height: "67",
+            "aria-hidden": "true"
+        });
+        iconSvg.appendChild(createSvgEl("path", {
+            d: this.trackD,
+            fill: "none",
+            stroke: "rgba(148,163,184,0.35)",
+            "stroke-width": "22",
+            "stroke-linecap": "round"
+        }));
+        iconSvg.appendChild(createSvgEl("path", {
+            d: this.ltrPills.good,
+            fill: "none",
+            stroke: "#B6E6CF",
+            "stroke-width": "22",
+            "stroke-linecap": "round"
+        }));
+        const [gx, gy] = ptDeg(358);
+        iconSvg.appendChild(createSvgEl("circle", {
+            cx: gx.toFixed(2),
+            cy: gy.toFixed(2),
+            r: "6.6",
+            fill: "#4EA680",
+            stroke: "#FFFFFF",
+            "stroke-width": "2.5"
+        }));
+        container.appendChild(iconSvg);
+
+        const title = document.createElement("div");
+        title.className = "landing-title";
+        title.textContent = "LTR, NPS & Closed Loop";
+        container.appendChild(title);
+
+        const hint = document.createElement("div");
+        hint.className = "landing-hint";
+        hint.textContent = "Drag a measure into the Score field, then choose a mode in Format visual.";
+        container.appendChild(hint);
+
+        return container;
+    }
+
+    private handleLandingPage(options: VisualUpdateOptions): boolean {
+        const hasBoundField = Boolean(
+            options.dataViews &&
+            options.dataViews[0] &&
+            options.dataViews[0].metadata &&
+            options.dataViews[0].metadata.columns &&
+            options.dataViews[0].metadata.columns.length > 0
+        );
+
+        if (!hasBoundField) {
+            if (!this.isLandingPageOn) {
+                this.isLandingPageOn = true;
+                this.svg.style.display = "none";
+                this.landingPageEl.style.display = "";
+                this.tooltipItems = [];
+            }
+            return true;
+        }
+
+        if (this.isLandingPageOn) {
+            this.isLandingPageOn = false;
+            this.landingPageEl.style.display = "none";
+            this.svg.style.display = "";
+        }
+        return false;
+    }
+
+    public update(options: VisualUpdateOptions): void {
+        this.events.renderingStarted(options);
+
+        try {
+            const dataView = options.dataViews && options.dataViews[0];
+            this.formattingSettings = this.formattingSettingsService.populateFormattingSettingsModel(
+                VisualFormattingSettingsModel,
+                dataView
+            );
+
+            const mode = String(this.formattingSettings.gaugeModeCard.mode.value?.value ?? "ltr");
+            const isNps = mode === "nps";
+            const isClosedLoop = mode === "closedLoop";
+            const isDark = String(this.formattingSettings.gaugeModeCard.surfaceTheme.value?.value ?? "light") === "dark";
+            const showScale = Boolean(this.formattingSettings.gaugeModeCard.showScaleLabels.value);
+            const showBadge = Boolean(this.formattingSettings.gaugeModeCard.showBadge.value);
+
+            this.root.classList.toggle("dark", isDark);
+
+            // Show only the threshold card for the active mode (LTR remains locked)
+            this.formattingSettings.npsThresholdsCard.visible = isNps;
+            this.formattingSettings.closedLoopCard.visible = isClosedLoop;
+
+            // Show onboarding landing page when no Score field is bound
+            if (this.handleLandingPage(options)) {
+                this.events.renderingFinished(options);
+                return;
+            }
+
+            // Closed loop min/max sanitized upfront so scale labels stay accurate even on BLANK()
+            const rawMinDays = this.formattingSettings.closedLoopCard.minDays.value ?? 0;
+            const rawMaxDays = this.formattingSettings.closedLoopCard.maxDays.value ?? 14;
+            const minDays = Math.max(0, Number.isFinite(rawMinDays) ? rawMinDays : 0);
+            const maxDays = Math.max(minDays + 1, Number.isFinite(rawMaxDays) ? rawMaxDays : 14);
+
+            // High-contrast accessibility support
+            const palette = this.host.colorPalette;
+            const isHighContrast = Boolean(palette.isHighContrast);
+
+            const goodHex = normalizeHex(this.formattingSettings.colorsCard.goodColor.value?.value, "#4EA680");
+            const okayHex = normalizeHex(this.formattingSettings.colorsCard.okayColor.value?.value, "#D69E36");
+            const badHex = normalizeHex(this.formattingSettings.colorsCard.badColor.value?.value, "#DF7A7A");
+
+            const scoreColumn = dataView?.metadata?.columns?.[0];
+            const measureDisplayName = scoreColumn?.displayName || "Score";
+            const formatString = scoreColumn?.format;
+            const rawVal = dataView?.single?.value;
+            const hasValue = typeof rawVal === "number" && Number.isFinite(rawVal);
+
+            // Scale labels
+            this.minLabelEl.textContent = isClosedLoop ? String(minDays) : (isNps ? "-100" : "0");
+            this.maxLabelEl.textContent = isClosedLoop ? String(maxDays) : (isNps ? "+100" : "10");
+            const scaleColor = isHighContrast
+                ? palette.foreground.value
+                : (isDark ? "#94A3B8" : "#8A94A6");
+            this.minLabelEl.setAttribute("fill", scaleColor);
+            this.maxLabelEl.setAttribute("fill", scaleColor);
+            this.minLabelEl.style.display = showScale ? "" : "none";
+            this.maxLabelEl.style.display = showScale ? "" : "none";
+
+            // Center score & unit positioning
+            this.scoreTextEl.setAttribute("y", isClosedLoop ? "101" : "112");
+            this.scoreTextEl.setAttribute("font-size", isClosedLoop ? "38" : "40");
+
+            this.trackPath.setAttribute(
+                "stroke",
+                isHighContrast ? palette.foreground.value : "rgba(148,163,184,0.24)"
+            );
+            this.trackPath.setAttribute("stroke-opacity", isHighContrast ? "0.25" : "1");
+
+            if (!hasValue) {
+                this.activePath.style.display = "none";
+                this.markerEl.style.display = "none";
+                this.scoreTextEl.textContent = "—";
+                this.scoreTextEl.setAttribute("fill", scaleColor);
+                this.unitTextEl.style.display = isClosedLoop ? "" : "none";
+                this.unitTextEl.setAttribute("fill", scaleColor);
+                this.badgeRectEl.style.display = showBadge ? "" : "none";
+                this.badgeTextEl.style.display = showBadge ? "" : "none";
+                this.badgeRectEl.setAttribute("x", "78");
+                this.badgeRectEl.setAttribute("width", "84");
+                this.badgeRectEl.setAttribute("fill", "rgba(148,163,184,0.16)");
+                this.badgeTextEl.textContent = "No data";
+                this.badgeTextEl.setAttribute("fill", scaleColor);
+                this.tooltipItems = [
+                    { displayName: measureDisplayName, value: "No data" }
+                ];
+                this.svg.setAttribute("aria-label", `${measureDisplayName}: No data`);
+                this.events.renderingFinished(options);
+                return;
+            }
+
+            const numericVal = rawVal as number;
+            const locale = this.host.locale || "en-US";
+            const daxFormatted = formatWithDax(numericVal, formatString, locale);
+
+            let band: Band;
+            let label: string;
+            let badgeW: number;
+            let scoreText: string;
+            let deg: number;
+            let pillD: string;
+            let targetRangeText: string;
+
+            if (isClosedLoop) {
+                const rawOnMax = this.formattingSettings.closedLoopCard.onTargetMax.value ?? 7;
+                const onMax = clamp(Number.isFinite(rawOnMax) ? rawOnMax : 7, minDays, maxDays);
+
+                const clamped = clamp(numericVal, minDays, maxDays);
+                const rounded = Math.round(clamped * 10) / 10;
+                scoreText = daxFormatted
+                    ?? (Number.isInteger(rounded)
+                        ? formatNumberLocale(rounded, locale, 0, 0, false)
+                        : formatNumberLocale(rounded, locale, 1, 1, false));
+
+                const daysToDeg = (v: number) => START_DEG + ((v - minDays) / (maxDays - minDays)) * SWEEP_DEG;
+                deg = daysToDeg(clamped);
+
+                if (clamped <= onMax) {
+                    band = "good";
+                    label = "On target";
+                    badgeW = 84;
+                    pillD = arcDeg(daysToDeg(minDays), daysToDeg(onMax));
+                    targetRangeText = `${minDays}–${onMax} Days`;
+                } else {
+                    band = "bad";
+                    label = "Off target";
+                    badgeW = 88;
+                    pillD = arcDeg(daysToDeg(onMax), daysToDeg(maxDays));
+                    targetRangeText = `> ${onMax} Days (max ${maxDays})`;
+                }
+            } else if (isNps) {
+                const offMax = clamp(Math.round(this.formattingSettings.npsThresholdsCard.offTargetMax.value ?? 18), -100, 98);
+                const onMax = clamp(Math.round(this.formattingSettings.npsThresholdsCard.onTargetMax.value ?? 29), offMax + 1, 99);
+
+                const clamped = clamp(numericVal, -100, 100);
+                const rounded = Math.round(clamped);
+                scoreText = daxFormatted
+                    ?? (rounded > 0 ? `+${rounded}` : String(rounded));
+
+                const npsToDeg = (v: number) => START_DEG + ((v + 100) / 200) * SWEEP_DEG;
+                deg = npsToDeg(clamped);
+
+                if (rounded <= offMax) {
+                    band = "bad";
+                    label = "Off target";
+                    badgeW = 88;
+                    pillD = arcDeg(npsToDeg(-100), npsToDeg(offMax));
+                    targetRangeText = `-100 to ${offMax > 0 ? `+${offMax}` : offMax}`;
+                } else if (rounded <= onMax) {
+                    band = "okay";
+                    label = "On target";
+                    badgeW = 84;
+                    pillD = arcDeg(npsToDeg(offMax + 1), npsToDeg(onMax));
+                    const start = offMax + 1;
+                    targetRangeText = `${start > 0 ? `+${start}` : start} to ${onMax > 0 ? `+${onMax}` : onMax}`;
+                } else {
+                    band = "good";
+                    label = "Above target";
+                    badgeW = 104;
+                    pillD = arcDeg(npsToDeg(onMax + 1), npsToDeg(100));
+                    const start = onMax + 1;
+                    targetRangeText = `${start > 0 ? `+${start}` : start} to +100`;
+                }
+            } else {
+                // LTR (0–10) with locked thresholds: 0–6 Detractor, 7–8 Passive, 9–10 Promoter
+                const clamped = clamp(numericVal, 0, 10);
+                const rounded = Math.round(clamped);
+                scoreText = daxFormatted ?? String(rounded);
+                deg = START_DEG + (clamped / 10) * SWEEP_DEG;
+
+                if (rounded <= 6) {
+                    band = "bad";
+                    label = "Detractor";
+                    badgeW = 88;
+                    targetRangeText = "0–6";
+                } else if (rounded <= 8) {
+                    band = "okay";
+                    label = "Passive";
+                    badgeW = 74;
+                    targetRangeText = "7–8";
+                } else {
+                    band = "good";
+                    label = "Promoter";
+                    badgeW = 86;
+                    targetRangeText = "9–10";
+                }
+                pillD = this.ltrPills[band];
+            }
+
+            const baseHex = band === "good" ? goodHex : band === "okay" ? okayHex : badHex;
+            const pair: ColorPair = isHighContrast
+                ? {
+                    dot: palette.foregroundSelected.value,
+                    arc: palette.foreground.value,
+                    text: palette.foreground.value,
+                    badgeBg: "transparent"
+                }
+                : buildColorPair(baseHex, isDark);
+
+            const [mx, my] = ptDeg(deg);
+
+            this.activePath.style.display = "";
+            this.activePath.setAttribute("d", pillD);
+            this.activePath.setAttribute("stroke", pair.arc);
+
+            this.markerEl.style.display = "";
+            this.markerEl.setAttribute("cx", mx.toFixed(2));
+            this.markerEl.setAttribute("cy", my.toFixed(2));
+            this.markerEl.setAttribute("fill", pair.dot);
+            this.markerEl.setAttribute("stroke", isHighContrast ? palette.background.value : "#FFFFFF");
+
+            this.scoreTextEl.textContent = scoreText;
+            this.scoreTextEl.setAttribute("fill", pair.text);
+
+            this.unitTextEl.style.display = isClosedLoop ? "" : "none";
+            this.unitTextEl.setAttribute("fill", pair.text);
+
+            const bx = (120 - badgeW / 2).toFixed(1);
+            this.badgeRectEl.style.display = showBadge ? "" : "none";
+            this.badgeTextEl.style.display = showBadge ? "" : "none";
+            this.badgeRectEl.setAttribute("x", bx);
+            this.badgeRectEl.setAttribute("width", String(badgeW));
+            this.badgeRectEl.setAttribute("fill", pair.badgeBg);
+            this.badgeRectEl.setAttribute("stroke", isHighContrast ? palette.foreground.value : "none");
+            this.badgeTextEl.textContent = label;
+            this.badgeTextEl.setAttribute("fill", pair.text);
+
+            const exactLocaleVal = formatNumberLocale(numericVal, locale, 0, 2, true);
+            const exactTooltipVal = daxFormatted
+                ?? (isClosedLoop ? `${exactLocaleVal} Days` : exactLocaleVal);
+
+            this.tooltipItems = [
+                { displayName: measureDisplayName, value: exactTooltipVal },
+                { displayName: "Status", value: label },
+                { displayName: "Range", value: targetRangeText }
+            ];
+
+            this.svg.setAttribute("aria-label", isClosedLoop
+                ? `${measureDisplayName}: ${scoreText} Days, ${label}`
+                : `${measureDisplayName}: ${scoreText}, ${label}`);
+
+            this.events.renderingFinished(options);
+        } catch (error) {
+            this.events.renderingFailed(options, String(error));
+        }
+    }
+
+    public getFormattingModel(): powerbi.visuals.FormattingModel {
+        const mode = String(this.formattingSettings.gaugeModeCard.mode.value?.value ?? "ltr");
+        this.formattingSettings.npsThresholdsCard.visible = mode === "nps";
+        this.formattingSettings.closedLoopCard.visible = mode === "closedLoop";
+        return this.formattingSettingsService.buildFormattingModel(this.formattingSettings);
+    }
+}

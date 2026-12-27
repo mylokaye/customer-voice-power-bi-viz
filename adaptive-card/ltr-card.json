@@ -1,0 +1,58 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "New LTR Score Response",
+      "weight": "Bolder",
+      "size": "Medium",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "${customerName} · ${submittedAt}",
+      "isSubtle": true,
+      "spacing": "None",
+      "size": "Small",
+      "wrap": true
+    },
+    {
+      "type": "Image",
+      "url": "https://YOUR_HOST_OR_CDN/adaptive-card/ltr-${score}.png",
+      "altText": "LTR score ${score} out of 10 (${category})",
+      "width": "240px",
+      "horizontalAlignment": "Center",
+      "spacing": "Medium"
+    },
+    {
+      "type": "TextBlock",
+      "text": "${comment}",
+      "wrap": true,
+      "spacing": "Medium",
+      "$when": "${comment != ''}"
+    },
+    {
+      "type": "FactSet",
+      "spacing": "Medium",
+      "facts": [
+        {
+          "title": "Score",
+          "value": "${score} / 10 (${category})"
+        },
+        {
+          "title": "Account",
+          "value": "${accountName}"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.OpenUrl",
+      "title": "View Response",
+      "url": "${responseUrl}"
+    }
+  ]
+}

@@ -1,0 +1,2049 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 168" width="240" height="168">
+  <defs>
+    <style>
+      @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 500 600;
+        src: url("data:font/woff2;base64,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") format("woff2");
+      }
+      text { font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .score { font-size: 40px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+      .badge-text { font-size: 13px; font-weight: 600; }
+      .scale { font-size: 11px; font-weight: 500; font-variant-numeric: tabular-nums; fill: #8A94A6; }
+      .tone-red { fill: #C65B5B; }
+      .tone-yellow { fill: #B07B1C; }
+      .tone-green { fill: #2F8260; }
+      @media (prefers-color-scheme: dark) {
+        .tone-red { fill: #F29494; }
+        .tone-yellow { fill: #F2C55C; }
+        .tone-green { fill: #6FD0A5; }
+        .scale { fill: #94A3B8; }
+      }
+    </style>
+    <filter id="dot-shadow" x="-60%" y="-60%" width="220%" height="220%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.8" flood-color="#0F172A" flood-opacity="0.22"/>
+    </filter>
+    <path id="track" d="M 48.58 137.99 A 76 76 0 1 1 191.42 137.99" fill="none" stroke="rgba(148,163,184,0.24)" stroke-width="22" stroke-linecap="round"/>
+    <path id="pill-off" d="M 48.58 137.99 A 76 76 0 0 1 145.74 40.49" fill="none" stroke="#F6C6C6" stroke-width="22" stroke-linecap="round"/>
+    <path id="pill-on" d="M 147.11 41.00 A 76 76 0 0 1 160.16 47.48" fill="none" stroke="#F8DF9D" stroke-width="22" stroke-linecap="round"/>
+    <path id="pill-above" d="M 161.39 48.26 A 76 76 0 0 1 191.42 137.99" fill="none" stroke="#B6E6CF" stroke-width="22" stroke-linecap="round"/>
+    <g id="scale-labels">
+      <text x="48.58" y="163" text-anchor="middle" class="scale">-100</text>
+      <text x="191.42" y="163" text-anchor="middle" class="scale">+100</text>
+    </g>
+  </defs>
+
+  <!-- Named views: reference via nps-score.svg#nps-100 through nps-score.svg#nps100 -->
+  <view id="nps-100" viewBox="0 0 240 168"/>
+  <view id="nps-99" viewBox="0 168 240 168"/>
+  <view id="nps-98" viewBox="0 336 240 168"/>
+  <view id="nps-97" viewBox="0 504 240 168"/>
+  <view id="nps-96" viewBox="0 672 240 168"/>
+  <view id="nps-95" viewBox="0 840 240 168"/>
+  <view id="nps-94" viewBox="0 1008 240 168"/>
+  <view id="nps-93" viewBox="0 1176 240 168"/>
+  <view id="nps-92" viewBox="0 1344 240 168"/>
+  <view id="nps-91" viewBox="0 1512 240 168"/>
+  <view id="nps-90" viewBox="0 1680 240 168"/>
+  <view id="nps-89" viewBox="0 1848 240 168"/>
+  <view id="nps-88" viewBox="0 2016 240 168"/>
+  <view id="nps-87" viewBox="0 2184 240 168"/>
+  <view id="nps-86" viewBox="0 2352 240 168"/>
+  <view id="nps-85" viewBox="0 2520 240 168"/>
+  <view id="nps-84" viewBox="0 2688 240 168"/>
+  <view id="nps-83" viewBox="0 2856 240 168"/>
+  <view id="nps-82" viewBox="0 3024 240 168"/>
+  <view id="nps-81" viewBox="0 3192 240 168"/>
+  <view id="nps-80" viewBox="0 3360 240 168"/>
+  <view id="nps-79" viewBox="0 3528 240 168"/>
+  <view id="nps-78" viewBox="0 3696 240 168"/>
+  <view id="nps-77" viewBox="0 3864 240 168"/>
+  <view id="nps-76" viewBox="0 4032 240 168"/>
+  <view id="nps-75" viewBox="0 4200 240 168"/>
+  <view id="nps-74" viewBox="0 4368 240 168"/>
+  <view id="nps-73" viewBox="0 4536 240 168"/>
+  <view id="nps-72" viewBox="0 4704 240 168"/>
+  <view id="nps-71" viewBox="0 4872 240 168"/>
+  <view id="nps-70" viewBox="0 5040 240 168"/>
+  <view id="nps-69" viewBox="0 5208 240 168"/>
+  <view id="nps-68" viewBox="0 5376 240 168"/>
+  <view id="nps-67" viewBox="0 5544 240 168"/>
+  <view id="nps-66" viewBox="0 5712 240 168"/>
+  <view id="nps-65" viewBox="0 5880 240 168"/>
+  <view id="nps-64" viewBox="0 6048 240 168"/>
+  <view id="nps-63" viewBox="0 6216 240 168"/>
+  <view id="nps-62" viewBox="0 6384 240 168"/>
+  <view id="nps-61" viewBox="0 6552 240 168"/>
+  <view id="nps-60" viewBox="0 6720 240 168"/>
+  <view id="nps-59" viewBox="0 6888 240 168"/>
+  <view id="nps-58" viewBox="0 7056 240 168"/>
+  <view id="nps-57" viewBox="0 7224 240 168"/>
+  <view id="nps-56" viewBox="0 7392 240 168"/>
+  <view id="nps-55" viewBox="0 7560 240 168"/>
+  <view id="nps-54" viewBox="0 7728 240 168"/>
+  <view id="nps-53" viewBox="0 7896 240 168"/>
+  <view id="nps-52" viewBox="0 8064 240 168"/>
+  <view id="nps-51" viewBox="0 8232 240 168"/>
+  <view id="nps-50" viewBox="0 8400 240 168"/>
+  <view id="nps-49" viewBox="0 8568 240 168"/>
+  <view id="nps-48" viewBox="0 8736 240 168"/>
+  <view id="nps-47" viewBox="0 8904 240 168"/>
+  <view id="nps-46" viewBox="0 9072 240 168"/>
+  <view id="nps-45" viewBox="0 9240 240 168"/>
+  <view id="nps-44" viewBox="0 9408 240 168"/>
+  <view id="nps-43" viewBox="0 9576 240 168"/>
+  <view id="nps-42" viewBox="0 9744 240 168"/>
+  <view id="nps-41" viewBox="0 9912 240 168"/>
+  <view id="nps-40" viewBox="0 10080 240 168"/>
+  <view id="nps-39" viewBox="0 10248 240 168"/>
+  <view id="nps-38" viewBox="0 10416 240 168"/>
+  <view id="nps-37" viewBox="0 10584 240 168"/>
+  <view id="nps-36" viewBox="0 10752 240 168"/>
+  <view id="nps-35" viewBox="0 10920 240 168"/>
+  <view id="nps-34" viewBox="0 11088 240 168"/>
+  <view id="nps-33" viewBox="0 11256 240 168"/>
+  <view id="nps-32" viewBox="0 11424 240 168"/>
+  <view id="nps-31" viewBox="0 11592 240 168"/>
+  <view id="nps-30" viewBox="0 11760 240 168"/>
+  <view id="nps-29" viewBox="0 11928 240 168"/>
+  <view id="nps-28" viewBox="0 12096 240 168"/>
+  <view id="nps-27" viewBox="0 12264 240 168"/>
+  <view id="nps-26" viewBox="0 12432 240 168"/>
+  <view id="nps-25" viewBox="0 12600 240 168"/>
+  <view id="nps-24" viewBox="0 12768 240 168"/>
+  <view id="nps-23" viewBox="0 12936 240 168"/>
+  <view id="nps-22" viewBox="0 13104 240 168"/>
+  <view id="nps-21" viewBox="0 13272 240 168"/>
+  <view id="nps-20" viewBox="0 13440 240 168"/>
+  <view id="nps-19" viewBox="0 13608 240 168"/>
+  <view id="nps-18" viewBox="0 13776 240 168"/>
+  <view id="nps-17" viewBox="0 13944 240 168"/>
+  <view id="nps-16" viewBox="0 14112 240 168"/>
+  <view id="nps-15" viewBox="0 14280 240 168"/>
+  <view id="nps-14" viewBox="0 14448 240 168"/>
+  <view id="nps-13" viewBox="0 14616 240 168"/>
+  <view id="nps-12" viewBox="0 14784 240 168"/>
+  <view id="nps-11" viewBox="0 14952 240 168"/>
+  <view id="nps-10" viewBox="0 15120 240 168"/>
+  <view id="nps-9" viewBox="0 15288 240 168"/>
+  <view id="nps-8" viewBox="0 15456 240 168"/>
+  <view id="nps-7" viewBox="0 15624 240 168"/>
+  <view id="nps-6" viewBox="0 15792 240 168"/>
+  <view id="nps-5" viewBox="0 15960 240 168"/>
+  <view id="nps-4" viewBox="0 16128 240 168"/>
+  <view id="nps-3" viewBox="0 16296 240 168"/>
+  <view id="nps-2" viewBox="0 16464 240 168"/>
+  <view id="nps-1" viewBox="0 16632 240 168"/>
+  <view id="nps0" viewBox="0 16800 240 168"/>
+  <view id="nps1" viewBox="0 16968 240 168"/>
+  <view id="nps2" viewBox="0 17136 240 168"/>
+  <view id="nps3" viewBox="0 17304 240 168"/>
+  <view id="nps4" viewBox="0 17472 240 168"/>
+  <view id="nps5" viewBox="0 17640 240 168"/>
+  <view id="nps6" viewBox="0 17808 240 168"/>
+  <view id="nps7" viewBox="0 17976 240 168"/>
+  <view id="nps8" viewBox="0 18144 240 168"/>
+  <view id="nps9" viewBox="0 18312 240 168"/>
+  <view id="nps10" viewBox="0 18480 240 168"/>
+  <view id="nps11" viewBox="0 18648 240 168"/>
+  <view id="nps12" viewBox="0 18816 240 168"/>
+  <view id="nps13" viewBox="0 18984 240 168"/>
+  <view id="nps14" viewBox="0 19152 240 168"/>
+  <view id="nps15" viewBox="0 19320 240 168"/>
+  <view id="nps16" viewBox="0 19488 240 168"/>
+  <view id="nps17" viewBox="0 19656 240 168"/>
+  <view id="nps18" viewBox="0 19824 240 168"/>
+  <view id="nps19" viewBox="0 19992 240 168"/>
+  <view id="nps20" viewBox="0 20160 240 168"/>
+  <view id="nps21" viewBox="0 20328 240 168"/>
+  <view id="nps22" viewBox="0 20496 240 168"/>
+  <view id="nps23" viewBox="0 20664 240 168"/>
+  <view id="nps24" viewBox="0 20832 240 168"/>
+  <view id="nps25" viewBox="0 21000 240 168"/>
+  <view id="nps26" viewBox="0 21168 240 168"/>
+  <view id="nps27" viewBox="0 21336 240 168"/>
+  <view id="nps28" viewBox="0 21504 240 168"/>
+  <view id="nps29" viewBox="0 21672 240 168"/>
+  <view id="nps30" viewBox="0 21840 240 168"/>
+  <view id="nps31" viewBox="0 22008 240 168"/>
+  <view id="nps32" viewBox="0 22176 240 168"/>
+  <view id="nps33" viewBox="0 22344 240 168"/>
+  <view id="nps34" viewBox="0 22512 240 168"/>
+  <view id="nps35" viewBox="0 22680 240 168"/>
+  <view id="nps36" viewBox="0 22848 240 168"/>
+  <view id="nps37" viewBox="0 23016 240 168"/>
+  <view id="nps38" viewBox="0 23184 240 168"/>
+  <view id="nps39" viewBox="0 23352 240 168"/>
+  <view id="nps40" viewBox="0 23520 240 168"/>
+  <view id="nps41" viewBox="0 23688 240 168"/>
+  <view id="nps42" viewBox="0 23856 240 168"/>
+  <view id="nps43" viewBox="0 24024 240 168"/>
+  <view id="nps44" viewBox="0 24192 240 168"/>
+  <view id="nps45" viewBox="0 24360 240 168"/>
+  <view id="nps46" viewBox="0 24528 240 168"/>
+  <view id="nps47" viewBox="0 24696 240 168"/>
+  <view id="nps48" viewBox="0 24864 240 168"/>
+  <view id="nps49" viewBox="0 25032 240 168"/>
+  <view id="nps50" viewBox="0 25200 240 168"/>
+  <view id="nps51" viewBox="0 25368 240 168"/>
+  <view id="nps52" viewBox="0 25536 240 168"/>
+  <view id="nps53" viewBox="0 25704 240 168"/>
+  <view id="nps54" viewBox="0 25872 240 168"/>
+  <view id="nps55" viewBox="0 26040 240 168"/>
+  <view id="nps56" viewBox="0 26208 240 168"/>
+  <view id="nps57" viewBox="0 26376 240 168"/>
+  <view id="nps58" viewBox="0 26544 240 168"/>
+  <view id="nps59" viewBox="0 26712 240 168"/>
+  <view id="nps60" viewBox="0 26880 240 168"/>
+  <view id="nps61" viewBox="0 27048 240 168"/>
+  <view id="nps62" viewBox="0 27216 240 168"/>
+  <view id="nps63" viewBox="0 27384 240 168"/>
+  <view id="nps64" viewBox="0 27552 240 168"/>
+  <view id="nps65" viewBox="0 27720 240 168"/>
+  <view id="nps66" viewBox="0 27888 240 168"/>
+  <view id="nps67" viewBox="0 28056 240 168"/>
+  <view id="nps68" viewBox="0 28224 240 168"/>
+  <view id="nps69" viewBox="0 28392 240 168"/>
+  <view id="nps70" viewBox="0 28560 240 168"/>
+  <view id="nps71" viewBox="0 28728 240 168"/>
+  <view id="nps72" viewBox="0 28896 240 168"/>
+  <view id="nps73" viewBox="0 29064 240 168"/>
+  <view id="nps74" viewBox="0 29232 240 168"/>
+  <view id="nps75" viewBox="0 29400 240 168"/>
+  <view id="nps76" viewBox="0 29568 240 168"/>
+  <view id="nps77" viewBox="0 29736 240 168"/>
+  <view id="nps78" viewBox="0 29904 240 168"/>
+  <view id="nps79" viewBox="0 30072 240 168"/>
+  <view id="nps80" viewBox="0 30240 240 168"/>
+  <view id="nps81" viewBox="0 30408 240 168"/>
+  <view id="nps82" viewBox="0 30576 240 168"/>
+  <view id="nps83" viewBox="0 30744 240 168"/>
+  <view id="nps84" viewBox="0 30912 240 168"/>
+  <view id="nps85" viewBox="0 31080 240 168"/>
+  <view id="nps86" viewBox="0 31248 240 168"/>
+  <view id="nps87" viewBox="0 31416 240 168"/>
+  <view id="nps88" viewBox="0 31584 240 168"/>
+  <view id="nps89" viewBox="0 31752 240 168"/>
+  <view id="nps90" viewBox="0 31920 240 168"/>
+  <view id="nps91" viewBox="0 32088 240 168"/>
+  <view id="nps92" viewBox="0 32256 240 168"/>
+  <view id="nps93" viewBox="0 32424 240 168"/>
+  <view id="nps94" viewBox="0 32592 240 168"/>
+  <view id="nps95" viewBox="0 32760 240 168"/>
+  <view id="nps96" viewBox="0 32928 240 168"/>
+  <view id="nps97" viewBox="0 33096 240 168"/>
+  <view id="nps98" viewBox="0 33264 240 168"/>
+  <view id="nps99" viewBox="0 33432 240 168"/>
+  <view id="nps100" viewBox="0 33600 240 168"/>
+
+  <g transform="translate(0,0)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="48.58" cy="137.99" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-100</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,168)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="48.10" cy="136.62" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-99</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,336)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="47.64" cy="135.23" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-98</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,504)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="47.21" cy="133.84" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-97</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,672)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="46.80" cy="132.44" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-96</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,840)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="46.42" cy="131.03" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-95</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,1008)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="46.07" cy="129.61" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-94</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,1176)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="45.74" cy="128.19" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-93</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,1344)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="45.45" cy="126.76" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-92</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,1512)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="45.18" cy="125.33" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-91</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,1680)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="44.94" cy="123.89" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-90</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,1848)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="44.72" cy="122.45" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-89</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,2016)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="44.53" cy="121.00" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-88</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,2184)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="44.38" cy="119.55" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-87</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,2352)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="44.24" cy="118.10" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-86</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,2520)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="44.14" cy="116.64" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-85</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,2688)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="44.07" cy="115.18" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-84</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,2856)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="44.02" cy="113.72" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-83</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,3024)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="44.00" cy="112.27" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-82</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,3192)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="44.01" cy="110.81" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-81</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,3360)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="44.05" cy="109.35" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-80</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,3528)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="44.11" cy="107.89" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-79</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,3696)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="44.20" cy="106.43" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-78</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,3864)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="44.32" cy="104.98" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-77</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,4032)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="44.47" cy="103.53" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-76</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,4200)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="44.65" cy="102.08" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-75</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,4368)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="44.85" cy="100.64" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-74</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,4536)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="45.09" cy="99.19" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-73</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,4704)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="45.35" cy="97.76" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-72</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,4872)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="45.63" cy="96.33" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-71</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,5040)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="45.95" cy="94.90" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-70</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,5208)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="46.29" cy="93.49" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-69</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,5376)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="46.66" cy="92.07" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-68</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,5544)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="47.05" cy="90.67" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-67</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,5712)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="47.48" cy="89.27" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-66</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,5880)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="47.93" cy="87.88" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-65</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,6048)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="48.40" cy="86.51" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-64</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,6216)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="48.91" cy="85.14" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-63</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,6384)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="49.44" cy="83.78" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-62</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,6552)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="49.99" cy="82.43" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-61</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,6720)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="50.57" cy="81.09" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-60</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,6888)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="51.18" cy="79.76" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-59</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,7056)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="51.81" cy="78.45" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-58</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,7224)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="52.47" cy="77.14" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-57</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,7392)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="53.15" cy="75.85" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-56</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,7560)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="53.85" cy="74.58" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-55</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,7728)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="54.58" cy="73.31" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-54</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,7896)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="55.34" cy="72.06" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-53</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,8064)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="56.12" cy="70.83" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-52</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,8232)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="56.92" cy="69.61" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-51</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,8400)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="57.74" cy="68.41" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-50</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,8568)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="58.59" cy="67.22" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-49</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,8736)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="59.46" cy="66.05" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-48</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,8904)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="60.36" cy="64.90" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-47</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,9072)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="61.27" cy="63.76" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-46</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,9240)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="62.21" cy="62.64" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-45</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,9408)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="63.17" cy="61.54" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-44</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,9576)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="64.15" cy="60.46" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-43</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,9744)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="65.15" cy="59.40" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-42</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,9912)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="66.17" cy="58.35" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-41</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,10080)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="67.21" cy="57.33" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-40</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,10248)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="68.27" cy="56.33" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-39</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,10416)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="69.34" cy="55.34" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-38</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,10584)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="70.44" cy="54.38" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-37</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,10752)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="71.56" cy="53.44" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-36</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,10920)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="72.69" cy="52.52" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-35</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,11088)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="73.84" cy="51.62" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-34</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,11256)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="75.01" cy="50.75" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-33</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,11424)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="76.19" cy="49.90" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-32</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,11592)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="77.39" cy="49.07" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-31</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,11760)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="78.61" cy="48.26" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-30</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,11928)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="79.84" cy="47.48" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-29</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,12096)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="81.08" cy="46.72" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-28</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,12264)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="82.35" cy="45.98" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-27</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,12432)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="83.62" cy="45.27" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-26</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,12600)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="84.91" cy="44.59" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-25</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,12768)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="86.21" cy="43.93" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-24</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,12936)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="87.52" cy="43.29" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-23</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,13104)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="88.85" cy="42.68" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-22</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,13272)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="90.18" cy="42.09" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-21</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,13440)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="91.53" cy="41.53" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-20</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,13608)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="92.89" cy="41.00" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-19</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,13776)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="94.26" cy="40.49" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-18</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,13944)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="95.63" cy="40.01" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-17</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,14112)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="97.02" cy="39.56" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-16</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,14280)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="98.41" cy="39.13" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-15</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,14448)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="99.82" cy="38.73" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-14</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,14616)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="101.23" cy="38.35" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-13</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,14784)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="102.65" cy="38.01" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-12</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,14952)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="104.07" cy="37.69" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-11</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,15120)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="105.50" cy="37.40" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-10</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,15288)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="106.93" cy="37.13" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-9</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,15456)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="108.37" cy="36.89" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-8</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,15624)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="109.82" cy="36.69" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-7</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,15792)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="111.26" cy="36.50" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-6</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,15960)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="112.72" cy="36.35" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-5</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,16128)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="114.17" cy="36.22" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-4</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,16296)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="115.63" cy="36.13" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-3</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,16464)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="117.08" cy="36.06" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-2</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,16632)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="118.54" cy="36.01" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">-1</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,16800)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="120.00" cy="36.00" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">0</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,16968)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="121.46" cy="36.01" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">+1</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,17136)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="122.92" cy="36.06" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">+2</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,17304)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="124.37" cy="36.13" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">+3</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,17472)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="125.83" cy="36.22" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">+4</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,17640)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="127.28" cy="36.35" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">+5</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,17808)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="128.74" cy="36.50" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">+6</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,17976)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="130.18" cy="36.69" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">+7</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,18144)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="131.63" cy="36.89" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">+8</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,18312)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="133.07" cy="37.13" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">+9</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,18480)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="134.50" cy="37.40" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">+10</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,18648)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="135.93" cy="37.69" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">+11</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,18816)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="137.35" cy="38.01" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">+12</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,18984)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="138.77" cy="38.35" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">+13</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,19152)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="140.18" cy="38.73" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">+14</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,19320)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="141.59" cy="39.13" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">+15</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,19488)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="142.98" cy="39.56" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">+16</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,19656)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="144.37" cy="40.01" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">+17</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,19824)">
+    <use href="#track"/>
+    <use href="#pill-off"/>
+    <use href="#scale-labels"/>
+    <circle cx="145.74" cy="40.49" r="6.6" fill="#DF7A7A" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-red">+18</text>
+    <rect x="76.0" y="126" width="88" height="24" rx="12" fill="rgba(223,122,122,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-red">Off target</text>
+  </g>
+  <g transform="translate(0,19992)">
+    <use href="#track"/>
+    <use href="#pill-on"/>
+    <use href="#scale-labels"/>
+    <circle cx="147.11" cy="41.00" r="6.6" fill="#D69E36" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-yellow">+19</text>
+    <rect x="78.0" y="126" width="84" height="24" rx="12" fill="rgba(214,158,54,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-yellow">On target</text>
+  </g>
+  <g transform="translate(0,20160)">
+    <use href="#track"/>
+    <use href="#pill-on"/>
+    <use href="#scale-labels"/>
+    <circle cx="148.47" cy="41.53" r="6.6" fill="#D69E36" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-yellow">+20</text>
+    <rect x="78.0" y="126" width="84" height="24" rx="12" fill="rgba(214,158,54,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-yellow">On target</text>
+  </g>
+  <g transform="translate(0,20328)">
+    <use href="#track"/>
+    <use href="#pill-on"/>
+    <use href="#scale-labels"/>
+    <circle cx="149.82" cy="42.09" r="6.6" fill="#D69E36" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-yellow">+21</text>
+    <rect x="78.0" y="126" width="84" height="24" rx="12" fill="rgba(214,158,54,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-yellow">On target</text>
+  </g>
+  <g transform="translate(0,20496)">
+    <use href="#track"/>
+    <use href="#pill-on"/>
+    <use href="#scale-labels"/>
+    <circle cx="151.15" cy="42.68" r="6.6" fill="#D69E36" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-yellow">+22</text>
+    <rect x="78.0" y="126" width="84" height="24" rx="12" fill="rgba(214,158,54,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-yellow">On target</text>
+  </g>
+  <g transform="translate(0,20664)">
+    <use href="#track"/>
+    <use href="#pill-on"/>
+    <use href="#scale-labels"/>
+    <circle cx="152.48" cy="43.29" r="6.6" fill="#D69E36" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-yellow">+23</text>
+    <rect x="78.0" y="126" width="84" height="24" rx="12" fill="rgba(214,158,54,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-yellow">On target</text>
+  </g>
+  <g transform="translate(0,20832)">
+    <use href="#track"/>
+    <use href="#pill-on"/>
+    <use href="#scale-labels"/>
+    <circle cx="153.79" cy="43.93" r="6.6" fill="#D69E36" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-yellow">+24</text>
+    <rect x="78.0" y="126" width="84" height="24" rx="12" fill="rgba(214,158,54,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-yellow">On target</text>
+  </g>
+  <g transform="translate(0,21000)">
+    <use href="#track"/>
+    <use href="#pill-on"/>
+    <use href="#scale-labels"/>
+    <circle cx="155.09" cy="44.59" r="6.6" fill="#D69E36" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-yellow">+25</text>
+    <rect x="78.0" y="126" width="84" height="24" rx="12" fill="rgba(214,158,54,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-yellow">On target</text>
+  </g>
+  <g transform="translate(0,21168)">
+    <use href="#track"/>
+    <use href="#pill-on"/>
+    <use href="#scale-labels"/>
+    <circle cx="156.38" cy="45.27" r="6.6" fill="#D69E36" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-yellow">+26</text>
+    <rect x="78.0" y="126" width="84" height="24" rx="12" fill="rgba(214,158,54,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-yellow">On target</text>
+  </g>
+  <g transform="translate(0,21336)">
+    <use href="#track"/>
+    <use href="#pill-on"/>
+    <use href="#scale-labels"/>
+    <circle cx="157.65" cy="45.98" r="6.6" fill="#D69E36" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-yellow">+27</text>
+    <rect x="78.0" y="126" width="84" height="24" rx="12" fill="rgba(214,158,54,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-yellow">On target</text>
+  </g>
+  <g transform="translate(0,21504)">
+    <use href="#track"/>
+    <use href="#pill-on"/>
+    <use href="#scale-labels"/>
+    <circle cx="158.92" cy="46.72" r="6.6" fill="#D69E36" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-yellow">+28</text>
+    <rect x="78.0" y="126" width="84" height="24" rx="12" fill="rgba(214,158,54,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-yellow">On target</text>
+  </g>
+  <g transform="translate(0,21672)">
+    <use href="#track"/>
+    <use href="#pill-on"/>
+    <use href="#scale-labels"/>
+    <circle cx="160.16" cy="47.48" r="6.6" fill="#D69E36" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-yellow">+29</text>
+    <rect x="78.0" y="126" width="84" height="24" rx="12" fill="rgba(214,158,54,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-yellow">On target</text>
+  </g>
+  <g transform="translate(0,21840)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="161.39" cy="48.26" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+30</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,22008)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="162.61" cy="49.07" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+31</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,22176)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="163.81" cy="49.90" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+32</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,22344)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="164.99" cy="50.75" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+33</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,22512)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="166.16" cy="51.62" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+34</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,22680)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="167.31" cy="52.52" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+35</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,22848)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="168.44" cy="53.44" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+36</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,23016)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="169.56" cy="54.38" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+37</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,23184)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="170.66" cy="55.34" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+38</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,23352)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="171.73" cy="56.33" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+39</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,23520)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="172.79" cy="57.33" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+40</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,23688)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="173.83" cy="58.35" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+41</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,23856)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="174.85" cy="59.40" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+42</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,24024)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="175.85" cy="60.46" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+43</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,24192)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="176.83" cy="61.54" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+44</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,24360)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="177.79" cy="62.64" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+45</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,24528)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="178.73" cy="63.76" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+46</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,24696)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="179.64" cy="64.90" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+47</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,24864)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="180.54" cy="66.05" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+48</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,25032)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="181.41" cy="67.22" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+49</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,25200)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="182.26" cy="68.41" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+50</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,25368)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="183.08" cy="69.61" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+51</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,25536)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="183.88" cy="70.83" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+52</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,25704)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="184.66" cy="72.06" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+53</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,25872)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="185.42" cy="73.31" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+54</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,26040)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="186.15" cy="74.58" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+55</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,26208)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="186.85" cy="75.85" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+56</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,26376)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="187.53" cy="77.14" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+57</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,26544)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="188.19" cy="78.45" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+58</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,26712)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="188.82" cy="79.76" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+59</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,26880)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="189.43" cy="81.09" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+60</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,27048)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="190.01" cy="82.43" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+61</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,27216)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="190.56" cy="83.78" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+62</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,27384)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="191.09" cy="85.14" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+63</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,27552)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="191.60" cy="86.51" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+64</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,27720)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="192.07" cy="87.88" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+65</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,27888)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="192.52" cy="89.27" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+66</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,28056)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="192.95" cy="90.67" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+67</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,28224)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="193.34" cy="92.07" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+68</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,28392)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="193.71" cy="93.49" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+69</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,28560)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="194.05" cy="94.90" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+70</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,28728)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="194.37" cy="96.33" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+71</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,28896)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="194.65" cy="97.76" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+72</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,29064)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="194.91" cy="99.19" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+73</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,29232)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="195.15" cy="100.64" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+74</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,29400)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="195.35" cy="102.08" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+75</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,29568)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="195.53" cy="103.53" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+76</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,29736)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="195.68" cy="104.98" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+77</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,29904)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="195.80" cy="106.43" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+78</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,30072)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="195.89" cy="107.89" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+79</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,30240)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="195.95" cy="109.35" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+80</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,30408)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="195.99" cy="110.81" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+81</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,30576)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="196.00" cy="112.27" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+82</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,30744)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="195.98" cy="113.72" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+83</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,30912)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="195.93" cy="115.18" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+84</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,31080)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="195.86" cy="116.64" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+85</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,31248)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="195.76" cy="118.10" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+86</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,31416)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="195.62" cy="119.55" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+87</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,31584)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="195.47" cy="121.00" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+88</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,31752)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="195.28" cy="122.45" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+89</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,31920)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="195.06" cy="123.89" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+90</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,32088)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="194.82" cy="125.33" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+91</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,32256)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="194.55" cy="126.76" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+92</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,32424)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="194.26" cy="128.19" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+93</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,32592)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="193.93" cy="129.61" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+94</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,32760)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="193.58" cy="131.03" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+95</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,32928)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="193.20" cy="132.44" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+96</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,33096)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="192.79" cy="133.84" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+97</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,33264)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="192.36" cy="135.23" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+98</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,33432)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="191.90" cy="136.62" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+99</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+  <g transform="translate(0,33600)">
+    <use href="#track"/>
+    <use href="#pill-above"/>
+    <use href="#scale-labels"/>
+    <circle cx="191.42" cy="137.99" r="6.6" fill="#4EA680" stroke="#FFFFFF" stroke-width="2.5" filter="url(#dot-shadow)"/>
+    <text x="120" y="112" text-anchor="middle" class="score tone-green">+100</text>
+    <rect x="68.0" y="126" width="104" height="24" rx="12" fill="rgba(78,166,128,0.16)"/>
+    <text x="120" y="142.5" text-anchor="middle" class="badge-text tone-green">Above target</text>
+  </g>
+</svg>

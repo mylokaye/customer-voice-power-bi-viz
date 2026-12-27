@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LTR, NPS &amp; Closed Loop Live Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 24px;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #F4F6FA;
+      color: #1E2430;
+      transition: background 180ms ease, color 180ms ease;
+    }
+    body.dark {
+      background: #14171F;
+      color: #EDF1F7;
+    }
+    body.dark p.sub,
+    body.dark .snippet,
+    body.dark h2,
+    body.dark .swatch-meta {
+      color: #9AA4B8;
+    }
+    body.dark code {
+      background: #232938;
+      color: #D6DFEE;
+    }
+    body.dark .hero,
+    body.dark .card,
+    body.dark .palette-bar {
+      background: #1C202B;
+      border-color: #2A3142;
+    }
+    body.dark .card:hover {
+      border-color: #3E4860;
+    }
+    body.dark .page-tabs,
+    body.dark .mode-toggle {
+      background: #232938;
+    }
+    body.dark .page-tabs button,
+    body.dark .mode-toggle button {
+      color: #9AA4B8;
+    }
+    body.dark .page-tabs button[aria-selected="true"],
+    body.dark .mode-toggle button[aria-pressed="true"] {
+      background: #2E364A;
+      color: #F4F7FB;
+    }
+    body.dark .band-chip,
+    body.dark .reset-btn {
+      background: #232938;
+      color: #CBD4E3;
+      border-color: #323B50;
+    }
+    body.dark .reset-btn:hover {
+      background: #2C3447;
+    }
+    body.dark .color-input-wrap,
+    body.dark .num-field input {
+      background: #232938;
+      border-color: #323B50;
+      color: #EDF1F7;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 20px;
+      font-weight: 600;
+      margin: 0;
+    }
+    .page-tabs {
+      display: inline-flex;
+      background: #E8ECF4;
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
+    }
+    .page-tabs button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #556074;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 150ms ease, color 150ms ease, box-shadow 150ms ease;
+    }
+    .page-tabs button[aria-selected="true"] {
+      background: #FFFFFF;
+      color: #1E2430;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08);
+    }
+    p.sub {
+      margin: 0 0 20px;
+      font-size: 14px;
+      color: #647084;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      background: #E8ECF4;
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #2B3445;
+    }
+
+    /* Palette Customizer */
+    .palette-bar {
+      background: #FAFBFD;
+      border: 1px solid #E4E8F0;
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .palette-groups {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .color-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .color-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #F0F3F8;
+      border: 1px solid #DFE5EF;
+      border-radius: 10px;
+      padding: 4px 10px 4px 6px;
+    }
+    .color-input-wrap input[type="color"] {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 0;
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+    .color-input-wrap input[type="color"]::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+    .color-input-wrap input[type="color"]::-webkit-color-swatch {
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      border-radius: 6px;
+    }
+    .color-label {
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .swatch-pair {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .swatch-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+    .swatch-meta {
+      font-size: 11px;
+      color: #647084;
+      font-variant-numeric: tabular-nums;
+      margin-left: 2px;
+    }
+    .reset-btn {
+      appearance: none;
+      border: 1px solid #DFE5EF;
+      background: #F0F3F8;
+      color: #424D61;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 150ms ease;
+    }
+    .reset-btn:hover {
+      background: #E4E9F2;
+    }
+
+    .hero {
+      background: #FAFBFD;
+      border: 1px solid #E4E8F0;
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    .hero-controls {
+      flex: 1 1 260px;
+    }
+    .mode-toggle {
+      display: inline-flex;
+      background: #E8ECF4;
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
+      margin-bottom: 16px;
+    }
+    .mode-toggle button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #556074;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 150ms ease, color 150ms ease, box-shadow 150ms ease;
+    }
+    .mode-toggle button[aria-pressed="true"] {
+      background: #FFFFFF;
+      color: #1E2430;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08);
+    }
+    .hero-controls label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .hero-controls input[type="range"] {
+      width: 100%;
+      max-width: 280px;
+      cursor: pointer;
+    }
+    .snippet {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #556074;
+    }
+    .hero-preview {
+      flex: 0 0 auto;
+      display: flex;
+      justify-content: center;
+    }
+    .hero-preview img,
+    .hero-preview svg {
+      width: 240px;
+      height: 168px;
+      display: block;
+    }
+    h2 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #556074;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 0 0 12px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: #FAFBFD;
+      border: 1px solid #E4E8F0;
+      border-radius: 14px;
+      padding: 12px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: border-color 150ms ease, transform 150ms ease;
+    }
+    .card:hover {
+      border-color: #BCC6D8;
+      transform: translateY(-1px);
+    }
+    .card img,
+    .card svg {
+      width: 140px;
+      height: 98px;
+      display: block;
+    }
+    .bands {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .band-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #F0F3F8;
+      color: #424D61;
+    }
+    .band-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    .cl-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .num-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #647084;
+    }
+    .num-field input {
+      width: 84px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid #DFE5EF;
+      background: #F0F3F8;
+      color: #1E2430;
+    }
+  </style>
+</head>
+<body>
+  <!-- Shared SVG filter defs for live custom-colored SVGs -->
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
+    <defs>
+      <filter id="live-dot-shadow" x="-60%" y="-60%" width="220%" height="220%">
+        <feDropShadow dx="0" dy="1.5" stdDeviation="1.8" flood-color="#0F172A" flood-opacity="0.22" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="wrap">
+    <div class="page-header">
+      <h1 id="pageTitle">LTR Score Live Preview</h1>
+      <div class="page-tabs" role="tablist" aria-label="Visual selector">
+        <button type="button" id="tab-ltr" role="tab" aria-selected="true" aria-controls="panel-ltr" onclick="setTab('ltr')">LTR</button>
+        <button type="button" id="tab-nps" role="tab" aria-selected="false" aria-controls="panel-nps" onclick="setTab('nps')">NPS</button>
+        <button type="button" id="tab-cl" role="tab" aria-selected="false" aria-controls="panel-cl" onclick="setTab('cl')">Closed loop</button>
+      </div>
+      <div class="mode-toggle" style="margin-bottom:0;margin-left:auto;" role="group" aria-label="Surface theme">
+        <button type="button" id="btnLight" aria-pressed="true" onclick="setTheme('light')">Light</button>
+        <button type="button" id="btnDark" aria-pressed="false" onclick="setTheme('dark')">Dark</button>
+      </div>
+    </div>
+
+    <!-- Customizer for Good, Okay, Bad with auto-contrasting pairs -->
+    <div class="palette-bar" aria-label="Customize gauge colors">
+      <div class="palette-groups">
+        <div class="color-group">
+          <label class="color-input-wrap" for="pickGood">
+            <input type="color" id="pickGood" value="#4EA680" />
+            <span class="color-label">Good</span>
+          </label>
+          <span class="swatch-pair" id="pairGood" title="Auto-adjusted arc tint &amp; contrasting text"></span>
+        </div>
+        <div class="color-group">
+          <label class="color-input-wrap" for="pickOkay">
+            <input type="color" id="pickOkay" value="#D69E36" />
+            <span class="color-label">Okay</span>
+          </label>
+          <span class="swatch-pair" id="pairOkay" title="Auto-adjusted arc tint &amp; contrasting text"></span>
+        </div>
+        <div class="color-group">
+          <label class="color-input-wrap" for="pickBad">
+            <input type="color" id="pickBad" value="#DF7A7A" />
+            <span class="color-label">Bad</span>
+          </label>
+          <span class="swatch-pair" id="pairBad" title="Auto-adjusted arc tint &amp; contrasting text"></span>
+        </div>
+      </div>
+      <button type="button" class="reset-btn" onclick="resetColors()">Reset defaults</button>
+    </div>
+
+    <!-- LTR Panel -->
+    <div id="panel-ltr" role="tabpanel" aria-labelledby="tab-ltr">
+      <p class="sub">
+        Preview all 11 states from <code>ltr-score.svg</code> (with live custom palette) or the exported <code>@2x</code> PNGs in <code>adaptive-card/</code>.
+      </p>
+
+      <div class="hero">
+        <div class="hero-controls">
+          <div class="mode-toggle" role="group" aria-label="Asset format">
+            <button type="button" id="btnSvg" aria-pressed="true" onclick="setMode('svg')">SVG Live</button>
+            <button type="button" id="btnPng" aria-pressed="false" onclick="setMode('png')">@2x PNG</button>
+          </div>
+          <label for="slider">Interactive preview:</label>
+          <input id="slider" type="range" min="0" max="10" step="1" value="9" />
+          <div class="snippet">
+            Markup: <code id="codePreview">&lt;img src="ltr-score.svg#ltr9" width="240" height="168"&gt;</code>
+          </div>
+        </div>
+        <div class="hero-preview" id="liveLtrWrap"></div>
+      </div>
+
+      <h2 id="gridHeading">All 11 states (LTR)</h2>
+      <div class="grid" id="ltrGrid"></div>
+    </div>
+
+    <!-- NPS Panel (-100 to +100) -->
+    <div id="panel-nps" role="tabpanel" aria-labelledby="tab-nps" hidden>
+      <p class="sub">
+        All 201 states (<code>-100</code> to <code>+100</code>) from <code>nps-score.svg</code> with live custom palette and self-adjusting contrast.
+      </p>
+
+      <div class="hero">
+        <div class="hero-controls">
+          <div class="bands">
+            <span class="band-chip"><span class="band-dot" id="chipBadDot"></span>-100 to +18 · Off target</span>
+            <span class="band-chip"><span class="band-dot" id="chipOkayDot"></span>+19 to +29 · On target</span>
+            <span class="band-chip"><span class="band-dot" id="chipGoodDot"></span>+30 to +100 · Above target</span>
+          </div>
+          <label for="npsSlider">Interactive preview:</label>
+          <input id="npsSlider" type="range" min="-100" max="100" step="1" value="30" />
+          <div class="snippet">
+            Markup: <code id="npsCodePreview">&lt;img src="nps-score.svg#nps30" width="240" height="168"&gt;</code>
+          </div>
+        </div>
+        <div class="hero-preview" id="liveNpsWrap"></div>
+      </div>
+
+      <h2>Key NPS states &amp; thresholds</h2>
+      <div class="grid" id="npsGrid"></div>
+    </div>
+
+    <!-- Closed loop Panel (Days) -->
+    <div id="panel-cl" role="tabpanel" aria-labelledby="tab-cl" hidden>
+      <p class="sub">
+        Closed loop time-to-follow-up gauge in <code>Days</code>. Lower days are better; min/max and target thresholds are fully customizable.
+      </p>
+
+      <div class="hero">
+        <div class="hero-controls">
+          <div class="bands">
+            <span class="band-chip"><span class="band-dot" id="clChipGoodDot"></span><span id="clBandGood">0–7 · On target</span></span>
+            <span class="band-chip"><span class="band-dot" id="clChipBadDot"></span><span id="clBandBad">8–14 · Off target</span></span>
+          </div>
+          <div class="cl-inputs">
+            <label class="num-field">Min days<input type="number" id="clMin" value="0" min="0" step="1" /></label>
+            <label class="num-field">Max days<input type="number" id="clMax" value="14" min="1" step="1" /></label>
+            <label class="num-field">On target max<input type="number" id="clOnMax" value="7" min="0" step="1" /></label>
+          </div>
+          <label for="clSlider">Interactive preview (<span id="clValReadout">7</span> Days):</label>
+          <input id="clSlider" type="range" min="0" max="14" step="1" value="7" />
+        </div>
+        <div class="hero-preview" id="liveClWrap"></div>
+      </div>
+
+      <h2>Key Closed loop states &amp; thresholds</h2>
+      <div class="grid" id="clGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULTS = { good: '#4EA680', okay: '#D69E36', bad: '#DF7A7A' };
+    const state = {
+      tab: 'ltr',
+      mode: 'svg',
+      dark: false,
+      ltrScore: 9,
+      npsScore: 30,
+      clDays: 7,
+      clMin: 0,
+      clMax: 14,
+      clOnMax: 7,
+      colors: { ...DEFAULTS },
+    };
+
+    const LTR_COORDS = [
+      [48.58, 137.99], [44.05, 109.35], [50.57, 81.09], [67.21, 57.33],
+      [91.53, 41.53], [120.00, 36.00], [148.47, 41.53], [172.79, 57.33],
+      [189.43, 81.09], [195.95, 109.35], [191.42, 137.99],
+    ];
+    const NPS_PRESETS = [-100, -50, 0, 18, 19, 24, 29, 30, 50, 75, 100];
+
+    // --- Color & WCAG Contrast Engine ---
+    function hexToRgb(hex) {
+      const n = parseInt(hex.replace('#', ''), 16);
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    }
+    function rgbToHex(r, g, b) {
+      return '#' + [r, g, b].map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+    }
+    function rgbToHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h = 0, s = 0;
+      const l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+          case r: h = ((g - b) / d + (g < b ? 6 : 0)) / 6; break;
+          case g: h = ((b - r) / d + 2) / 6; break;
+          case b: h = ((r - g) / d + 4) / 6; break;
+        }
+      }
+      return [h * 360, s, l];
+    }
+    function hslToRgb(h, s, l) {
+      h = ((h % 360) + 360) % 360 / 360;
+      if (s === 0) {
+        const v = Math.round(l * 255);
+        return [v, v, v];
+      }
+      const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+      const p = 2 * l - q;
+      const hue2rgb = (t) => {
+        if (t < 0) t += 1;
+        if (t > 1) t -= 1;
+        if (t < 1 / 6) return p + (q - p) * 6 * t;
+        if (t < 1 / 2) return q;
+        if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+        return p;
+      };
+      return [hue2rgb(h + 1 / 3) * 255, hue2rgb(h) * 255, hue2rgb(h - 1 / 3) * 255];
+    }
+    function relLuminance([r, g, b]) {
+      const f = (c) => {
+        c /= 255;
+        return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+      };
+      return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+    }
+    function contrastRatio(rgb1, rgb2) {
+      const l1 = relLuminance(rgb1);
+      const l2 = relLuminance(rgb2);
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    }
+    function blendRgba(fg, alpha, bg) {
+      return [
+        fg[0] * alpha + bg[0] * (1 - alpha),
+        fg[1] * alpha + bg[1] * (1 - alpha),
+        fg[2] * alpha + bg[2] * (1 - alpha),
+      ];
+    }
+
+    // Generates a harmonious, WCAG AA (>= 4.8:1) contrasting pair for any chosen base hex
+    function buildColorPair(baseHex, isDark) {
+      const rgb = hexToRgb(baseHex);
+      const [h, s, l] = rgbToHsl(...rgb);
+      const surfaceRgb = isDark ? [28, 32, 43] : [250, 251, 253];
+      const badgeAlpha = isDark ? 0.22 : 0.16;
+      const badgeComposite = blendRgba(rgb, badgeAlpha, surfaceRgb);
+
+      // Soft pastel arc tint paired to the chosen hue
+      const arcSat = s < 0.08 ? s : Math.min(Math.max(s, 0.42), 0.74);
+      const arcLight = isDark ? 0.34 : 0.84;
+      const arcHex = rgbToHex(...hslToRgb(h, arcSat, arcLight));
+
+      // Self-adjusting text color that guarantees >= 4.8:1 contrast against both card & badge
+      const targetContrast = 4.8;
+      const textSat = s < 0.08 ? s : Math.min(Math.max(s, 0.38), 0.78);
+      let lo = isDark ? 0.52 : 0.12;
+      let hi = isDark ? 0.94 : 0.58;
+      let bestRgb = hslToRgb(h, textSat, isDark ? 0.80 : 0.32);
+
+      // Binary search for the lightness closest to the user's base color that meets targetContrast
+      for (let step = 0; step < 20; step++) {
+        const mid = (lo + hi) / 2;
+        const cand = hslToRgb(h, textSat, mid);
+        const minC = Math.min(contrastRatio(cand, surfaceRgb), contrastRatio(cand, badgeComposite));
+        if (minC >= targetContrast) {
+          bestRgb = cand;
+          if (isDark) hi = mid; // stay as rich (less washed out) as possible while passing
+          else lo = mid;        // stay as vibrant (less black) as possible while passing
+        } else {
+          if (isDark) lo = mid;
+          else hi = mid;
+        }
+      }
+
+      const textHex = rgbToHex(...bestRgb);
+      const ratio = Math.min(contrastRatio(bestRgb, surfaceRgb), contrastRatio(bestRgb, badgeComposite));
+      const badgeBg = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${badgeAlpha})`;
+
+      return {
+        dot: baseHex,
+        arc: arcHex,
+        text: textHex,
+        badgeBg,
+        ratio: ratio.toFixed(1),
+      };
+    }
+
+    // --- SVG Geometry & Rendering ---
+    function ptDeg(deg) {
+      const rad = (deg * Math.PI) / 180;
+      return [120 + 76 * Math.cos(rad), 112 + 76 * Math.sin(rad)];
+    }
+    function arcDeg(d1, d2, largeArc = 0) {
+      const [x1, y1] = ptDeg(d1);
+      const [x2, y2] = ptDeg(d2);
+      return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A 76 76 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+    }
+    function npsDeg(score) {
+      return 160 + ((score + 100) / 200) * 220;
+    }
+
+    const TRACK_D = 'M 48.58 137.99 A 76 76 0 1 1 191.42 137.99';
+    const LTR_PILLS = {
+      bad: 'M 48.58 137.99 A 76 76 0 0 1 149.94 42.15',
+      okay: 'M 171.64 56.24 A 76 76 0 0 1 190.06 82.55',
+      good: 'M 195.88 107.76 A 76 76 0 0 1 191.42 137.99',
+    };
+    const NPS_PILLS = {
+      bad: arcDeg(npsDeg(-100), npsDeg(18), 0),
+      okay: arcDeg(npsDeg(19), npsDeg(29), 0),
+      good: arcDeg(npsDeg(30), npsDeg(100), 0),
+    };
+
+    function buildGaugeSvg({ pillD, cx, cy, scoreText, unitText = '', label, badgeW, minLabel, maxLabel, pair }) {
+      const bx = (120 - badgeW / 2).toFixed(1);
+      const scaleFill = state.dark ? '#94A3B8' : '#8A94A6';
+      const scoreY = unitText ? '101' : '112';
+      const scoreSize = unitText ? '38px' : '40px';
+      const unitMarkup = unitText
+        ? `<text x="120" y="117" text-anchor="middle" fill="${pair.text}" fill-opacity="0.78" style="font-size:12px;font-weight:500;">${unitText}</text>`
+        : '';
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 168" width="240" height="168">
+        <path d="${TRACK_D}" fill="none" stroke="rgba(148,163,184,0.24)" stroke-width="22" stroke-linecap="round"/>
+        <path d="${pillD}" fill="none" stroke="${pair.arc}" stroke-width="22" stroke-linecap="round"/>
+        <text x="48.58" y="163" text-anchor="middle" fill="${scaleFill}" style="font-size:11px;font-weight:500;font-variant-numeric:tabular-nums;">${minLabel}</text>
+        <text x="191.42" y="163" text-anchor="middle" fill="${scaleFill}" style="font-size:11px;font-weight:500;font-variant-numeric:tabular-nums;">${maxLabel}</text>
+        <circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="6.6" fill="${pair.dot}" stroke="#FFFFFF" stroke-width="2.5" filter="url(#live-dot-shadow)"/>
+        <text x="120" y="${scoreY}" text-anchor="middle" fill="${pair.text}" style="font-size:${scoreSize};font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-0.02em;">${scoreText}</text>
+        ${unitMarkup}
+        <rect x="${bx}" y="126" width="${badgeW}" height="24" rx="12" fill="${pair.badgeBg}"/>
+        <text x="120" y="142.5" text-anchor="middle" fill="${pair.text}" style="font-size:13px;font-weight:600;">${label}</text>
+      </svg>`;
+    }
+
+    function renderLtrSvg(score, pairs) {
+      const [cx, cy] = LTR_COORDS[score];
+      const band = score <= 6 ? 'bad' : score <= 8 ? 'okay' : 'good';
+      const meta = {
+        bad: { label: 'Detractor', bw: 88 },
+        okay: { label: 'Passive', bw: 74 },
+        good: { label: 'Promoter', bw: 86 },
+      }[band];
+      return buildGaugeSvg({
+        pillD: LTR_PILLS[band],
+        cx,
+        cy,
+        scoreText: String(score),
+        label: meta.label,
+        badgeW: meta.bw,
+        minLabel: '0',
+        maxLabel: '10',
+        pair: pairs[band],
+      });
+    }
+
+    function renderNpsSvg(score, pairs) {
+      const [cx, cy] = ptDeg(npsDeg(score));
+      const band = score <= 18 ? 'bad' : score <= 29 ? 'okay' : 'good';
+      const meta = {
+        bad: { label: 'Off target', bw: 88 },
+        okay: { label: 'On target', bw: 84 },
+        good: { label: 'Above target', bw: 104 },
+      }[band];
+      return buildGaugeSvg({
+        pillD: NPS_PILLS[band],
+        cx,
+        cy,
+        scoreText: score > 0 ? `+${score}` : String(score),
+        label: meta.label,
+        badgeW: meta.bw,
+        minLabel: '-100',
+        maxLabel: '+100',
+        pair: pairs[band],
+      });
+    }
+
+    function renderClosedLoopSvg(days, pairs) {
+      const minD = Math.max(0, state.clMin);
+      const maxD = Math.max(minD + 1, state.clMax);
+      const onMax = Math.min(maxD, Math.max(minD, state.clOnMax));
+      const clamped = Math.min(maxD, Math.max(minD, days));
+      const daysDeg = (v) => 160 + ((v - minD) / (maxD - minD)) * 220;
+      const [cx, cy] = ptDeg(daysDeg(clamped));
+
+      let band, label, bw, pillD;
+      if (clamped <= onMax) {
+        band = 'good'; label = 'On target'; bw = 84;
+        pillD = arcDeg(daysDeg(minD), daysDeg(onMax), daysDeg(onMax) - daysDeg(minD) > 180 ? 1 : 0);
+      } else {
+        band = 'bad'; label = 'Off target'; bw = 88;
+        pillD = arcDeg(daysDeg(onMax), daysDeg(maxD), daysDeg(maxD) - daysDeg(onMax) > 180 ? 1 : 0);
+      }
+
+      return buildGaugeSvg({
+        pillD,
+        cx,
+        cy,
+        scoreText: String(clamped),
+        unitText: 'Days',
+        label,
+        badgeW: bw,
+        minLabel: String(minD),
+        maxLabel: String(maxD),
+        pair: pairs[band],
+      });
+    }
+
+    function renderAll() {
+      const pairs = {
+        good: buildColorPair(state.colors.good, state.dark),
+        okay: buildColorPair(state.colors.okay, state.dark),
+        bad: buildColorPair(state.colors.bad, state.dark),
+      };
+
+      // Update palette pair chips
+      for (const [key, id] of [['good', 'pairGood'], ['okay', 'pairOkay'], ['bad', 'pairBad']]) {
+        const p = pairs[key];
+        document.getElementById(id).innerHTML = `
+          <span class="swatch-dot" style="background:${p.arc}" title="Arc tint: ${p.arc}"></span>
+          <span class="swatch-dot" style="background:${p.text}" title="Auto-contrast text: ${p.text}"></span>
+          <span class="swatch-meta">${p.ratio}:1</span>
+        `;
+      }
+
+      // Update NPS legend dots
+      document.getElementById('chipBadDot').style.background = pairs.bad.dot;
+      document.getElementById('chipOkayDot').style.background = pairs.okay.dot;
+      document.getElementById('chipGoodDot').style.background = pairs.good.dot;
+
+      // Update LTR hero & grid
+      const ltrWrap = document.getElementById('liveLtrWrap');
+      const ltrGrid = document.getElementById('ltrGrid');
+      const codePreview = document.getElementById('codePreview');
+      const gridHeading = document.getElementById('gridHeading');
+
+      if (state.mode === 'svg') {
+        ltrWrap.innerHTML = renderLtrSvg(state.ltrScore, pairs);
+        codePreview.textContent = `<img src="ltr-score.svg#ltr${state.ltrScore}" width="240" height="168">`;
+        gridHeading.textContent = 'All 11 states (LTR · Live SVG)';
+        ltrGrid.innerHTML = Array.from({ length: 11 }, (_, i) => `
+          <div class="card" onclick="setScore(${i})">${renderLtrSvg(i, pairs)}<code>#ltr${i}</code></div>
+        `).join('');
+      } else {
+        const src = `adaptive-card/ltr-${state.ltrScore}.png`;
+        ltrWrap.innerHTML = `<img src="${src}" width="240" height="168" alt="LTR ${state.ltrScore}" />`;
+        codePreview.textContent = `<img src="${src}" width="240" height="168">`;
+        gridHeading.textContent = 'All 11 exported @2x PNGs (480×336)';
+        ltrGrid.innerHTML = Array.from({ length: 11 }, (_, i) => `
+          <div class="card" onclick="setScore(${i})"><img src="adaptive-card/ltr-${i}.png" alt="LTR ${i}" /><code>ltr-${i}.png</code></div>
+        `).join('');
+      }
+
+      // Update NPS hero & grid
+      document.getElementById('liveNpsWrap').innerHTML = renderNpsSvg(state.npsScore, pairs);
+      document.getElementById('npsCodePreview').textContent = `<img src="nps-score.svg#nps${state.npsScore}" width="240" height="168">`;
+      document.getElementById('npsGrid').innerHTML = NPS_PRESETS.map((n) => `
+        <div class="card" onclick="setNps(${n})">${renderNpsSvg(n, pairs)}<code>#nps${n}</code></div>
+      `).join('');
+
+      // Update Closed loop hero, legend & grid
+      const minD = Math.max(0, state.clMin);
+      const maxD = Math.max(minD + 1, state.clMax);
+      const onMax = Math.min(maxD, Math.max(minD, state.clOnMax));
+      state.clDays = Math.min(maxD, Math.max(minD, state.clDays));
+
+      document.getElementById('clChipGoodDot').style.background = pairs.good.dot;
+      document.getElementById('clChipBadDot').style.background = pairs.bad.dot;
+      document.getElementById('clBandGood').textContent = `${minD}–${onMax} · On target`;
+      document.getElementById('clBandBad').textContent = `${Math.min(maxD, onMax + 1)}–${maxD} · Off target`;
+
+      const clSlider = document.getElementById('clSlider');
+      clSlider.min = String(minD);
+      clSlider.max = String(maxD);
+      clSlider.value = String(state.clDays);
+      document.getElementById('clValReadout').textContent = String(state.clDays);
+      document.getElementById('liveClWrap').innerHTML = renderClosedLoopSvg(state.clDays, pairs);
+
+      const clPresets = Array.from(new Set([
+        minD,
+        Math.round((minD + onMax) / 2),
+        onMax,
+        Math.min(maxD, onMax + 1),
+        Math.round((onMax + maxD) / 2),
+        maxD,
+      ])).sort((a, b) => a - b);
+      document.getElementById('clGrid').innerHTML = clPresets.map((d) => `
+        <div class="card" onclick="setClDays(${d})">${renderClosedLoopSvg(d, pairs)}<code>${d} Days</code></div>
+      `).join('');
+
+      // Sync controls
+      document.getElementById('slider').value = state.ltrScore;
+      document.getElementById('npsSlider').value = state.npsScore;
+      document.getElementById('btnSvg').setAttribute('aria-pressed', String(state.mode === 'svg'));
+      document.getElementById('btnPng').setAttribute('aria-pressed', String(state.mode === 'png'));
+    }
+
+    function setScore(n) {
+      state.ltrScore = Number(n);
+      renderAll();
+    }
+    function setNps(n) {
+      state.npsScore = Number(n);
+      renderAll();
+    }
+    function setClDays(d) {
+      state.clDays = Number(d);
+      renderAll();
+    }
+    function setMode(nextMode) {
+      state.mode = nextMode;
+      renderAll();
+    }
+    function setTab(tab) {
+      state.tab = tab;
+      const titles = {
+        ltr: 'LTR Score Live Preview',
+        nps: 'NPS Live Preview',
+        cl: 'Closed Loop Live Preview',
+      };
+      document.getElementById('pageTitle').textContent = titles[tab];
+      for (const t of ['ltr', 'nps', 'cl']) {
+        document.getElementById(`tab-${t}`).setAttribute('aria-selected', String(tab === t));
+        document.getElementById(`panel-${t}`).hidden = tab !== t;
+      }
+    }
+    function setTheme(theme) {
+      state.dark = theme === 'dark';
+      document.body.classList.toggle('dark', state.dark);
+      document.getElementById('btnLight').setAttribute('aria-pressed', String(!state.dark));
+      document.getElementById('btnDark').setAttribute('aria-pressed', String(state.dark));
+      renderAll();
+    }
+    function resetColors() {
+      state.colors = { ...DEFAULTS };
+      document.getElementById('pickGood').value = DEFAULTS.good;
+      document.getElementById('pickOkay').value = DEFAULTS.okay;
+      document.getElementById('pickBad').value = DEFAULTS.bad;
+      renderAll();
+    }
+
+    document.getElementById('slider').addEventListener('input', (e) => setScore(e.target.value));
+    document.getElementById('npsSlider').addEventListener('input', (e) => setNps(e.target.value));
+    document.getElementById('clSlider').addEventListener('input', (e) => setClDays(e.target.value));
+    document.getElementById('clMin').addEventListener('input', (e) => { state.clMin = Number(e.target.value) || 0; renderAll(); });
+    document.getElementById('clMax').addEventListener('input', (e) => { state.clMax = Number(e.target.value) || 1; renderAll(); });
+    document.getElementById('clOnMax').addEventListener('input', (e) => { state.clOnMax = Number(e.target.value) || 0; renderAll(); });
+    document.getElementById('pickGood').addEventListener('input', (e) => { state.colors.good = e.target.value; renderAll(); });
+    document.getElementById('pickOkay').addEventListener('input', (e) => { state.colors.okay = e.target.value; renderAll(); });
+    document.getElementById('pickBad').addEventListener('input', (e) => { state.colors.bad = e.target.value; renderAll(); });
+
+    renderAll();
+  </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+{
+    "dataRoles": [
+        {
+            "displayName": "Score",
+            "name": "score",
+            "kind": "Measure"
+        }
+    ],
+    "objects": {
+        "gaugeMode": {
+            "properties": {
+                "mode": {
+                    "type": {
+                        "enumeration": [
+                            { "displayName": "LTR (0–10)", "value": "ltr" },
+                            { "displayName": "NPS (-100 to +100)", "value": "nps" },
+                            { "displayName": "Closed loop (Days)", "value": "closedLoop" }
+                        ]
+                    }
+                },
+                "surfaceTheme": {
+                    "type": {
+                        "enumeration": [
+                            { "displayName": "Light", "value": "light" },
+                            { "displayName": "Dark", "value": "dark" }
+                        ]
+                    }
+                },
+                "showScaleLabels": {
+                    "type": { "bool": true }
+                },
+                "showBadge": {
+                    "type": { "bool": true }
+                }
+            }
+        },
+        "npsThresholds": {
+            "properties": {
+                "offTargetMax": {
+                    "type": { "numeric": true }
+                },
+                "onTargetMax": {
+                    "type": { "numeric": true }
+                }
+            }
+        },
+        "closedLoopSettings": {
+            "properties": {
+                "minDays": {
+                    "type": { "numeric": true }
+                },
+                "maxDays": {
+                    "type": { "numeric": true }
+                },
+                "onTargetMax": {
+                    "type": { "numeric": true }
+                }
+            }
+        },
+        "colors": {
+            "properties": {
+                "goodColor": {
+                    "type": { "fill": { "solid": { "color": true } } }
+                },
+                "okayColor": {
+                    "type": { "fill": { "solid": { "color": true } } }
+                },
+                "badColor": {
+                    "type": { "fill": { "solid": { "color": true } } }
+                }
+            }
+        }
+    },
+    "dataViewMappings": [
+        {
+            "conditions": [
+                {
+                    "score": {
+                        "max": 1
+                    }
+                }
+            ],
+            "single": {
+                "role": "score"
+            }
+        }
+    ],
+    "tooltips": {
+        "supportedTypes": {
+            "default": true,
+            "canvas": true
+        },
+        "roles": [
+            "score"
+        ]
+    },
+    "supportsKeyboardFocus": true,
+    "supportsLandingPage": true,
+    "privileges": []
+}

@@ -1,0 +1,26 @@
+{
+  "visual": {
+    "name": "ltrNpsGauge",
+    "displayName": "LTR, NPS & Closed Loop Gauge",
+    "guid": "ltrNpsGauge69DBCAFAD19B4257BB284C6A068281B8",
+    "visualClassName": "Visual",
+    "version": "1.2.2.0",
+    "description": "Clean arc gauge visual for LTR (0-10), NPS (-100 to +100), and Closed loop (Days) with customizable thresholds and WCAG-contrasting Good/Okay/Bad colors.",
+    "supportUrl": "https://internal.local/ltr-nps-gauge",
+    "gitHubUrl": ""
+  },
+  "apiVersion": "5.11.1",
+  "author": {
+    "name": "Internal BI Team",
+    "email": "bi@internal.local"
+  },
+  "assets": {
+    "icon": "assets/icon.png"
+  },
+  "externalJS": null,
+  "style": "style/visual.less",
+  "capabilities": "capabilities.json",
+  "dependencies": null,
+  "stringResources": [],
+  "version": "1.2.2.0"
+}
