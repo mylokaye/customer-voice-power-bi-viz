@@ -64,3 +64,18 @@
         user-select: none;
     }
 }
+
+.ltr-nps-gauge-root.high-contrast {
+    background-color: var(--gauge-bg);
+
+    svg:focus-visible { outline-color: var(--gauge-fg); }
+    .landing-page, .landing-page .landing-title { color: var(--gauge-fg); }
+    .landing-page path { stroke: var(--gauge-fg); }
+    .landing-page path:first-child { stroke-opacity: 0.4; }
+    .landing-page circle {
+        fill: var(--gauge-fg);
+        stroke: var(--gauge-bg);
+    }
+    circle { filter: none; }
+    text { fill-opacity: 1; }
+}

@@ -1,5 +1,12 @@
 # LTR, NPS & Closed Loop Gauge
 
+## 1.2.5 — 2026-12-27
+
+- Pass the bound score measure to Power BI for data-point context menus and tooltips. Keep the background menu separate.
+- Show native tooltips on keyboard focus and dismiss them with Escape. Announce scale bounds and the status range to screen readers.
+- Apply the report high-contrast palette to the landing page, focus outline, marker and no-data state.
+- Pin patched WebSocket and UUID dependencies for the development server.
+
 ## 1.2.3 — 2026-12-27
 
 - Classify decimal scores before display rounding. An LTR of 8.5 is Passive. With default NPS settings, 18.5 is On target.

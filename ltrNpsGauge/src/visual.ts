@@ -226,6 +226,7 @@ export class Visual implements IVisual {
     private badgeRectEl: SVGRectElement;
     private badgeTextEl: SVGTextElement;
 
+    private identities: powerbi.extensibility.ISelectionId[] = [];
     private tooltipItems: VisualTooltipDataItem[] = [];
     private isLandingPageOn: boolean = false;
     private formattingSettings: VisualFormattingSettingsModel;
@@ -252,7 +253,11 @@ export class Visual implements IVisual {
         // Native Power BI right-click context menu
         this.root.addEventListener("contextmenu", (event: MouseEvent) => {
             event.preventDefault();
-            this.selectionManager.showContextMenu({}, {
+            const point = [this.activePath, this.markerEl, this.scoreTextEl, this.unitTextEl,
+                this.badgeRectEl, this.badgeTextEl].some(el => el === event.target);
+            const keyboard = event.target === this.svg && event.button !== 2;
+            const identity = point || keyboard ? this.identities[0] : undefined;
+            this.selectionManager.showContextMenu(identity ?? {}, {
                 x: event.clientX,
                 y: event.clientY
             });
@@ -272,31 +277,31 @@ export class Visual implements IVisual {
         });
 
         // Native Power BI Tooltips (supports default & Report Page Tooltips)
-        this.svg.addEventListener("mouseover", (event: MouseEvent) => {
-            if (this.tooltipItems.length > 0) {
-                this.host.tooltipService.show({
-                    dataItems: this.tooltipItems,
-                    identities: [],
-                    coordinates: [event.clientX, event.clientY],
-                    isTouchEvent: false
-                });
-            }
-        });
-        this.svg.addEventListener("mousemove", (event: MouseEvent) => {
-            if (this.tooltipItems.length > 0) {
-                this.host.tooltipService.move({
-                    dataItems: this.tooltipItems,
-                    identities: [],
-                    coordinates: [event.clientX, event.clientY],
-                    isTouchEvent: false
-                });
-            }
-        });
-        this.svg.addEventListener("mouseout", () => {
-            this.host.tooltipService.hide({
-                immediately: true,
-                isTouchEvent: false
+        const show = (x: number, y: number) => {
+            if (!this.tooltipItems.length || !this.host.tooltipService.enabled()) return;
+            this.host.tooltipService.show({
+                dataItems: this.tooltipItems, identities: this.identities,
+                coordinates: [x, y], isTouchEvent: false
             });
+        };
+        const hide = () => this.host.tooltipService.hide({ immediately: true, isTouchEvent: false });
+        this.svg.addEventListener("mouseenter", event => show(event.clientX, event.clientY));
+        this.svg.addEventListener("mousemove", event => {
+            if (!this.tooltipItems.length || !this.host.tooltipService.enabled()) return;
+            this.host.tooltipService.move({
+                dataItems: this.tooltipItems, identities: this.identities,
+                coordinates: [event.clientX, event.clientY], isTouchEvent: false
+            });
+        });
+        this.svg.addEventListener("mouseleave", hide);
+        this.svg.addEventListener("focus", () => {
+            if (!this.svg.matches(":focus-visible")) return;
+            const rect = this.scoreTextEl.getBoundingClientRect();
+            show(rect.right, rect.top);
+        });
+        this.svg.addEventListener("blur", hide);
+        this.svg.addEventListener("keydown", event => {
+            if (event.key === "Escape") hide();
         });
 
         const defs = createSvgEl("defs", {});
@@ -510,6 +515,16 @@ export class Visual implements IVisual {
             this.formattingSettings.npsThresholdsCard.visible = isNps;
             this.formattingSettings.closedLoopCard.visible = isClosedLoop;
 
+            // High-contrast accessibility support
+            const palette = this.host.colorPalette;
+            const isHighContrast = Boolean(palette.isHighContrast);
+
+            this.root.classList.toggle("high-contrast", isHighContrast);
+            if (isHighContrast) {
+                this.root.style.setProperty("--gauge-fg", palette.foreground.value);
+                this.root.style.setProperty("--gauge-bg", palette.background.value);
+            }
+            this.identities = [];
             // Show onboarding landing page when no Score field is bound
             if (this.handleLandingPage(options)) {
                 this.events.renderingFinished(options);
@@ -522,10 +537,6 @@ export class Visual implements IVisual {
             const minDays = Math.max(0, Number.isFinite(rawMinDays) ? rawMinDays : 0);
             const maxDays = Math.max(minDays + 1, Number.isFinite(rawMaxDays) ? rawMaxDays : 14);
 
-            // High-contrast accessibility support
-            const palette = this.host.colorPalette;
-            const isHighContrast = Boolean(palette.isHighContrast);
-
             const goodHex = normalizeHex(this.formattingSettings.colorsCard.goodColor.value?.value, "#4EA680");
             const okayHex = normalizeHex(this.formattingSettings.colorsCard.okayColor.value?.value, "#D69E36");
             const badHex = normalizeHex(this.formattingSettings.colorsCard.badColor.value?.value, "#DF7A7A");
@@ -535,6 +546,11 @@ export class Visual implements IVisual {
             const formatString = scoreColumn?.format;
             const rawVal = dataView?.single?.value;
             const hasValue = typeof rawVal === "number" && Number.isFinite(rawVal);
+
+            if (hasValue && scoreColumn?.queryName) {
+                this.identities = [this.host.createSelectionIdBuilder()
+                    .withMeasure(scoreColumn.queryName).createSelectionId()];
+            }
 
             // Scale labels
             this.minLabelEl.textContent = isClosedLoop ? String(minDays) : (isNps ? "-100" : "0");
@@ -555,8 +571,11 @@ export class Visual implements IVisual {
                 "stroke",
                 isHighContrast ? palette.foreground.value : "rgba(148,163,184,0.24)"
             );
-            this.trackPath.setAttribute("stroke-opacity", isHighContrast ? "0.25" : "1");
+            this.trackPath.setAttribute("stroke-opacity", isHighContrast ? "0.4" : "1");
 
+            this.badgeRectEl.setAttribute("stroke", isHighContrast ? palette.foreground.value : "none");
+            const bounds = `Minimum ${this.minLabelEl.textContent}, maximum ${this.maxLabelEl.textContent}`;
+            this.svg.setAttribute("aria-description", bounds);
             if (!hasValue) {
                 this.activePath.style.display = "none";
                 this.markerEl.style.display = "none";
@@ -568,7 +587,7 @@ export class Visual implements IVisual {
                 this.badgeTextEl.style.display = showBadge ? "" : "none";
                 this.badgeRectEl.setAttribute("x", "78");
                 this.badgeRectEl.setAttribute("width", "84");
-                this.badgeRectEl.setAttribute("fill", "rgba(148,163,184,0.16)");
+                this.badgeRectEl.setAttribute("fill", isHighContrast ? "transparent" : "rgba(148,163,184,0.16)");
                 this.badgeTextEl.textContent = "No data";
                 this.badgeTextEl.setAttribute("fill", scaleColor);
                 this.tooltipItems = [
@@ -671,7 +690,7 @@ export class Visual implements IVisual {
             const baseHex = band === "good" ? goodHex : band === "okay" ? okayHex : badHex;
             const pair: ColorPair = isHighContrast
                 ? {
-                    dot: palette.foregroundSelected.value,
+                    dot: palette.foreground.value,
                     arc: palette.foreground.value,
                     text: palette.foreground.value,
                     badgeBg: "transparent"
@@ -706,7 +725,6 @@ export class Visual implements IVisual {
             this.badgeRectEl.setAttribute("x", bx);
             this.badgeRectEl.setAttribute("width", String(badgeW));
             this.badgeRectEl.setAttribute("fill", pair.badgeBg);
-            this.badgeRectEl.setAttribute("stroke", isHighContrast ? palette.foreground.value : "none");
             this.badgeTextEl.textContent = label;
             this.badgeTextEl.setAttribute("fill", pair.text);
 
@@ -718,6 +736,7 @@ export class Visual implements IVisual {
                 { displayName: "Range", value: targetRangeText }
             ];
 
+            this.svg.setAttribute("aria-description", `${bounds}. Range: ${targetRangeText}`);
             this.svg.setAttribute("aria-label", isClosedLoop
                 ? `${measureDisplayName}: ${scoreText} Days, ${label}`
                 : `${measureDisplayName}: ${scoreText}, ${label}`);
