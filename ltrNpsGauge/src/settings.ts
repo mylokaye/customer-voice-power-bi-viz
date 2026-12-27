@@ -15,6 +15,7 @@ const modeOptions: powerbi.IEnumMember[] = [
 ];
 
 const surfaceThemeOptions: powerbi.IEnumMember[] = [
+    { displayName: "Auto", value: "auto" },
     { displayName: "Light", value: "light" },
     { displayName: "Dark", value: "dark" }
 ];
@@ -34,6 +35,12 @@ class GaugeModeCardSettings extends FormattingSettingsCard {
         value: surfaceThemeOptions[0]
     });
 
+    fontFamily = new formattingSettings.FontPicker({
+        name: "fontFamily",
+        displayName: "Font",
+        value: "Inter"
+    });
+
     showScaleLabels = new formattingSettings.ToggleSwitch({
         name: "showScaleLabels",
         displayName: "Show min/max labels",
@@ -51,6 +58,7 @@ class GaugeModeCardSettings extends FormattingSettingsCard {
     slices: Array<FormattingSettingsSlice> = [
         this.mode,
         this.surfaceTheme,
+        this.fontFamily,
         this.showScaleLabels,
         this.showBadge
     ];

@@ -221,6 +221,9 @@ export class Visual implements IVisual {
     private minLabelEl: SVGTextElement;
     private maxLabelEl: SVGTextElement;
     private markerEl: SVGCircleElement;
+    private readonly caption = createSvgEl("text", {
+        x: "120", y: "65", "text-anchor": "middle", "font-size": "10", "font-weight": "500"
+    });
     private scoreTextEl: SVGTextElement;
     private unitTextEl: SVGTextElement;
     private badgeRectEl: SVGRectElement;
@@ -250,10 +253,12 @@ export class Visual implements IVisual {
         this.root.className = "ltr-nps-gauge-root";
         options.element.appendChild(this.root);
 
+        const interactive = () => this.host.hostCapabilities?.allowInteractions !== false;
         // Native Power BI right-click context menu
         this.root.addEventListener("contextmenu", (event: MouseEvent) => {
+            if (!interactive()) return;
             event.preventDefault();
-            const point = [this.activePath, this.markerEl, this.scoreTextEl, this.unitTextEl,
+            const point = [this.caption, this.activePath, this.markerEl, this.scoreTextEl, this.unitTextEl,
                 this.badgeRectEl, this.badgeTextEl].some(el => el === event.target);
             const keyboard = event.target === this.svg && event.button !== 2;
             const identity = point || keyboard ? this.identities[0] : undefined;
@@ -278,16 +283,18 @@ export class Visual implements IVisual {
 
         // Native Power BI Tooltips (supports default & Report Page Tooltips)
         const show = (x: number, y: number) => {
-            if (!this.tooltipItems.length || !this.host.tooltipService.enabled()) return;
+            if (!interactive() || !this.tooltipItems.length || !this.host.tooltipService.enabled()) return;
             this.host.tooltipService.show({
                 dataItems: this.tooltipItems, identities: this.identities,
                 coordinates: [x, y], isTouchEvent: false
             });
         };
-        const hide = () => this.host.tooltipService.hide({ immediately: true, isTouchEvent: false });
+        const hide = () => {
+            if (interactive()) this.host.tooltipService.hide({ immediately: true, isTouchEvent: false });
+        };
         this.svg.addEventListener("mouseenter", event => show(event.clientX, event.clientY));
         this.svg.addEventListener("mousemove", event => {
-            if (!this.tooltipItems.length || !this.host.tooltipService.enabled()) return;
+            if (!interactive() || !this.tooltipItems.length || !this.host.tooltipService.enabled()) return;
             this.host.tooltipService.move({
                 dataItems: this.tooltipItems, identities: this.identities,
                 coordinates: [event.clientX, event.clientY], isTouchEvent: false
@@ -382,6 +389,7 @@ export class Visual implements IVisual {
             "letter-spacing": "-0.02em"
         });
         this.scoreTextEl.style.fontVariantNumeric = "tabular-nums";
+        this.svg.appendChild(this.caption);
         this.svg.appendChild(this.scoreTextEl);
 
         this.unitTextEl = createSvgEl("text", {
@@ -505,8 +513,28 @@ export class Visual implements IVisual {
             const mode = String(this.formattingSettings.gaugeModeCard.mode.value?.value ?? "ltr");
             const isNps = mode === "nps";
             const isClosedLoop = mode === "closedLoop";
-            const isDark = String(this.formattingSettings.gaugeModeCard.surfaceTheme.value?.value ?? "light") === "dark";
-            const showScale = Boolean(this.formattingSettings.gaugeModeCard.showScaleLabels.value);
+            const palette = this.host.colorPalette;
+            const gauge = this.formattingSettings.gaugeModeCard;
+            const surface = gauge.surfaceTheme.value?.value ?? "auto";
+            const background = normalizeHex(palette.background?.value, "#FFFFFF");
+            const isDark = surface === "dark" ||
+                (surface === "auto" && relLuminance(hexToRgb(background)) < 0.18);
+            this.root.style.setProperty("--gauge-font", gauge.fontFamily.value || "Inter");
+
+            // Use the report's sentiment palette only for unset colour pickers.
+            const colors = this.formattingSettings.colorsCard;
+            const saved = dataView?.metadata.objects?.colors;
+            if (surface === "auto") {
+                if (saved?.goodColor == null) colors.goodColor.value = { value: normalizeHex(palette.positive?.value, colors.goodColor.value.value) };
+                if (saved?.okayColor == null) colors.okayColor.value = { value: normalizeHex(palette.neutral?.value, colors.okayColor.value.value) };
+                if (saved?.badColor == null) colors.badColor.value = { value: normalizeHex(palette.negative?.value, colors.badColor.value.value) };
+            }
+
+            const { width, height } = options.viewport;
+            const compact = width < 210 || height < 147;
+            const expanded = width >= 360 && height >= 252;
+            this.svg.setAttribute("viewBox", compact ? "27 19 186 136" : "0 0 240 168");
+            const showScale = !compact && Boolean(gauge.showScaleLabels.value);
             const showBadge = Boolean(this.formattingSettings.gaugeModeCard.showBadge.value);
 
             this.root.classList.toggle("dark", isDark);
@@ -516,7 +544,6 @@ export class Visual implements IVisual {
             this.formattingSettings.closedLoopCard.visible = isClosedLoop;
 
             // High-contrast accessibility support
-            const palette = this.host.colorPalette;
             const isHighContrast = Boolean(palette.isHighContrast);
 
             this.root.classList.toggle("high-contrast", isHighContrast);
@@ -543,7 +570,8 @@ export class Visual implements IVisual {
 
             const scoreColumn = dataView?.metadata?.columns?.[0];
             const measureDisplayName = scoreColumn?.displayName || "Score";
-            const formatString = scoreColumn?.format;
+            const formatString = valueFormatter.getFormatString(scoreColumn,
+                { objectName: "general", propertyName: "formatString" }, true) || scoreColumn?.format;
             const rawVal = dataView?.single?.value;
             const hasValue = typeof rawVal === "number" && Number.isFinite(rawVal);
 
@@ -563,9 +591,28 @@ export class Visual implements IVisual {
             this.minLabelEl.style.display = showScale ? "" : "none";
             this.maxLabelEl.style.display = showScale ? "" : "none";
 
+            this.caption.style.display = expanded ? "" : "none";
+            this.caption.textContent = measureDisplayName;
+            this.caption.setAttribute("fill", scaleColor);
+            this.caption.setAttribute("font-size", "10");
+            if (expanded && this.caption.getComputedTextLength() > 86) {
+                this.caption.setAttribute("font-size", "8");
+                const letters = Array.from(measureDisplayName);
+                let low = 0;
+                let high = letters.length;
+                while (low < high) {
+                    const mid = Math.ceil((low + high) / 2);
+                    this.caption.textContent = letters.slice(0, mid).join("") + "…";
+                    if (this.caption.getComputedTextLength() <= 86) low = mid;
+                    else high = mid - 1;
+                }
+                this.caption.textContent = letters.slice(0, low).join("") + "…";
+            }
+            this.badgeTextEl.setAttribute("font-size", compact ? "15" : "13");
+            const scoreSize = (isClosedLoop ? 38 : 40) + (compact ? 4 : expanded ? -4 : 0);
             // Center score & unit positioning
             this.scoreTextEl.setAttribute("y", isClosedLoop ? "101" : "112");
-            this.scoreTextEl.setAttribute("font-size", isClosedLoop ? "38" : "40");
+            this.scoreTextEl.setAttribute("font-size", String(scoreSize));
 
             this.trackPath.setAttribute(
                 "stroke",
@@ -583,7 +630,7 @@ export class Visual implements IVisual {
                 this.scoreTextEl.setAttribute("fill", scaleColor);
                 this.unitTextEl.style.display = isClosedLoop ? "" : "none";
                 this.unitTextEl.setAttribute("fill", scaleColor);
-                this.badgeRectEl.style.display = showBadge ? "" : "none";
+                this.badgeRectEl.style.display = showBadge && !compact ? "" : "none";
                 this.badgeTextEl.style.display = showBadge ? "" : "none";
                 this.badgeRectEl.setAttribute("x", "78");
                 this.badgeRectEl.setAttribute("width", "84");
@@ -713,14 +760,14 @@ export class Visual implements IVisual {
             this.scoreTextEl.setAttribute("fill", pair.text);
             const textWidth = this.scoreTextEl.getComputedTextLength();
             if (textWidth > 118) {
-                this.scoreTextEl.setAttribute("font-size", String((isClosedLoop ? 38 : 40) * 118 / textWidth));
+                this.scoreTextEl.setAttribute("font-size", String(scoreSize * 118 / textWidth));
             }
 
             this.unitTextEl.style.display = isClosedLoop ? "" : "none";
             this.unitTextEl.setAttribute("fill", pair.text);
 
             const bx = (120 - badgeW / 2).toFixed(1);
-            this.badgeRectEl.style.display = showBadge ? "" : "none";
+            this.badgeRectEl.style.display = showBadge && !compact ? "" : "none";
             this.badgeTextEl.style.display = showBadge ? "" : "none";
             this.badgeRectEl.setAttribute("x", bx);
             this.badgeRectEl.setAttribute("width", String(badgeW));

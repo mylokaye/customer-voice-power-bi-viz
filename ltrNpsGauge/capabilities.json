@@ -7,6 +7,11 @@
         }
     ],
     "objects": {
+        "general": {
+            "properties": {
+                "formatString": { "type": { "formatting": { "formatString": true } } }
+            }
+        },
         "gaugeMode": {
             "properties": {
                 "mode": {
@@ -21,11 +26,13 @@
                 "surfaceTheme": {
                     "type": {
                         "enumeration": [
+                            { "displayName": "Auto", "value": "auto" },
                             { "displayName": "Light", "value": "light" },
                             { "displayName": "Dark", "value": "dark" }
                         ]
                     }
                 },
+                "fontFamily": { "type": { "formatting": { "fontFamily": true } } },
                 "showScaleLabels": {
                     "type": { "bool": true }
                 },

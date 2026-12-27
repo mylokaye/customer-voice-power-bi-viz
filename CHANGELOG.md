@@ -1,5 +1,12 @@
 # LTR, NPS & Closed Loop Gauge
 
+## 1.3.0 — 2026-12-27
+
+- Add Auto surface mode with report sentiment colours, a configurable font and priority for saved colour overrides and high contrast.
+- Adapt the gauge to compact tiles and larger report canvases. Large gauges show the measure name.
+- Honour host interaction permissions and refresh the measure format on data updates.
+- Exercise the packaged visual in Chrome before publishing.
+
 ## 1.2.5 — 2026-12-27
 
 - Pass the bound score measure to Power BI for data-point context menus and tooltips. Keep the background menu separate.

@@ -22,6 +22,9 @@ jobs:
         working-directory: ltrNpsGauge
       - run: npm run build
         working-directory: ltrNpsGauge
+      - name: Test packaged gauge in Chrome
+        run: node tests/package-smoke.mjs
+        working-directory: ltrNpsGauge
       - name: Publish versioned visual
         env:
           GH_TOKEN: ${{ github.token }}
