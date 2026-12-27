@@ -69,5 +69,7 @@
   "Gauge_Thresholdadjusted": "Grænse justeret",
   "Gauge_Thresholdsadjusted": "Grænser justeret",
   "Gauge_ignoredusingsavedbands": "ignoreret, bruger gemte intervaller",
-  "Gauge_to": "til"
+  "Gauge_to": "til",
+  "Gauge_TargetMarker": "Målmarkør",
+  "Gauge_Thickness": "Tykkelse"
 }

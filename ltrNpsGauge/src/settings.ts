@@ -247,6 +247,22 @@ class MarkerCard extends FormattingSettingsCard {
     slices = [this.show, this.radius, this.color];
 }
 
+class TargetMarkerCard extends FormattingSettingsCard {
+    name = "targetMarker";
+    displayName = "Target marker";
+    displayNameKey = "Gauge_TargetMarker";
+    show = toggle("show", true);
+    thickness = new formattingSettings.NumUpDown({
+        name: "thickness", displayName: "Thickness", displayNameKey: "Gauge_Thickness", value: 3,
+        options: {
+            minValue: { type: powerbi.visuals.ValidatorType.Min, value: 1 },
+            maxValue: { type: powerbi.visuals.ValidatorType.Max, value: 6 }
+        }
+    });
+    color = colorPicker();
+    slices = [this.show, this.thickness, this.color];
+}
+
 class TooltipCard extends FormattingSettingsCard {
     name = "tooltipSettings";
     displayName = "Tooltips";
@@ -265,6 +281,7 @@ export class VisualFormattingSettingsModel extends FormattingSettingsModel {
     statusLabel = new TextCard("statusLabel", "Status label", "Gauge_Statuslabel", 13, true);
     scaleLabels = new TextCard("scaleLabels", "Scale labels", "Gauge_Scalelabels", 11, false);
     marker = new MarkerCard();
+    targetMarker = new TargetMarkerCard();
     tooltipSettings = new TooltipCard();
 
     localizeOptions(manager: powerbi.extensibility.ILocalizationManager): void {
@@ -283,6 +300,6 @@ export class VisualFormattingSettingsModel extends FormattingSettingsModel {
         this.npsThresholdsCard,
         this.closedLoopCard,
         this.colorsCard,
-        this.callout, this.statusLabel, this.scaleLabels, this.marker, this.tooltipSettings
+        this.callout, this.statusLabel, this.scaleLabels, this.marker, this.targetMarker, this.tooltipSettings
     ];
 }

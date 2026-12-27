@@ -363,6 +363,13 @@
       background: #F0F3F8;
       color: #1E2430;
     }
+    .target-bar { justify-content: flex-start; gap: 20px; font-size: 13px; }
+    .target-bar [hidden], .target-bar[hidden] { display: none; }
+    .target-bar label { font-weight: 600; }
+    .target-bar input { accent-color: #138565; vertical-align: middle; }
+    .target-bar input[type=color] { width: 36px; height: 28px; padding: 2px; cursor: pointer; }
+    .target-bar .num-field { color: inherit; }
+    .target-bar input:invalid { outline: 2px solid #d55353; }
   </style>
 </head>
 <body>
@@ -417,10 +424,24 @@
       <button type="button" class="reset-btn" onclick="resetColors()">Reset defaults</button>
     </div>
 
+    <div class="palette-bar target-bar" id="targetBar" role="group" aria-label="Target marker">
+      <div><input id="targetVisible" type="checkbox" checked> <label for="targetVisible">Show target marker</label></div>
+      <div class="num-field" id="ltrGoal"><label for="ltrTarget">LTR target</label>
+        <input id="ltrTarget" type="number" min="0" max="10" step="any" value="8"></div>
+      <div class="num-field" id="npsGoal" hidden><label for="npsTarget">NPS target</label>
+        <input id="npsTarget" type="number" min="-100" max="100" step="any" value="35"></div>
+      <span id="clGoal" hidden>Uses On target max below</span>
+      <div><label for="targetWidth">Thickness</label>
+        <input id="targetWidth" type="range" min="1" max="6" value="3">
+        <output id="targetWidthValue" for="targetWidth">3</output></div>
+      <div><label for="targetColor">Line color</label>
+        <input id="targetColor" type="color" value="#334155"></div>
+    </div>
+
     <!-- LTR Panel -->
     <div id="panel-ltr" role="tabpanel" aria-labelledby="tab-ltr">
       <p class="sub">
-        Preview all 11 states from <code>ltr-score.svg</code> (with live custom palette) or the exported <code>@2x</code> PNGs in <code>adaptive-card/</code>.
+        The target line shows the goal. LTR bands stay fixed. Live styles and targets apply to the SVG previews only.
       </p>
 
       <div class="hero">
@@ -432,7 +453,7 @@
           <label for="slider">Interactive preview:</label>
           <input id="slider" type="range" min="0" max="10" step="1" value="9" />
           <div class="snippet">
-            Markup: <code id="codePreview">&lt;img src="ltr-score.svg#ltr9" width="240" height="168"&gt;</code>
+            Static asset: <code id="codePreview">&lt;img src="ltr-score.svg#ltr9" width="240" height="168"&gt;</code>
           </div>
         </div>
         <div class="hero-preview" id="liveLtrWrap"></div>
@@ -445,20 +466,20 @@
     <!-- NPS Panel (-100 to +100) -->
     <div id="panel-nps" role="tabpanel" aria-labelledby="tab-nps" hidden>
       <p class="sub">
-        All 201 states (<code>-100</code> to <code>+100</code>) from <code>nps-score.svg</code> with live custom palette and self-adjusting contrast.
+        Set a target to compare NPS scores, or clear it to restore the default bands. Hiding the line keeps the comparison active.
       </p>
 
       <div class="hero">
         <div class="hero-controls">
           <div class="bands">
-            <span class="band-chip"><span class="band-dot" id="chipBadDot"></span>-100 to +18 · Off target</span>
-            <span class="band-chip"><span class="band-dot" id="chipOkayDot"></span>+19 to +29 · On target</span>
-            <span class="band-chip"><span class="band-dot" id="chipGoodDot"></span>+30 to +100 · Above target</span>
+            <span class="band-chip"><span class="band-dot" id="chipBadDot"></span><span id="npsBad">-100 to +18 · Off target</span></span>
+            <span class="band-chip"><span class="band-dot" id="chipOkayDot"></span><span id="npsOkay">+19 to +29 · On target</span></span>
+            <span class="band-chip"><span class="band-dot" id="chipGoodDot"></span><span id="npsGood">+30 to +100 · Above target</span></span>
           </div>
           <label for="npsSlider">Interactive preview:</label>
           <input id="npsSlider" type="range" min="-100" max="100" step="1" value="30" />
           <div class="snippet">
-            Markup: <code id="npsCodePreview">&lt;img src="nps-score.svg#nps30" width="240" height="168"&gt;</code>
+            Static asset: <code id="npsCodePreview">&lt;img src="nps-score.svg#nps30" width="240" height="168"&gt;</code>
           </div>
         </div>
         <div class="hero-preview" id="liveNpsWrap"></div>
@@ -508,14 +529,10 @@
       clMin: 0,
       clMax: 14,
       clOnMax: 7,
+      targetColor: null,
       colors: { ...DEFAULTS },
     };
 
-    const LTR_COORDS = [
-      [48.58, 137.99], [44.05, 109.35], [50.57, 81.09], [67.21, 57.33],
-      [91.53, 41.53], [120.00, 36.00], [148.47, 41.53], [172.79, 57.33],
-      [189.43, 81.09], [195.95, 109.35], [191.42, 137.99],
-    ];
     const NPS_PRESETS = [-100, -50, 0, 18, 19, 24, 29, 30, 50, 75, 100];
 
     // --- Color & WCAG Contrast Engine ---
@@ -654,7 +671,24 @@
       good: arcDeg(npsDeg(30), npsDeg(100), 0),
     };
 
-    function buildGaugeSvg({ pillD, cx, cy, scoreText, unitText = '', label, badgeW, minLabel, maxLabel, pair }) {
+    function readGoal(id) {
+      const input = document.getElementById(id);
+      return input.validity.valid && Number.isFinite(input.valueAsNumber) ? input.valueAsNumber : null;
+    }
+
+    function targetTick(goal, min, max) {
+      if (goal === null || !document.getElementById('targetVisible').checked) return '';
+      const angle = 160 + (goal - min) / (max - min) * 220;
+      const color = state.targetColor ?? (state.dark ? '#F1F5F9' : '#334155');
+      const outline = relLuminance(hexToRgb(color)) > 0.18 ? '#0F172A' : '#FFFFFF';
+      const width = document.getElementById('targetWidth').valueAsNumber;
+      return `<g transform="translate(120 112) rotate(${angle})" stroke-linecap="round">
+        <line x1="63" x2="89" stroke="${outline}" stroke-width="${width + 3}"/>
+        <line x1="63" x2="89" stroke="${color}" stroke-width="${width}"/>
+      </g>`;
+    }
+
+    function buildGaugeSvg({ goal, pillD, cx, cy, scoreText, unitText = '', label, badgeW, minLabel, maxLabel, pair }) {
       const bx = (120 - badgeW / 2).toFixed(1);
       const scaleFill = state.dark ? '#94A3B8' : '#8A94A6';
       const scoreY = unitText ? '101' : '112';
@@ -662,11 +696,13 @@
       const unitMarkup = unitText
         ? `<text x="120" y="117" text-anchor="middle" fill="${pair.text}" fill-opacity="0.78" style="font-size:12px;font-weight:500;">${unitText}</text>`
         : '';
-      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 168" width="240" height="168">
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 168" width="240" height="168" role="img"
+        aria-label="${scoreText} ${unitText}, ${label}${goal === null ? '' : ', target ' + goal}">
         <path d="${TRACK_D}" fill="none" stroke="rgba(148,163,184,0.24)" stroke-width="22" stroke-linecap="round"/>
         <path d="${pillD}" fill="none" stroke="${pair.arc}" stroke-width="22" stroke-linecap="round"/>
         <text x="48.58" y="163" text-anchor="middle" fill="${scaleFill}" style="font-size:11px;font-weight:500;font-variant-numeric:tabular-nums;">${minLabel}</text>
         <text x="191.42" y="163" text-anchor="middle" fill="${scaleFill}" style="font-size:11px;font-weight:500;font-variant-numeric:tabular-nums;">${maxLabel}</text>
+        ${targetTick(goal, Number(minLabel), Number(maxLabel))}
         <circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="6.6" fill="${pair.dot}" stroke="#FFFFFF" stroke-width="2.5" filter="url(#live-dot-shadow)"/>
         <text x="120" y="${scoreY}" text-anchor="middle" fill="${pair.text}" style="font-size:${scoreSize};font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-0.02em;">${scoreText}</text>
         ${unitMarkup}
@@ -676,7 +712,7 @@
     }
 
     function renderLtrSvg(score, pairs) {
-      const [cx, cy] = LTR_COORDS[score];
+      const [cx, cy] = ptDeg(160 + score * 22);
       const band = score <= 6 ? 'bad' : score <= 8 ? 'okay' : 'good';
       const meta = {
         bad: { label: 'Detractor', bw: 88 },
@@ -684,6 +720,7 @@
         good: { label: 'Promoter', bw: 86 },
       }[band];
       return buildGaugeSvg({
+        goal: readGoal("ltrTarget"),
         pillD: LTR_PILLS[band],
         cx,
         cy,
@@ -698,14 +735,23 @@
 
     function renderNpsSvg(score, pairs) {
       const [cx, cy] = ptDeg(npsDeg(score));
-      const band = score <= 18 ? 'bad' : score <= 29 ? 'okay' : 'good';
+      const goal = readGoal('npsTarget');
+      const band = goal === null
+        ? (score <= 18 ? 'bad' : score <= 29 ? 'okay' : 'good')
+        : (score < goal ? 'bad' : score > goal ? 'good' : 'okay');
+      let pillD = NPS_PILLS[band];
+      if (goal !== null) {
+        const start = band === 'bad' ? -100 : band === 'good' ? goal : Math.max(-100, goal - 1);
+        const end = band === 'bad' ? goal : band === 'good' ? 100 : Math.min(100, goal + 1);
+        pillD = arcDeg(npsDeg(start), npsDeg(end), npsDeg(end) - npsDeg(start) > 180 ? 1 : 0);
+      }
       const meta = {
         bad: { label: 'Off target', bw: 88 },
         okay: { label: 'On target', bw: 84 },
         good: { label: 'Above target', bw: 104 },
       }[band];
       return buildGaugeSvg({
-        pillD: NPS_PILLS[band],
+        goal, pillD,
         cx,
         cy,
         scoreText: score > 0 ? `+${score}` : String(score),
@@ -735,7 +781,7 @@
       }
 
       return buildGaugeSvg({
-        pillD,
+        goal: onMax, pillD,
         cx,
         cy,
         scoreText: String(clamped),
@@ -764,6 +810,15 @@
           <span class="swatch-meta">${p.ratio}:1</span>
         `;
       }
+
+      const goal = readGoal('npsTarget');
+      const signed = goal > 0 ? '+' + goal : String(goal);
+      document.getElementById('npsBad').textContent = (goal === null ? '-100 to +18' : '< ' + signed) + ' · Off target';
+      document.getElementById('npsOkay').textContent = (goal === null ? '+19 to +29' : '= ' + signed) + ' · On target';
+      document.getElementById('npsGood').textContent = (goal === null ? '+30 to +100' : '> ' + signed) + ' · Above target';
+      document.getElementById('targetWidthValue').value = document.getElementById('targetWidth').value;
+      document.getElementById('targetColor').value = state.targetColor ?? (state.dark ? '#F1F5F9' : '#334155');
+      syncTargetBar();
 
       // Update NPS legend dots
       document.getElementById('chipBadDot').style.background = pairs.bad.dot;
@@ -853,8 +908,15 @@
       state.mode = nextMode;
       renderAll();
     }
+    function syncTargetBar() {
+      document.getElementById('targetBar').hidden = state.tab === 'ltr' && state.mode === 'png';
+      for (const tab of ['ltr', 'nps', 'cl']) {
+        document.getElementById(tab + 'Goal').hidden = tab !== state.tab;
+      }
+    }
     function setTab(tab) {
       state.tab = tab;
+      syncTargetBar();
       const titles = {
         ltr: 'LTR Score Live Preview',
         nps: 'NPS Live Preview',
@@ -874,6 +936,9 @@
       renderAll();
     }
     function resetColors() {
+      state.targetColor = null;
+      document.getElementById('targetWidth').value = '3';
+      document.getElementById('targetVisible').checked = true;
       state.colors = { ...DEFAULTS };
       document.getElementById('pickGood').value = DEFAULTS.good;
       document.getElementById('pickOkay').value = DEFAULTS.okay;
@@ -881,6 +946,10 @@
       renderAll();
     }
 
+    document.getElementById('targetBar').addEventListener('input', event => {
+      if (event.target.id === 'targetColor') state.targetColor = event.target.value;
+      renderAll();
+    });
     document.getElementById('slider').addEventListener('input', (e) => setScore(e.target.value));
     document.getElementById('npsSlider').addEventListener('input', (e) => setNps(e.target.value));
     document.getElementById('clSlider').addEventListener('input', (e) => setClDays(e.target.value));

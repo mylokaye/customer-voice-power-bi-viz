@@ -23,18 +23,18 @@ Test score = SELECTEDVALUE(Scores[Points])
 SWITCH(SELECTEDVALUE('Display'[Style]), "Percent", "0%", "0.0")
 ```
 
-Use single-select slicers for Case and Style. Bind Test score to a native card and three gauges, one per mode. Keep a copy with 1.2.5 before importing 1.3.0. Repeat the checks after publishing to a test workspace.
+Use single-select slicers for Case and Style. Bind Test score to a native card and three gauges, one per mode. For upgrade tests, save a copy with the earlier package before importing the build under test. Repeat the checks after publishing to a test workspace.
 
 - Compare the card, gauge and tooltip while changing Style on One. Expect 1.0 and 100% in en-US. The LTR band stays Detractor. Repeat with a calculation group that changes the format if available.
 - Check Blank, Zero, Negative and Over. Only Blank shows No data. Out-of-range values remain visible with the marker at a limit. Boundary is Passive for LTR.
 - Save a bookmark on Promoter. Change a report filter, restore the bookmark and reset to default. Check the tooltip and status follow the displayed value.
 - Check saved mode, thresholds, colours and explicit Light/Dark settings after upgrade. Change report sentiment colours under Auto. Verify a saved colour stays fixed, then reset it. Check high contrast.
 - Attach a report-page tooltip. Compare its filter context with the native card. Check background and marker menus separately. Verify keyboard focus, Escape and screen-reader bounds.
-- Resize to 150 × 105, 240 × 168 and 400 × 280. Check compact status, normal scale and expanded caption. Repeat in mobile layout and focus mode. Inspect PDF and PowerPoint exports for clipped labels.
+- Resize to 150 × 105, 240 × 168 and 400 × 280. Check compact status, normal scale and a single native title at every size. Repeat in mobile layout and focus mode. Inspect PDF and PowerPoint exports for clipped labels.
 
-## Upgrade to 1.4.0
+## Targets and tooltip measures (1.4.0 and later)
 
-Save a copy with 1.3.0 and import 1.4.0 over the existing visual. Check the score-only cases before adding fields. Create these measures separately.
+Check the score-only cases before adding fields. Create these measures separately.
 
 ```dax
 Test goal = IF(SELECTEDVALUE('Display'[Style]) = "Decimal", 9, BLANK())
@@ -52,10 +52,18 @@ Format Test share as a percentage. Bind Test goal to Target and Test share to To
 - Verify the report-page tooltip receives the current filters. Return to the default tooltip and check Enter and Escape.
 - Remove Target first, then Tooltips. Confirm the original thresholds, format settings and score binding survive. Repeat in reverse order.
 
-## Upgrade to 1.6.0
+## Formatting and languages (1.6.0 and later)
 
-1. Save a copy of the 1.4.0 report. Import 1.6.0 and confirm the score, target, extra measures and existing format settings persist.
+1. Import the new package into a copy of the report and confirm the score, target, extra measures and existing format settings persist.
 2. Change the shared font, override the status font, then reset the status card. Confirm the scale and score keep their own styles.
 3. Set decimal places to zero on Boundary. Confirm the LTR band remains Passive and the tooltip retains the original precision.
 4. Test the current-score marker and tooltip switches. Check high contrast with custom colours.
 5. Repeat in the five supported Power BI languages. Check the onboarding hint, field names, format pane, compact status, day label and blank score.
+
+## Title, icon and target line (1.6.2)
+
+- Confirm the Visualizations pane shows a dark arc and green marker. Enable the native title and resize the gauge. Only one title should appear.
+- With Decimal selected, choose Promoter. The LTR score and goal both equal 9. Check the line crosses the arc behind the score dot. Switch to Boundary to separate them.
+- Change target thickness and colour, then hide the target line. Confirm the score dot, tooltip and classification are unchanged.
+- Select Percent to return a blank goal. Check that the line disappears and the configured bands apply. Repeat with a goal beyond the axis maximum.
+- Check the line in high contrast, at both scale limits and with a custom Closed Loop scale.

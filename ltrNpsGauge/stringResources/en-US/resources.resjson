@@ -69,5 +69,7 @@
   "Gauge_Thresholdadjusted": "Threshold adjusted",
   "Gauge_Thresholdsadjusted": "Thresholds adjusted",
   "Gauge_ignoredusingsavedbands": "ignored, using saved bands",
-  "Gauge_to": "to"
+  "Gauge_to": "to",
+  "Gauge_TargetMarker": "Target marker",
+  "Gauge_Thickness": "Thickness"
 }

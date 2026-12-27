@@ -86,11 +86,14 @@ function test(resources) {
     check(calls[0].q === "score" && calls[1].identities[0].q === "score", "identities");
     update(9, 400, { colors: { goodColor: { solid: { color: "#123456" } } }, gaugeMode: { fontFamily: "Arial" } });
     check(marker.getAttribute("fill") === "#123456", "explicit color");
-    const caption = [...svg.querySelectorAll("text")].find(el => el.textContent === column.displayName);
-    check(caption.getBBox().width > 0 && getComputedStyle(caption).fontFamily.includes("Arial"), "expanded");
+    const hasCaption = () => [...svg.querySelectorAll("text")].some(el => el.textContent === column.displayName);
+    check(!hasCaption() && svg.ariaLabel.includes(column.displayName), "expanded without duplicate title");
+    check(getComputedStyle(svg.querySelector("text")).fontFamily.includes("Arial"), "expanded font");
+    interact();
+    check(calls.at(-1).dataItems[0].displayName === column.displayName, "measure name in tooltip");
     column.objects = { general: { formatString: "0%" } };
     update(1, 240, { gaugeMode: { surfaceTheme: "light" } });
-    check(!root.firstChild.classList.contains("dark") && caption.style.display === "none", "standard light");
+    check(!root.firstChild.classList.contains("dark") && !hasCaption(), "standard light");
     check(svg.ariaLabel.includes("100%"), "measure format");
     delete column.objects;
     update(8.5);
@@ -115,6 +118,30 @@ function test(resources) {
             table: { columns, rows: [values] }
         }] });
     }
+    const [outline, tick] = svg.querySelectorAll("line");
+    const targetGroup = tick.parentElement;
+    check(targetGroup.style.display === "none", "score only");
+    for (const [mode, value] of [["ltr", 9], ["ltr", 10], ["nps", 0], ["closedLoop", 7]]) {
+        table(mode, [score, target], [value, value]);
+        const center = new DOMPoint(76, 0).matrixTransform(targetGroup.transform.baseVal.consolidate().matrix);
+        check(targetGroup.style.display !== "none" && Math.abs(center.x - marker.cx.baseVal.value) < 0.01
+            && Math.abs(center.y - marker.cy.baseVal.value) < 0.01
+            && (tick.compareDocumentPosition(marker) & Node.DOCUMENT_POSITION_FOLLOWING), "target overlap " + mode);
+    }
+    table("ltr", [score, target], [9, 8], { targetMarker: { thickness: 5, color: { solid: { color: "#556677" } } } });
+    check(targetGroup.getAttribute("transform").includes("rotate(336)") && tick.getAttribute("stroke") === "#556677"
+        && tick.getAttribute("stroke-width") === "5", "independent target");
+    table("ltr", [score, target], [9, 8], { targetMarker: { show: false } });
+    check(targetGroup.style.display === "none" && svg.ariaDescription.includes("Goal"), "hidden target");
+    for (const values of [[9, null], [9, 11], [null, 8]]) {
+        table("ltr", [score, target], values);
+        check(targetGroup.style.display === "none", "missing or invalid target");
+    }
+    host.colorPalette.isHighContrast = true;
+    table("closedLoop", [score, target], [6, 5], { closedLoopSettings: { minDays: 2, maxDays: 8 } });
+    check(targetGroup.getAttribute("transform").includes("rotate(270)") && tick.getAttribute("stroke") === "#ffffff"
+        && outline.getAttribute("stroke") === "#121212", "custom scale high contrast");
+    host.colorPalette.isHighContrast = false;
     table("nps", [share, target, score, count], [0.42, 35, 25, 1234]);
     check(svg.ariaLabel.includes("25.0, Off target"), "NPS below dynamic target");
     svg.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));

@@ -69,5 +69,7 @@
   "Gauge_Thresholdadjusted": "Seuil ajusté",
   "Gauge_Thresholdsadjusted": "Seuils ajustés",
   "Gauge_ignoredusingsavedbands": "ignoré, seuils enregistrés appliqués",
-  "Gauge_to": "à"
+  "Gauge_to": "à",
+  "Gauge_TargetMarker": "Repère de cible",
+  "Gauge_Thickness": "Épaisseur"
 }

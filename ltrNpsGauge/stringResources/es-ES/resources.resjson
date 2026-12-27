@@ -69,5 +69,7 @@
   "Gauge_Thresholdadjusted": "Umbral ajustado",
   "Gauge_Thresholdsadjusted": "Umbrales ajustados",
   "Gauge_ignoredusingsavedbands": "se ignora, se usan los intervalos guardados",
-  "Gauge_to": "a"
+  "Gauge_to": "a",
+  "Gauge_TargetMarker": "Marcador de objetivo",
+  "Gauge_Thickness": "Grosor"
 }

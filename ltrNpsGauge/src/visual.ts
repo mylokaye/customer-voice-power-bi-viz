@@ -221,10 +221,12 @@ export class Visual implements IVisual {
     private activePath: SVGPathElement;
     private minLabelEl: SVGTextElement;
     private maxLabelEl: SVGTextElement;
-    private markerEl: SVGCircleElement;
-    private readonly caption = createSvgEl("text", {
-        x: "120", y: "65", "text-anchor": "middle", "font-size": "10", "font-weight": "500"
+    private readonly targetOutline = createSvgEl("line", {
+        x1: String(ARC_R - 13), x2: String(ARC_R + 13), "stroke-linecap": "round"
     });
+    private readonly targetLine = this.targetOutline.cloneNode(false) as SVGLineElement;
+    private readonly targetGroup = createSvgEl("g", { "aria-hidden": "true" });
+    private markerEl: SVGCircleElement;
     private scoreTextEl: SVGTextElement;
     private unitTextEl: SVGTextElement;
     private badgeRectEl: SVGRectElement;
@@ -268,7 +270,7 @@ export class Visual implements IVisual {
         this.root.addEventListener("contextmenu", (event: MouseEvent) => {
             if (!interactive()) return;
             event.preventDefault();
-            const point = [this.caption, this.activePath, this.markerEl, this.scoreTextEl, this.unitTextEl,
+            const point = [this.targetOutline, this.targetLine, this.activePath, this.markerEl, this.scoreTextEl, this.unitTextEl,
                 this.badgeRectEl, this.badgeTextEl].some(el => el === event.target);
             const keyboard = event.target === this.svg && event.button !== 2;
             const identity = point || keyboard ? this.identities[0] : undefined;
@@ -363,6 +365,9 @@ export class Visual implements IVisual {
             "stroke-linecap": "round"
         });
         this.svg.appendChild(this.activePath);
+        // Keep the current score dot on top when both values coincide.
+        this.targetGroup.append(this.targetOutline, this.targetLine);
+        this.svg.appendChild(this.targetGroup);
 
         const [xMin] = ptDeg(START_DEG);
         const [xMax] = ptDeg(START_DEG + SWEEP_DEG);
@@ -406,7 +411,6 @@ export class Visual implements IVisual {
             "letter-spacing": "-0.02em"
         });
         this.scoreTextEl.style.fontVariantNumeric = "tabular-nums";
-        this.svg.appendChild(this.caption);
         this.svg.appendChild(this.scoreTextEl);
 
         this.unitTextEl = createSvgEl("text", {
@@ -615,6 +619,21 @@ export class Visual implements IVisual {
             }
             const hasValue = typeof rawVal === "number" && Number.isFinite(rawVal);
 
+            const targetStyle = this.formattingSettings.targetMarker;
+            const showTarget = hasValue && goal !== undefined && targetStyle.show.value;
+            this.targetGroup.style.display = showTarget ? "" : "none";
+            if (showTarget) {
+                const angle = START_DEG + (goal - minimum) / (maximum - minimum) * SWEEP_DEG;
+                this.targetGroup.setAttribute("transform", `translate(${ARC_CX} ${ARC_CY}) rotate(${angle})`);
+                const thickness = clamp(targetStyle.thickness.value, 1, 6);
+                const stroke = ink(targetStyle.color.value?.value, isDark ? "#F1F5F9" : "#334155");
+                const outline = relLuminance(hexToRgb(stroke)) > 0.18 ? "#0F172A" : "#FFFFFF";
+                this.targetOutline.setAttribute("stroke", isHighContrast ? palette.background.value : outline);
+                this.targetOutline.setAttribute("stroke-width", String(thickness + 3));
+                this.targetLine.setAttribute("stroke", stroke);
+                this.targetLine.setAttribute("stroke-width", String(thickness));
+            }
+
             if (hasValue && scoreColumn?.queryName) {
                 this.identities = [this.host.createSelectionIdBuilder()
                     .withMeasure(scoreColumn.queryName).createSelectionId()];
@@ -634,23 +653,6 @@ export class Visual implements IVisual {
             this.minLabelEl.style.display = showScale ? "" : "none";
             this.maxLabelEl.style.display = showScale ? "" : "none";
 
-            this.caption.style.display = expanded ? "" : "none";
-            this.caption.textContent = measureDisplayName;
-            this.caption.setAttribute("fill", scaleColor);
-            this.caption.setAttribute("font-size", "10");
-            if (expanded && this.caption.getComputedTextLength() > 86) {
-                this.caption.setAttribute("font-size", "8");
-                const letters = Array.from(measureDisplayName);
-                let low = 0;
-                let high = letters.length;
-                while (low < high) {
-                    const mid = Math.ceil((low + high) / 2);
-                    this.caption.textContent = letters.slice(0, mid).join("") + "…";
-                    if (this.caption.getComputedTextLength() <= 86) low = mid;
-                    else high = mid - 1;
-                }
-                this.caption.textContent = letters.slice(0, low).join("") + "…";
-            }
             const fitBadge = (label: string, minWidth: number) => {
                 const size = clamp(statusLabel.font.fontSize.value + (compact ? 2 : 0), 8, 17);
                 this.badgeTextEl.textContent = label;

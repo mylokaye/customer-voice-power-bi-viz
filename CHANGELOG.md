@@ -1,5 +1,15 @@
 # LTR, NPS & Closed Loop Gauge
 
+## 1.6.2 — 2026-12-27
+
+- Preview target lines in the live LTR, NPS and Closed Loop examples.
+- Draw the Target measure as a radial line behind the current score dot in all three modes. Add independent visibility, thickness and colour controls with high-contrast support.
+
+### Included from the local 1.6.1 build
+
+- Use a charcoal arc and green marker for better visibility in the Power BI Visualizations pane.
+- Remove the duplicate measure caption in large gauges. Keep the native Power BI title, tooltip and accessible label.
+
 ## 1.6.0 — 2026-12-27
 
 - Add English, German, Danish, French and Spanish resources for the field wells, format pane, status messages and tooltips.

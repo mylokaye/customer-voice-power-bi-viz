@@ -69,5 +69,7 @@
   "Gauge_Thresholdadjusted": "Grenzwert angepasst",
   "Gauge_Thresholdsadjusted": "Grenzwerte angepasst",
   "Gauge_ignoredusingsavedbands": "ignoriert, gespeicherte Bereiche gelten",
-  "Gauge_to": "bis"
+  "Gauge_to": "bis",
+  "Gauge_TargetMarker": "Zielmarkierung",
+  "Gauge_Thickness": "Linienstärke"
 }

@@ -118,6 +118,13 @@
                 "color": { "type": {"fill": {"solid": {"color": true}}} }
             }
         },
+        "targetMarker": {
+            "properties": {
+                "show": { "type": { "bool": true } },
+                "thickness": { "type": { "numeric": true } },
+                "color": { "type": { "fill": { "solid": { "color": true } } } }
+            }
+        },
         "tooltipSettings": {
             "properties": {
                 "show": { "type": {"bool": true} }
