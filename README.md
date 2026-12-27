@@ -2,6 +2,17 @@
 
 Download the [latest Power BI visual](https://github.com/mylokaye/power-bi-viz/releases/latest) and choose **Import a visual from a file** in Power BI. Bind one numeric measure to **Score** and choose the gauge mode. This visual has a separate GUID from Readiness Gauge. Existing Readiness Gauge instances require a separate visual and field binding to migrate.
 
+## Gauge examples
+
+Choose **Format visual → Visual → Gauge settings → Visual mode** to switch between these three views. The examples use the default thresholds.
+
+| Likelihood to recommend (LTR) | Net Promoter Score (NPS) | Closed loop |
+| :---: | :---: | :---: |
+| ![LTR score of 9 out of 10, Promoter](docs/images/ltr.png) | ![NPS of +25 on a scale from −100 to +100, On target](docs/images/nps.png) | ![Closed-loop response time of 10 days, Off target](docs/images/closedLoop.png) |
+| A customer rated their likelihood of recommending the company **9 out of 10**, placing them in the **Promoter** group. | Promoters outnumber detractors by **25 percentage points** across the selected responses. The score is **On target**. | The team took **10 days** to follow up. That’s three days beyond the seven-day target, so the result is **Off target**. |
+
+## Scales and thresholds
+
 | Mode | Scale | Classification |
 | --- | --- | --- |
 | Likelihood to recommend (LTR) | 0–10 | Below 7 Detractor, 7 to below 9 Passive, 9 and above Promoter |
@@ -9,6 +20,17 @@ Download the [latest Power BI visual](https://github.com/mylokaye/power-bi-viz/r
 | Closed loop | 0–14 days by default | Up to 7 days On target by default, higher Off target |
 
 Use score points for NPS and numeric days for Closed loop. The visual reads an already calculated measure. Classification uses the numeric value before display rounding. Set adequate precision in the model to show scores close to a boundary. The marker stops at the scale limits. Blank measures show No data.
+
+## Set native title and subtitle sizes
+
+The optional [gauge theme](themes/LtrNpsGauge.json) sets Power BI’s native **title to 14 pt** and **subtitle to 10 pt** for all three gauge modes. It leaves the score and status label inside the gauge unchanged.
+
+1. [Download LtrNpsGauge.json](https://raw.githubusercontent.com/mylokaye/power-bi-viz/main/themes/LtrNpsGauge.json). If the browser displays the JSON, save it as a file with the `.json` extension.
+2. **If the report already uses a custom theme**, save a copy of that theme first. Copy the `ltrNpsGauge69DBCAFAD19B4257BB284C6A068281B8` entry into its `visualStyles` object alongside the existing visual types. If the gauge already has an entry, merge only the `title` and `subTitle` settings under `"*"`. Import the merged file to keep your other report styles.
+3. In Power BI Desktop, open **View → Themes → Browse for themes** and select the JSON file.
+4. Select the gauge and open **Format visual → General → Title**. Enable the title and subtitle as needed and enter the text. If a size was set manually, reset that size to its default to use the theme.
+
+The theme supplies size defaults only. You can override them on individual gauges.
 
 ## Report integration
 
