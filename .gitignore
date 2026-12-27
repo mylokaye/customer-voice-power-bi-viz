@@ -7,3 +7,6 @@ dist/
 *.key
 .DS_Store
 webpack.statistics*.html
+
+/archived/
+/pbiviz-exports/*.pbiviz

@@ -1,5 +1,6 @@
 "use strict";
 
+import { valueFormatter } from "powerbi-visuals-utils-formattingutils";
 import powerbi from "powerbi-visuals-api";
 import { FormattingSettingsService } from "powerbi-visuals-utils-formattingmodel";
 import "./../style/visual.less";
@@ -44,40 +45,6 @@ function formatNumberLocale(val: number, locale: string, minFrac: number, maxFra
     } catch {
         return val.toFixed(maxFrac);
     }
-}
-
-function formatWithDax(val: number, formatString: string | undefined, locale: string): string | null {
-    if (!formatString) {
-        return null;
-    }
-    const sections = formatString.split(";");
-    const activeSection = val < 0 && sections[1]
-        ? sections[1]
-        : (val === 0 && sections[2] ? sections[2] : sections[0]);
-    const clean = activeSection.replace(/"[^"]*"/g, "");
-    const isPercent = clean.includes("%");
-    const scaled = isPercent ? val * 100 : val;
-    const useGrouping = clean.includes(",");
-    const forcePlus = val > 0 && clean.trimStart().startsWith("+");
-
-    const decMatch = clean.match(/\.([0#]+)/);
-    let minFrac = 0;
-    let maxFrac = 0;
-    if (decMatch) {
-        const fracSpec = decMatch[1];
-        maxFrac = fracSpec.length;
-        minFrac = (fracSpec.match(/0/g) || []).length;
-    }
-
-    const formatted = formatNumberLocale(
-        val < 0 && sections[1] ? Math.abs(scaled) : scaled,
-        locale,
-        minFrac,
-        maxFrac,
-        useGrouping
-    );
-    const signPrefix = val < 0 && sections[1] && clean.includes("-") ? "-" : (forcePlus ? "+" : "");
-    return `${signPrefix}${formatted}${isPercent ? "%" : ""}`;
 }
 
 function ptDeg(deg: number): [number, number] {
@@ -614,12 +581,14 @@ export class Visual implements IVisual {
 
             const numericVal = rawVal as number;
             const locale = this.host.locale || "en-US";
-            const daxFormatted = formatWithDax(numericVal, formatString, locale);
+            const formatted = formatString
+                ? valueFormatter.format(numericVal, formatString, false, locale)
+                : formatNumberLocale(numericVal, locale, 0, 2, true);
+            const scoreText = isNps && !formatString && numericVal > 0 ? "+" + formatted : formatted;
 
             let band: Band;
             let label: string;
             let badgeW: number;
-            let scoreText: string;
             let deg: number;
             let pillD: string;
             let targetRangeText: string;
@@ -629,16 +598,10 @@ export class Visual implements IVisual {
                 const onMax = clamp(Number.isFinite(rawOnMax) ? rawOnMax : 7, minDays, maxDays);
 
                 const clamped = clamp(numericVal, minDays, maxDays);
-                const rounded = Math.round(clamped * 10) / 10;
-                scoreText = daxFormatted
-                    ?? (Number.isInteger(rounded)
-                        ? formatNumberLocale(rounded, locale, 0, 0, false)
-                        : formatNumberLocale(rounded, locale, 1, 1, false));
-
                 const daysToDeg = (v: number) => START_DEG + ((v - minDays) / (maxDays - minDays)) * SWEEP_DEG;
                 deg = daysToDeg(clamped);
 
-                if (clamped <= onMax) {
+                if (numericVal <= onMax) {
                     band = "good";
                     label = "On target";
                     badgeW = 84;
@@ -652,62 +615,57 @@ export class Visual implements IVisual {
                     targetRangeText = `> ${onMax} Days (max ${maxDays})`;
                 }
             } else if (isNps) {
-                const offMax = clamp(Math.round(this.formattingSettings.npsThresholdsCard.offTargetMax.value ?? 18), -100, 98);
-                const onMax = clamp(Math.round(this.formattingSettings.npsThresholdsCard.onTargetMax.value ?? 29), offMax + 1, 99);
+                const offMax = clamp(this.formattingSettings.npsThresholdsCard.offTargetMax.value ?? 18, -100, 98);
+                const onMax = clamp(this.formattingSettings.npsThresholdsCard.onTargetMax.value ?? 29, offMax + 1, 99);
 
                 const clamped = clamp(numericVal, -100, 100);
-                const rounded = Math.round(clamped);
-                scoreText = daxFormatted
-                    ?? (rounded > 0 ? `+${rounded}` : String(rounded));
-
                 const npsToDeg = (v: number) => START_DEG + ((v + 100) / 200) * SWEEP_DEG;
                 deg = npsToDeg(clamped);
 
-                if (rounded <= offMax) {
+                if (numericVal <= offMax) {
                     band = "bad";
                     label = "Off target";
                     badgeW = 88;
                     pillD = arcDeg(npsToDeg(-100), npsToDeg(offMax));
                     targetRangeText = `-100 to ${offMax > 0 ? `+${offMax}` : offMax}`;
-                } else if (rounded <= onMax) {
+                } else if (numericVal <= onMax) {
                     band = "okay";
                     label = "On target";
                     badgeW = 84;
-                    pillD = arcDeg(npsToDeg(offMax + 1), npsToDeg(onMax));
-                    const start = offMax + 1;
-                    targetRangeText = `${start > 0 ? `+${start}` : start} to ${onMax > 0 ? `+${onMax}` : onMax}`;
+                    pillD = arcDeg(npsToDeg(offMax), npsToDeg(onMax));
+                    targetRangeText = `> ${offMax} to ${onMax}`;
                 } else {
                     band = "good";
                     label = "Above target";
                     badgeW = 104;
-                    pillD = arcDeg(npsToDeg(onMax + 1), npsToDeg(100));
-                    const start = onMax + 1;
-                    targetRangeText = `${start > 0 ? `+${start}` : start} to +100`;
+                    pillD = arcDeg(npsToDeg(onMax), npsToDeg(100));
+                    targetRangeText = `> ${onMax} to +100`;
                 }
             } else {
                 // LTR (0–10) with locked thresholds: 0–6 Detractor, 7–8 Passive, 9–10 Promoter
                 const clamped = clamp(numericVal, 0, 10);
-                const rounded = Math.round(clamped);
-                scoreText = daxFormatted ?? String(rounded);
                 deg = START_DEG + (clamped / 10) * SWEEP_DEG;
 
-                if (rounded <= 6) {
+                if (numericVal < 7) {
                     band = "bad";
                     label = "Detractor";
                     badgeW = 88;
-                    targetRangeText = "0–6";
-                } else if (rounded <= 8) {
+                    targetRangeText = "0 to <7";
+                } else if (numericVal < 9) {
                     band = "okay";
                     label = "Passive";
                     badgeW = 74;
-                    targetRangeText = "7–8";
+                    targetRangeText = "7 to <9";
                 } else {
                     band = "good";
                     label = "Promoter";
                     badgeW = 86;
                     targetRangeText = "9–10";
                 }
-                pillD = this.ltrPills[band];
+                // Extend the integer artwork to the marker for fractional scores near a boundary.
+                pillD = band === "bad" ? arcDeg(START_DEG, Math.max(293.2, deg))
+                    : band === "okay" ? arcDeg(312.8, Math.max(337.2, deg))
+                    : this.ltrPills.good;
             }
 
             const baseHex = band === "good" ? goodHex : band === "okay" ? okayHex : badHex;
@@ -734,6 +692,10 @@ export class Visual implements IVisual {
 
             this.scoreTextEl.textContent = scoreText;
             this.scoreTextEl.setAttribute("fill", pair.text);
+            const textWidth = this.scoreTextEl.getComputedTextLength();
+            if (textWidth > 118) {
+                this.scoreTextEl.setAttribute("font-size", String((isClosedLoop ? 38 : 40) * 118 / textWidth));
+            }
 
             this.unitTextEl.style.display = isClosedLoop ? "" : "none";
             this.unitTextEl.setAttribute("fill", pair.text);
@@ -748,9 +710,7 @@ export class Visual implements IVisual {
             this.badgeTextEl.textContent = label;
             this.badgeTextEl.setAttribute("fill", pair.text);
 
-            const exactLocaleVal = formatNumberLocale(numericVal, locale, 0, 2, true);
-            const exactTooltipVal = daxFormatted
-                ?? (isClosedLoop ? `${exactLocaleVal} Days` : exactLocaleVal);
+            const exactTooltipVal = isClosedLoop && !formatString ? `${formatted} Days` : formatted;
 
             this.tooltipItems = [
                 { displayName: measureDisplayName, value: exactTooltipVal },
