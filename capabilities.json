@@ -184,6 +184,7 @@
             "text": true
           }
         },
+        "curved": {"type": {"bool": true}},
         "autoMinimum": {"type": {"bool": true}},
         "autoMaximum": {"type": {"bool": true}},
         "minimum": {

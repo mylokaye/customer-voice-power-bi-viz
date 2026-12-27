@@ -1,7 +1,7 @@
 {
   "name": "power-bi-viz",
   "description": "A Power BI gauge with a value marker, configurable range and dynamic status label.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/mylokaye/power-bi-viz"

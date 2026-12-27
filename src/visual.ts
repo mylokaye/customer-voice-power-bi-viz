@@ -128,7 +128,10 @@ export class Visual implements IVisual {
         // Include the round caps in the bounds and anchor their lower edge to the canvas.
         const radius = 248;
         const thickness = 64;
-        const scale = Math.min(width / (2 * radius + thickness), height / (radius + thickness));
+        const curved = this.settings.gauge.curved.value;
+        const extension = curved ? Math.PI / 8 : 0;
+        const drop = radius * Math.sin(extension);
+        const scale = Math.min(width / (2 * radius + thickness), height / (radius + thickness + drop));
         ctx.scale(ratio, ratio);
         const { fill, track, target } = this.settings.colors;
         const contrast = this.palette.isHighContrast;
@@ -138,8 +141,8 @@ export class Visual implements IVisual {
 
 
         const middle = -Math.PI / 2;
-        const sweep = Math.PI / 2;
-        const cy = -thickness / 2;
+        const sweep = Math.PI / 2 + extension;
+        const cy = -thickness / 2 - drop;
         ctx.lineCap = "round";
         ctx.lineWidth = thickness;
         ctx.strokeStyle = contrast ? color : track.value.value;
@@ -199,10 +202,11 @@ export class Visual implements IVisual {
             ctx.restore();
         };
         const callout = measureLine(text, this.settings.callout, 300, 68);
-        const status = title.trim() ? measureLine(title, this.settings.status, 384, 48) : null;
+        const status = title.trim() ? measureLine(title, this.settings.status, curved ? 356 : 384, 48) : null;
         const spacing = status ? Math.max(8, Math.min(16, status.height * 0.45)) : 0;
         const blockHeight = callout.height + spacing + (status?.height ?? 0);
-        const top = Math.min(-72 - blockHeight / 2, -14 - blockHeight);
+        const textCenter = curved ? cy + 26 : -72;
+        const top = Math.min(textCenter - blockHeight / 2, -14 - blockHeight);
         drawLine(callout, top + callout.height / 2);
         if (status) drawLine(status, top + callout.height + spacing + status.height / 2);
     }

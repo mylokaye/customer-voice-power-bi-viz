@@ -36,6 +36,10 @@ const defaultTextColor = "#374649";
 class GaugeCard extends FormattingSettingsCard {
     name = "gauge";
     displayName = "Gauge axis";
+    curved = new formattingSettings.ToggleSwitch({
+        name: "curved", displayName: "Curved", value: false,
+        description: "Extend both ends of the semicircle below its centre."
+    });
     autoMinimum = new formattingSettings.ToggleSwitch({
         name: "autoMinimum", displayName: "Auto minimum", value: true
     });
@@ -51,7 +55,7 @@ class GaugeCard extends FormattingSettingsCard {
     accent = new formattingSettings.ColorPicker({
         name: "accent", visible: false, displayName: "Legacy text color", value: { value: defaultTextColor }
     });
-    slices = [this.autoMinimum, this.minimum, this.autoMaximum, this.maximum, this.accent];
+    slices = [this.curved, this.autoMinimum, this.minimum, this.autoMaximum, this.maximum, this.accent];
 }
 
 class ColorsCard extends FormattingSettingsCard {
