@@ -439,7 +439,7 @@ export class Visual implements IVisual {
             y: "142.5",
             "text-anchor": "middle",
             "font-size": "13",
-            "font-weight": "600"
+            "font-weight": "500"
         });
         this.svg.appendChild(this.badgeTextEl);
 
@@ -900,6 +900,7 @@ export class Visual implements IVisual {
         const mode = String(this.formattingSettings.gaugeModeCard.mode.value?.value ?? "ltr");
         this.formattingSettings.npsThresholdsCard.visible = mode === "nps";
         this.formattingSettings.closedLoopCard.visible = mode === "closedLoop";
+        this.formattingSettings.colorsCard.setMode(mode);
         return this.formattingSettingsService.buildFormattingModel(this.formattingSettings);
     }
 }

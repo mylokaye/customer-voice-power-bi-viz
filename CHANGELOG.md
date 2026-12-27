@@ -1,5 +1,10 @@
 # LTR, NPS & Closed Loop Gauge
 
+## 1.6.3
+
+- Match colour labels to the selected mode and hide the unused middle colour in Closed Loop.
+- Turn off Bold by default for the status label. Preserve explicit formatting and the callout weight.
+
 ## 1.6.2 — 2026-12-27
 
 - Preview target lines in the live LTR, NPS and Closed Loop examples.

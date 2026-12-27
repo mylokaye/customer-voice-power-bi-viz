@@ -142,6 +142,7 @@
       align-items: center;
       gap: 14px;
     }
+    .color-group[hidden] { display: none; }
     .color-group {
       display: flex;
       align-items: center;
@@ -396,27 +397,27 @@
       </div>
     </div>
 
-    <!-- Customizer for Good, Okay, Bad with auto-contrasting pairs -->
+    <!-- Mode-specific colours with auto-contrasting pairs -->
     <div class="palette-bar" aria-label="Customize gauge colors">
       <div class="palette-groups">
         <div class="color-group">
           <label class="color-input-wrap" for="pickGood">
             <input type="color" id="pickGood" value="#4EA680" />
-            <span class="color-label">Good</span>
+            <span class="color-label">Promoter</span>
           </label>
           <span class="swatch-pair" id="pairGood" title="Auto-adjusted arc tint &amp; contrasting text"></span>
         </div>
         <div class="color-group">
           <label class="color-input-wrap" for="pickOkay">
             <input type="color" id="pickOkay" value="#D69E36" />
-            <span class="color-label">Okay</span>
+            <span class="color-label">Passive</span>
           </label>
           <span class="swatch-pair" id="pairOkay" title="Auto-adjusted arc tint &amp; contrasting text"></span>
         </div>
         <div class="color-group">
           <label class="color-input-wrap" for="pickBad">
             <input type="color" id="pickBad" value="#DF7A7A" />
-            <span class="color-label">Bad</span>
+            <span class="color-label">Detractor</span>
           </label>
           <span class="swatch-pair" id="pairBad" title="Auto-adjusted arc tint &amp; contrasting text"></span>
         </div>
@@ -707,7 +708,7 @@
         <text x="120" y="${scoreY}" text-anchor="middle" fill="${pair.text}" style="font-size:${scoreSize};font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-0.02em;">${scoreText}</text>
         ${unitMarkup}
         <rect x="${bx}" y="126" width="${badgeW}" height="24" rx="12" fill="${pair.badgeBg}"/>
-        <text x="120" y="142.5" text-anchor="middle" fill="${pair.text}" style="font-size:13px;font-weight:600;">${label}</text>
+        <text x="120" y="142.5" text-anchor="middle" fill="${pair.text}" style="font-size:13px;font-weight:500;">${label}</text>
       </svg>`;
     }
 
@@ -916,6 +917,16 @@
     }
     function setTab(tab) {
       state.tab = tab;
+      const labels = {
+        ltr: ['Promoter', 'Passive', 'Detractor'],
+        nps: ['Above target', 'On target', 'Off target'],
+        cl: ['On target', null, 'Off target'],
+      };
+      document.querySelectorAll('.palette-groups .color-group').forEach((group, index) => {
+        const label = labels[tab][index];
+        group.hidden = !label;
+        if (label) group.querySelector('.color-label').textContent = label;
+      });
       syncTargetBar();
       const titles = {
         ltr: 'LTR Score Live Preview',

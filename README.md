@@ -43,7 +43,7 @@ Under **Format visual → Visual → Target marker**, set visibility, thickness 
 | Format visual → Visual | What you can change |
 | --- | --- |
 | Gauge settings | Mode, shared font, light or dark surface, scale visibility and status pill visibility |
-| Colors | Good, Okay and Bad colours, including conditional formatting |
+| Colors | Colours and conditional formatting for each status in the selected mode. Closed Loop shows only On target and Off target. |
 | Callout value | Visibility, font, size, emphasis, colour, display units and decimal places |
 | Status label and Scale labels | Independent fonts, sizes, emphasis and colours |
 | Marker | Visibility, radius and colour of the current score dot |

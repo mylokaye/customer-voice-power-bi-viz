@@ -187,6 +187,7 @@ function test(resources) {
     });
     const callout = svg.querySelector('text[x="120"][y="112"]');
     const status = svg.querySelector("rect + text");
+    check(getComputedStyle(status).fontWeight === "500", "default status is not bold");
     check(callout.textContent === "8.55" && callout.style.fontFamily === "Arial"
         && callout.getAttribute("fill") === "#123456", "callout " + callout.textContent);
     check(status.style.fontStyle === "italic" && status.style.textDecoration.includes("underline"), "status style");
@@ -194,6 +195,11 @@ function test(resources) {
     const before = calls.length;
     svg.dispatchEvent(new MouseEvent("mouseenter"));
     check(calls.length === before, "tooltips off");
+    update(9, 240, { statusLabel: { bold: true } });
+    check(getComputedStyle(status).fontWeight === "600", "explicit bold status");
+    update(9);
+    check(getComputedStyle(status).fontWeight === "500" && getComputedStyle(callout).fontWeight === "600",
+        "reset status weight independently of callout");
     update(1234, 240, { callout: { displayUnits: "1000", decimals: 1 }, marker: { show: false } });
     check(callout.textContent.includes("1.2") && marker.style.display === "none", "units " + callout.textContent);
     check(svg.ariaLabel.includes("Promoter"), "classification stays numeric");
@@ -201,6 +207,18 @@ function test(resources) {
         host.locale = locale;
         const strings = resources[locale];
         check(Object.keys(resources["en-US"]).every(key => strings[key]), "resource parity " + locale);
+        for (const [mode, expected] of [
+            ["nps", ["Abovetarget", "Ontarget", "Offtarget"]],
+            ["closedLoop", ["Ontarget", "Offtarget"]],
+            ["ltr", ["Promoter", "Passive", "Detractor"]]
+        ]) {
+            update(8, 240, { gaugeMode: { mode }, colors: { okayColor: color } });
+            const card = visual.getFormattingModel().cards.find(c => c.displayName === strings.Gauge_Colors);
+            const slices = card.groups.flatMap(group => group.slices);
+            check(slices.length === expected.length && slices.every((slice, i) =>
+                slice.displayName === strings["Gauge_" + expected[i]]), "colour labels " + mode + locale);
+            if (mode === "ltr") check(marker.getAttribute("fill") === "#123456", "saved passive colour");
+        }
         update(42, 240, { gaugeMode: { mode: "nps" } });
         const model = visual.getFormattingModel();
         check(model.cards.some(card => card.displayName === strings.Gauge_Calloutvalue), "formatted card " + locale);

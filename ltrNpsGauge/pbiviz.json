@@ -4,7 +4,7 @@
     "displayName": "LTR, NPS & Closed Loop Gauge",
     "guid": "ltrNpsGauge69DBCAFAD19B4257BB284C6A068281B8",
     "visualClassName": "Visual",
-    "version": "1.6.2.0",
+    "version": "1.6.3.0",
     "description": "Power BI gauge for likelihood to recommend, Net Promoter Score and closed-loop response time in days.",
     "supportUrl": "https://github.com/mylokaye/power-bi-viz/issues",
     "gitHubUrl": "https://github.com/mylokaye/power-bi-viz"
@@ -22,5 +22,5 @@
   "capabilities": "capabilities.json",
   "dependencies": null,
   "stringResources": [],
-  "version": "1.6.2.0"
+  "version": "1.6.3.0"
 }

@@ -144,24 +144,43 @@ class ClosedLoopCardSettings extends FormattingSettingsCard {
 class ColorsCardSettings extends FormattingSettingsCard {
     goodColor = new formattingSettings.ColorPicker({
         name: "goodColor",
-        displayName: "Good (Promoter / Above / On target)", displayNameKey: "Gauge_GoodPromoterAboveOntarget",
+        displayName: "Promoter", displayNameKey: "Gauge_Promoter",
         value: { value: "#4EA680" },
         instanceKind: VisualEnumerationInstanceKinds.ConstantOrRule
     });
 
     okayColor = new formattingSettings.ColorPicker({
         name: "okayColor",
-        displayName: "Okay (Passive / NPS On target)", displayNameKey: "Gauge_OkayPassiveNPSOntarget",
+        displayName: "Passive", displayNameKey: "Gauge_Passive",
         value: { value: "#D69E36" },
         instanceKind: VisualEnumerationInstanceKinds.ConstantOrRule
     });
 
     badColor = new formattingSettings.ColorPicker({
         name: "badColor",
-        displayName: "Bad (Detractor / Off target)", displayNameKey: "Gauge_BadDetractorOfftarget",
+        displayName: "Detractor", displayNameKey: "Gauge_Detractor",
         value: { value: "#DF7A7A" },
         instanceKind: VisualEnumerationInstanceKinds.ConstantOrRule
     });
+
+    setMode(mode: string): void {
+        const nps = mode === "nps";
+        const days = mode === "closedLoop";
+        const label = (picker: formattingSettings.ColorPicker, text: string, key: string) => {
+            picker.displayName = text;
+            picker.displayNameKey = key;
+        };
+        if (days) label(this.goodColor, "On target", "Gauge_Ontarget");
+        else if (nps) label(this.goodColor, "Above target", "Gauge_Abovetarget");
+        else label(this.goodColor, "Promoter", "Gauge_Promoter");
+
+        this.okayColor.visible = !days;
+        if (nps) label(this.okayColor, "On target", "Gauge_Ontarget");
+        else label(this.okayColor, "Passive", "Gauge_Passive");
+
+        if (nps || days) label(this.badColor, "Off target", "Gauge_Offtarget");
+        else label(this.badColor, "Detractor", "Gauge_Detractor");
+    }
 
     name: string = "colors";
     displayName: string = "Colors";
@@ -278,7 +297,7 @@ export class VisualFormattingSettingsModel extends FormattingSettingsModel {
     colorsCard = new ColorsCardSettings();
 
     callout = new CalloutCard();
-    statusLabel = new TextCard("statusLabel", "Status label", "Gauge_Statuslabel", 13, true);
+    statusLabel = new TextCard("statusLabel", "Status label", "Gauge_Statuslabel", 13, false);
     scaleLabels = new TextCard("scaleLabels", "Scale labels", "Gauge_Scalelabels", 11, false);
     marker = new MarkerCard();
     targetMarker = new TargetMarkerCard();
