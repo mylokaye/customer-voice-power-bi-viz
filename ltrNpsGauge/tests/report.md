@@ -51,3 +51,11 @@ Format Test share as a percentage. Bind Test goal to Target and Test share to To
 - Select Decimal and Promoter. NPS at 9 equals the goal and should read On target.
 - Verify the report-page tooltip receives the current filters. Return to the default tooltip and check Enter and Escape.
 - Remove Target first, then Tooltips. Confirm the original thresholds, format settings and score binding survive. Repeat in reverse order.
+
+## Upgrade to 1.6.0
+
+1. Save a copy of the 1.4.0 report. Import 1.6.0 and confirm the score, target, extra measures and existing format settings persist.
+2. Change the shared font, override the status font, then reset the status card. Confirm the scale and score keep their own styles.
+3. Set decimal places to zero on Boundary. Confirm the LTR band remains Passive and the tooltip retains the original precision.
+4. Test the current-score marker and tooltip switches. Check high contrast with custom colours.
+5. Repeat in the five supported Power BI languages. Check the onboarding hint, field names, format pane, compact status, day label and blank score.

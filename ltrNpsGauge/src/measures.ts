@@ -27,8 +27,8 @@ export function measureFormat(column: powerbi.DataViewMetadataColumn): string {
         { objectName: "general", propertyName: "formatString" }, true) || column.format;
 }
 
-export function displayMeasure({ column, value }: Measure, locale: string): string {
-    if (value == null || (typeof value === "number" && !Number.isFinite(value))) return "No data";
+export function displayMeasure({ column, value }: Measure, locale: string, noData: string): string {
+    if (value == null || (typeof value === "number" && !Number.isFinite(value))) return noData;
     return valueFormatter.format(value, measureFormat(column), false, locale);
 }
 

@@ -1,20 +1,20 @@
 {
     "dataRoles": [
         {
-            "displayName": "Score",
+            "displayName": "Score", "displayNameKey": "Gauge_Score",
             "name": "score",
             "kind": "Measure",
             "requiredTypes": [{ "numeric": true }]
         },
         {
-            "displayName": "Target",
+            "displayName": "Target", "displayNameKey": "Gauge_Target",
             "name": "target",
             "kind": "Measure",
-            "description": "Optional target in score units or days. LTR keeps its survey bands.",
+            "description": "Optional target in score units or days. LTR keeps its survey bands.", "descriptionKey": "Gauge_TargetHelp",
             "requiredTypes": [{ "numeric": true }]
         },
         {
-            "displayName": "Tooltips",
+            "displayName": "Tooltips", "displayNameKey": "Gauge_Tooltips",
             "name": "tooltips",
             "kind": "Measure",
             "description": "Additional measures to show with the score."
@@ -31,18 +31,18 @@
                 "mode": {
                     "type": {
                         "enumeration": [
-                            { "displayName": "LTR (0–10)", "value": "ltr" },
-                            { "displayName": "NPS (-100 to +100)", "value": "nps" },
-                            { "displayName": "Closed loop (Days)", "value": "closedLoop" }
+                            { "displayName": "LTR (0–10)", "displayNameKey": "Gauge_LTR010", "value": "ltr" },
+                            { "displayName": "NPS (-100 to +100)", "displayNameKey": "Gauge_NPS100to100", "value": "nps" },
+                            { "displayName": "Closed loop (Days)", "displayNameKey": "Gauge_ClosedloopDays", "value": "closedLoop" }
                         ]
                     }
                 },
                 "surfaceTheme": {
                     "type": {
                         "enumeration": [
-                            { "displayName": "Auto", "value": "auto" },
-                            { "displayName": "Light", "value": "light" },
-                            { "displayName": "Dark", "value": "dark" }
+                            { "displayName": "Auto", "displayNameKey": "Gauge_Auto", "value": "auto" },
+                            { "displayName": "Light", "displayNameKey": "Gauge_Light", "value": "light" },
+                            { "displayName": "Dark", "displayNameKey": "Gauge_Dark", "value": "dark" }
                         ]
                     }
                 },
@@ -76,6 +76,51 @@
                 "onTargetMax": {
                     "type": { "numeric": true }
                 }
+            }
+        },
+        "callout": {
+            "properties": {
+                "fontFamily": { "type": {"formatting": {"fontFamily": true}} },
+                "fontSize": { "type": {"formatting": {"fontSize": true}} },
+                "bold": { "type": {"bool": true} },
+                "italic": { "type": {"bool": true} },
+                "underline": { "type": {"bool": true} },
+                "color": { "type": {"fill": {"solid": {"color": true}}} },
+                "show": { "type": {"bool": true} },
+                "displayUnits": { "type": {"enumeration": [{"displayName": "Measure format", "displayNameKey": "Gauge_Measureformat", "value": "model"}, {"displayName": "Auto", "displayNameKey": "Gauge_Auto", "value": "auto"}, {"displayName": "Thousands", "displayNameKey": "Gauge_Thousands", "value": "1000"}, {"displayName": "Millions", "displayNameKey": "Gauge_Millions", "value": "1000000"}, {"displayName": "Billions", "displayNameKey": "Gauge_Billions", "value": "1000000000"}]} },
+                "decimals": { "type": {"numeric": true} }
+            }
+        },
+        "statusLabel": {
+            "properties": {
+                "fontFamily": { "type": {"formatting": {"fontFamily": true}} },
+                "fontSize": { "type": {"formatting": {"fontSize": true}} },
+                "bold": { "type": {"bool": true} },
+                "italic": { "type": {"bool": true} },
+                "underline": { "type": {"bool": true} },
+                "color": { "type": {"fill": {"solid": {"color": true}}} }
+            }
+        },
+        "scaleLabels": {
+            "properties": {
+                "fontFamily": { "type": {"formatting": {"fontFamily": true}} },
+                "fontSize": { "type": {"formatting": {"fontSize": true}} },
+                "bold": { "type": {"bool": true} },
+                "italic": { "type": {"bool": true} },
+                "underline": { "type": {"bool": true} },
+                "color": { "type": {"fill": {"solid": {"color": true}}} }
+            }
+        },
+        "marker": {
+            "properties": {
+                "show": { "type": {"bool": true} },
+                "radius": { "type": {"numeric": true} },
+                "color": { "type": {"fill": {"solid": {"color": true}}} }
+            }
+        },
+        "tooltipSettings": {
+            "properties": {
+                "show": { "type": {"bool": true} }
             }
         },
         "colors": {

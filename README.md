@@ -20,6 +20,22 @@ A blank, nonnumeric or out-of-scale target falls back to the configured bands. Z
 
 Hover over the gauge or focus it and press **Enter** to show the native tooltip. Press **Escape** to dismiss it. Report-page tooltips use the layout of the selected report page.
 
+## Format the gauge
+
+Open **Format visual → Visual**. Existing reports keep their saved gauge settings. Use **Gauge settings** for the shared font and the switches for scale labels and the status pill.
+
+| Card | Controls |
+| --- | --- |
+| Callout value | Show or hide the score. Set its font, size, bold, italic, underline, colour, display units and decimal places. |
+| Status label | Style the classification independently of the score. Longer translations shrink to fit the pill. |
+| Scale labels | Style the minimum and maximum together. Compact mode hides them. |
+| Marker | Show or hide the current score dot, change its radius or override its colour. |
+| Tooltips | Enable or disable hover and keyboard tooltips. The accessible description remains available. |
+
+To preserve the model format, leave **Display units** at **Measure format** and decimal places unset. Rounding and display units affect the callout only. The tooltip retains the measure format and classification uses the original value. Font sizes scale with the gauge and can shrink to fit. Reset a card to inherit the shared font and automatic colours again. High contrast takes priority over custom colours.
+
+Power BI supplies the language. The package includes English (US), German (Germany), Danish (Denmark), French (France) and Spanish (Spain). Field names from the semantic model and report titles remain under the report author's control.
+
 ## Gauge examples
 
 Choose **Format visual → Visual → Gauge settings → Visual mode** to switch between these three views. The examples use the default thresholds.

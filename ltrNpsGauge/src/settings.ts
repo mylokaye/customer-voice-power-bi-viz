@@ -8,53 +8,54 @@ import FormattingSettingsSlice = formattingSettings.Slice;
 import FormattingSettingsModel = formattingSettings.Model;
 import VisualEnumerationInstanceKinds = powerbi.VisualEnumerationInstanceKinds;
 
-const modeOptions: powerbi.IEnumMember[] = [
-    { displayName: "LTR (0–10)", value: "ltr" },
-    { displayName: "NPS (-100 to +100)", value: "nps" },
-    { displayName: "Closed loop (Days)", value: "closedLoop" }
+const modeOptions = [
+    { displayName: "LTR (0–10)", displayNameKey: "Gauge_LTR010", value: "ltr" },
+    { displayName: "NPS (-100 to +100)", displayNameKey: "Gauge_NPS100to100", value: "nps" },
+    { displayName: "Closed loop (Days)", displayNameKey: "Gauge_ClosedloopDays", value: "closedLoop" }
 ];
 
-const surfaceThemeOptions: powerbi.IEnumMember[] = [
-    { displayName: "Auto", value: "auto" },
-    { displayName: "Light", value: "light" },
-    { displayName: "Dark", value: "dark" }
+const surfaceThemeOptions = [
+    { displayName: "Auto", displayNameKey: "Gauge_Auto", value: "auto" },
+    { displayName: "Light", displayNameKey: "Gauge_Light", value: "light" },
+    { displayName: "Dark", displayNameKey: "Gauge_Dark", value: "dark" }
 ];
 
 class GaugeModeCardSettings extends FormattingSettingsCard {
     mode = new formattingSettings.ItemDropdown({
         name: "mode",
-        displayName: "Visual mode",
+        displayName: "Visual mode", displayNameKey: "Gauge_Visualmode",
         items: modeOptions,
         value: modeOptions[0]
     });
 
     surfaceTheme = new formattingSettings.ItemDropdown({
         name: "surfaceTheme",
-        displayName: "Card surface",
+        displayName: "Card surface", displayNameKey: "Gauge_Cardsurface",
         items: surfaceThemeOptions,
         value: surfaceThemeOptions[0]
     });
 
     fontFamily = new formattingSettings.FontPicker({
         name: "fontFamily",
-        displayName: "Font",
+        displayName: "Font", displayNameKey: "Gauge_Font",
         value: "Inter"
     });
 
     showScaleLabels = new formattingSettings.ToggleSwitch({
         name: "showScaleLabels",
-        displayName: "Show min/max labels",
+        displayName: "Show min/max labels", displayNameKey: "Gauge_Showminmaxlabels",
         value: true
     });
 
     showBadge = new formattingSettings.ToggleSwitch({
         name: "showBadge",
-        displayName: "Show status pill",
+        displayName: "Show status pill", displayNameKey: "Gauge_Showstatuspill",
         value: true
     });
 
     name: string = "gaugeMode";
     displayName: string = "Gauge settings";
+    displayNameKey = "Gauge_Gaugesettings";
     slices: Array<FormattingSettingsSlice> = [
         this.mode,
         this.surfaceTheme,
@@ -67,8 +68,8 @@ class GaugeModeCardSettings extends FormattingSettingsCard {
 class NpsThresholdsCardSettings extends FormattingSettingsCard {
     offTargetMax = new formattingSettings.NumUpDown({
         name: "offTargetMax",
-        displayName: "Off target max (Red)",
-        description: "Scores from -100 up to this value are shown as Off target.",
+        displayName: "Off target max (Red)", displayNameKey: "Gauge_OfftargetmaxRed",
+        description: "Scores from -100 up to this value are shown as Off target.", descriptionKey: "Gauge_NpsOffHelp",
         value: 18,
         instanceKind: VisualEnumerationInstanceKinds.ConstantOrRule,
         options: {
@@ -79,8 +80,8 @@ class NpsThresholdsCardSettings extends FormattingSettingsCard {
 
     onTargetMax = new formattingSettings.NumUpDown({
         name: "onTargetMax",
-        displayName: "On target max (Yellow)",
-        description: "Scores above Off target up to this value are On target; higher scores are Above target.",
+        displayName: "On target max (Yellow)", displayNameKey: "Gauge_OntargetmaxYellow",
+        description: "Scores above Off target up to this value are On target; higher scores are Above target.", descriptionKey: "Gauge_NpsOnHelp",
         value: 29,
         instanceKind: VisualEnumerationInstanceKinds.ConstantOrRule,
         options: {
@@ -91,6 +92,7 @@ class NpsThresholdsCardSettings extends FormattingSettingsCard {
 
     name: string = "npsThresholds";
     displayName: string = "NPS thresholds";
+    displayNameKey = "Gauge_NPSthresholds";
     slices: Array<FormattingSettingsSlice> = [
         this.offTargetMax,
         this.onTargetMax
@@ -100,7 +102,7 @@ class NpsThresholdsCardSettings extends FormattingSettingsCard {
 class ClosedLoopCardSettings extends FormattingSettingsCard {
     minDays = new formattingSettings.NumUpDown({
         name: "minDays",
-        displayName: "Min days",
+        displayName: "Min days", displayNameKey: "Gauge_Mindays",
         value: 0,
         instanceKind: VisualEnumerationInstanceKinds.ConstantOrRule,
         options: {
@@ -110,7 +112,7 @@ class ClosedLoopCardSettings extends FormattingSettingsCard {
 
     maxDays = new formattingSettings.NumUpDown({
         name: "maxDays",
-        displayName: "Max days",
+        displayName: "Max days", displayNameKey: "Gauge_Maxdays",
         value: 14,
         instanceKind: VisualEnumerationInstanceKinds.ConstantOrRule,
         options: {
@@ -120,8 +122,8 @@ class ClosedLoopCardSettings extends FormattingSettingsCard {
 
     onTargetMax = new formattingSettings.NumUpDown({
         name: "onTargetMax",
-        displayName: "On target max (Green)",
-        description: "Days up to this value are On target (Green); higher days are Off target (Red).",
+        displayName: "On target max (Green)", displayNameKey: "Gauge_OntargetmaxGreen",
+        description: "Days up to this value are On target (Green); higher days are Off target (Red).", descriptionKey: "Gauge_DaysHelp",
         value: 7,
         instanceKind: VisualEnumerationInstanceKinds.ConstantOrRule,
         options: {
@@ -131,6 +133,7 @@ class ClosedLoopCardSettings extends FormattingSettingsCard {
 
     name: string = "closedLoopSettings";
     displayName: string = "Closed loop settings";
+    displayNameKey = "Gauge_Closedloopsettings";
     slices: Array<FormattingSettingsSlice> = [
         this.minDays,
         this.maxDays,
@@ -141,32 +144,115 @@ class ClosedLoopCardSettings extends FormattingSettingsCard {
 class ColorsCardSettings extends FormattingSettingsCard {
     goodColor = new formattingSettings.ColorPicker({
         name: "goodColor",
-        displayName: "Good (Promoter / Above / On target)",
+        displayName: "Good (Promoter / Above / On target)", displayNameKey: "Gauge_GoodPromoterAboveOntarget",
         value: { value: "#4EA680" },
         instanceKind: VisualEnumerationInstanceKinds.ConstantOrRule
     });
 
     okayColor = new formattingSettings.ColorPicker({
         name: "okayColor",
-        displayName: "Okay (Passive / NPS On target)",
+        displayName: "Okay (Passive / NPS On target)", displayNameKey: "Gauge_OkayPassiveNPSOntarget",
         value: { value: "#D69E36" },
         instanceKind: VisualEnumerationInstanceKinds.ConstantOrRule
     });
 
     badColor = new formattingSettings.ColorPicker({
         name: "badColor",
-        displayName: "Bad (Detractor / Off target)",
+        displayName: "Bad (Detractor / Off target)", displayNameKey: "Gauge_BadDetractorOfftarget",
         value: { value: "#DF7A7A" },
         instanceKind: VisualEnumerationInstanceKinds.ConstantOrRule
     });
 
     name: string = "colors";
     displayName: string = "Colors";
+    displayNameKey = "Gauge_Colors";
     slices: Array<FormattingSettingsSlice> = [
         this.goodColor,
         this.okayColor,
         this.badColor
     ];
+}
+
+function colorPicker() {
+    return new formattingSettings.ColorPicker({
+        name: "color", displayName: "Color", displayNameKey: "Gauge_Color", value: { value: null },
+        instanceKind: VisualEnumerationInstanceKinds.ConstantOrRule
+    });
+}
+
+function toggle(name: string, value: boolean) {
+    return new formattingSettings.ToggleSwitch({ name, displayName: "Show", displayNameKey: "Gauge_Show", value });
+}
+
+function size(name: string, value: number, min: number, max: number) {
+    return new formattingSettings.NumUpDown({
+        name, displayName: "Size", displayNameKey: "Gauge_Size", value,
+        options: {
+            minValue: { type: powerbi.visuals.ValidatorType.Min, value: min },
+            maxValue: { type: powerbi.visuals.ValidatorType.Max, value: max }
+        }
+    });
+}
+
+export class TextCard extends FormattingSettingsCard {
+    color = colorPicker();
+    font: formattingSettings.FontControl;
+    slices: FormattingSettingsSlice[] = [];
+
+    constructor(public name: string, public displayName: string, public displayNameKey: string, defaultSize: number, bold: boolean) {
+        super();
+        this.font = new formattingSettings.FontControl({
+            name: "font", displayName: "Font", displayNameKey: "Gauge_Font",
+            fontFamily: new formattingSettings.FontPicker({ name: "fontFamily", value: "Inter" }),
+            fontSize: size("fontSize", defaultSize, 8, name === "callout" ? 56 : name === "statusLabel" ? 17 : 18),
+            bold: toggle("bold", bold), italic: toggle("italic", false), underline: toggle("underline", false)
+        });
+        this.slices = [this.font, this.color];
+    }
+}
+
+const units = [
+    { displayName: "Measure format", displayNameKey: "Gauge_Measureformat", value: "model" },
+    { displayName: "Auto", displayNameKey: "Gauge_Auto", value: "auto" },
+    { displayName: "Thousands", displayNameKey: "Gauge_Thousands", value: "1000" },
+    { displayName: "Millions", displayNameKey: "Gauge_Millions", value: "1000000" },
+    { displayName: "Billions", displayNameKey: "Gauge_Billions", value: "1000000000" }
+];
+
+class CalloutCard extends TextCard {
+    show = toggle("show", true);
+    displayUnits = new formattingSettings.ItemDropdown({
+        name: "displayUnits", displayName: "Display units", displayNameKey: "Gauge_Displayunits", items: units, value: units[0]
+    });
+    decimals = new formattingSettings.NumUpDown({
+        name: "decimals", displayName: "Decimal places", displayNameKey: "Gauge_Decimalplaces", value: null,
+        options: { minValue: { type: powerbi.visuals.ValidatorType.Min, value: 0 },
+            maxValue: { type: powerbi.visuals.ValidatorType.Max, value: 10 } }
+    });
+
+    constructor() {
+        super("callout", "Callout value", "Gauge_Calloutvalue", 40, true);
+        this.slices.unshift(this.show);
+        this.slices.push(this.displayUnits, this.decimals);
+    }
+}
+
+class MarkerCard extends FormattingSettingsCard {
+    name = "marker";
+    displayName = "Marker";
+    displayNameKey = "Gauge_Marker";
+    show = toggle("show", true);
+    radius = size("radius", 6.6, 2, 10);
+    color = colorPicker();
+    slices = [this.show, this.radius, this.color];
+}
+
+class TooltipCard extends FormattingSettingsCard {
+    name = "tooltipSettings";
+    displayName = "Tooltips";
+    displayNameKey = "Gauge_Tooltips";
+    show = toggle("show", true);
+    slices = [this.show];
 }
 
 export class VisualFormattingSettingsModel extends FormattingSettingsModel {
@@ -175,10 +261,28 @@ export class VisualFormattingSettingsModel extends FormattingSettingsModel {
     closedLoopCard = new ClosedLoopCardSettings();
     colorsCard = new ColorsCardSettings();
 
+    callout = new CalloutCard();
+    statusLabel = new TextCard("statusLabel", "Status label", "Gauge_Statuslabel", 13, true);
+    scaleLabels = new TextCard("scaleLabels", "Scale labels", "Gauge_Scalelabels", 11, false);
+    marker = new MarkerCard();
+    tooltipSettings = new TooltipCard();
+
+    localizeOptions(manager: powerbi.extensibility.ILocalizationManager): void {
+        for (const dropdown of [this.gaugeModeCard.mode, this.gaugeModeCard.surfaceTheme, this.callout.displayUnits]) {
+            dropdown.items = dropdown.items.map(item => {
+                const key = (item as powerbi.IEnumMember & { displayNameKey: string }).displayNameKey;
+                const text = manager.getDisplayName(key);
+                return { ...item, displayName: text && text !== key ? text : item.displayName };
+            });
+            dropdown.value = dropdown.items.find(item => item.value === dropdown.value?.value) ?? dropdown.items[0];
+        }
+    }
+
     cards = [
         this.gaugeModeCard,
         this.npsThresholdsCard,
         this.closedLoopCard,
-        this.colorsCard
+        this.colorsCard,
+        this.callout, this.statusLabel, this.scaleLabels, this.marker, this.tooltipSettings
     ];
 }

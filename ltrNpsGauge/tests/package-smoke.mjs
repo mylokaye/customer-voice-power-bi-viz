@@ -9,7 +9,7 @@ const chrome = process.env.CHROME_PATH || (process.platform === "darwin"
     ? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" : "google-chrome");
 const { version } = JSON.parse(readFileSync("package.json"));
 const file = "../pbiviz-exports/LtrNpsGauge-" + version + ".pbiviz";
-const { content, capabilities } = JSON.parse(execFileSync("unzip", ["-p", file, "resources/*.json"], { maxBuffer: 8e6 }));
+const { content, capabilities, stringResources } = JSON.parse(execFileSync("unzip", ["-p", file, "resources/*.json"], { maxBuffer: 8e6 }));
 for (const role of ["score", "target"]) {
     if (!capabilities.dataRoles.find(r => r.name === role)?.requiredTypes?.some(t => t.numeric)) {
         throw Error("Missing numeric validation for " + role);
@@ -31,7 +31,7 @@ try {
     writeFileSync(html, `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="visual.css">
 <div id="root"></div><pre id="result"></pre>
 <script>window.powerbi={}; window.onerror=m=>result.textContent=m;</script>
-<script src="visual.js"></script><script>(${test.toString()})()</script>`);
+<script src="visual.js"></script><script>(${test.toString()})(${JSON.stringify(stringResources)})</script>`);
     const dom = execFileSync(chrome, ["--headless", "--no-first-run", "--user-data-dir=" + join(dir, "profile"),
         "--dump-dom", pathToFileURL(html).href], { encoding: "utf8", maxBuffer: 8e6, stdio: ["ignore", "pipe", "ignore"] });
     const outcome = dom.match(/<pre id="result">(.*?)<\/pre>/s)?.[1];
@@ -41,11 +41,17 @@ try {
     rmSync(dir, { recursive: true, force: true, maxRetries: 3 });
 }
 
-function test() {
+function test(resources) {
     const root = document.getElementById("root");
     const calls = [];
     const host = {
         locale: "en-US",
+        createLocalizationManager: () => ({
+            getDisplayName(key) {
+                if (!resources[host.locale][key]) throw Error("Missing key " + key);
+                return resources[host.locale][key];
+            }
+        }),
         hostCapabilities: { allowInteractions: false },
         colorPalette: { background: { value: "#121212" }, foreground: { value: "#ffffff" }, positive: { value: "#00cc88" } },
         eventService: { renderingStarted() {}, renderingFinished() {}, renderingFailed(o, m) { throw Error(m); } },
@@ -145,5 +151,37 @@ function test() {
     check(svg.ariaDescription.includes("Thresholds adjusted"), "inverted thresholds");
     update(9);
     check(!svg.ariaDescription.includes("Goal") && svg.ariaLabel.includes("Promoter"), "restore score only");
+    const color = { solid: { color: "#123456" } };
+    update(8.55, 240, {
+        callout: { fontFamily: "Arial", fontSize: 28, color, bold: false, decimals: 2 },
+        statusLabel: { italic: true, underline: true, fontSize: 15 },
+        scaleLabels: { fontSize: 12 }, marker: { radius: 8, color },
+        tooltipSettings: { show: false }
+    });
+    const callout = svg.querySelector('text[x="120"][y="112"]');
+    const status = svg.querySelector("rect + text");
+    check(callout.textContent === "8.55" && callout.style.fontFamily === "Arial"
+        && callout.getAttribute("fill") === "#123456", "callout " + callout.textContent);
+    check(status.style.fontStyle === "italic" && status.style.textDecoration.includes("underline"), "status style");
+    check(marker.getAttribute("r") === "8" && marker.getAttribute("fill") === "#123456", "marker override");
+    const before = calls.length;
+    svg.dispatchEvent(new MouseEvent("mouseenter"));
+    check(calls.length === before, "tooltips off");
+    update(1234, 240, { callout: { displayUnits: "1000", decimals: 1 }, marker: { show: false } });
+    check(callout.textContent.includes("1.2") && marker.style.display === "none", "units " + callout.textContent);
+    check(svg.ariaLabel.includes("Promoter"), "classification stays numeric");
+    for (const locale of ["en-US", "fr-FR", "da-DK", "de-DE", "es-ES"]) {
+        host.locale = locale;
+        const strings = resources[locale];
+        check(Object.keys(resources["en-US"]).every(key => strings[key]), "resource parity " + locale);
+        update(42, 240, { gaugeMode: { mode: "nps" } });
+        const model = visual.getFormattingModel();
+        check(model.cards.some(card => card.displayName === strings.Gauge_Calloutvalue), "formatted card " + locale);
+        check(status.textContent === strings.Gauge_Abovetarget && status.getComputedTextLength() <= 117, "status " + locale);
+        update(9, 240, { gaugeMode: { mode: "closedLoop" } });
+        check(svg.ariaLabel.includes(strings.Gauge_Offtarget), "closed loop " + locale);
+        update(null);
+        check(svg.ariaLabel.includes(strings.Gauge_Nodata), "blank " + locale);
+    }
     document.getElementById("result").textContent = "PASS";
 }

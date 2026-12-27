@@ -1,5 +1,12 @@
 # LTR, NPS & Closed Loop Gauge
 
+## 1.6.0 — 2026-12-27
+
+- Add English, German, Danish, French and Spanish resources for the field wells, format pane, status messages and tooltips.
+- Style the callout, status and scale labels independently. Configure callout display units and precision without changing the numeric classification.
+- Control current-score marker visibility, size and colour, and turn tooltips on or off.
+- Test all five language packs, long labels, formatting overrides and score-only compatibility in the packaged visual.
+
 ## 1.4.0 — 2026-12-27
 
 - Add optional Target and Tooltips measure fields while retaining the score-only mapping.
