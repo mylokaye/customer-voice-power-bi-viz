@@ -1,0 +1,26 @@
+{
+  "visual": {
+    "name": "starterVisual",
+    "displayName": "Readiness Gauge",
+    "guid": "starterVisualA02775E7F90E42719E982F925B4E209A",
+    "visualClassName": "Visual",
+    "version": "1.0.0.0",
+    "description": "A Power BI gauge with a value marker, configurable range and dynamic status label.",
+    "supportUrl": "https://github.com/mylokaye/power-bi-viz/issues",
+    "gitHubUrl": "https://github.com/mylokaye/power-bi-viz"
+  },
+  "apiVersion": "5.11.1",
+  "author": {
+    "name": "Mylo Kaye",
+    "email": "mylokaye@users.noreply.github.com"
+  },
+  "assets": {
+    "icon": "assets/icon.png"
+  },
+  "externalJS": null,
+  "style": "style/visual.less",
+  "capabilities": "capabilities.json",
+  "dependencies": null,
+  "stringResources": [],
+  "version": "1.0.0.0"
+}
