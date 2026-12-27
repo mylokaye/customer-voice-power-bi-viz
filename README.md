@@ -1,6 +1,6 @@
 # LTR, NPS & Closed Loop Gauge
 
-One Power BI visual for customer ratings, Net Promoter Score and follow-up time. Supply a numeric measure and choose a mode. The gauge classifies the value you provide.
+Bring Dynamics 365 Customer Voice feedback to life in Power BI with a modern, Apple-inspired gauge. Explore individual Likelihood to Recommend (LTR) ratings, see how Net Promoter Score (NPS) compares with your goals, and track how quickly your team closes the loop with customers. Clean typography, subtle colours and precise target markers make it easy to spot where follow-up matters most.
 
 [Download the latest release](https://github.com/mylokaye/power-bi-viz/releases/latest) · [Release notes](CHANGELOG.md) · [Developer guide](docs/development.md)
 
