@@ -1,5 +1,12 @@
 # LTR, NPS & Closed Loop Gauge
 
+## 1.4.0 — 2026-12-27
+
+- Add optional Target and Tooltips measure fields while retaining the score-only mapping.
+- Compare NPS and Closed Loop with a dynamic goal. Keep LTR survey bands fixed and show the comparison in the tooltip.
+- Require numeric scores and targets. Explain invalid targets, adjusted thresholds and out-of-scale scores in the tooltip and accessible description.
+- Support reopening a dismissed tooltip with Enter. Add regression tests for field order, changing targets, formatting and keyboard access.
+
 ## 1.3.0 — 2026-12-27
 
 - Add Auto surface mode with report sentiment colours, a configurable font and priority for saved colour overrides and high contrast.

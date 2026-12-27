@@ -3,7 +3,21 @@
         {
             "displayName": "Score",
             "name": "score",
-            "kind": "Measure"
+            "kind": "Measure",
+            "requiredTypes": [{ "numeric": true }]
+        },
+        {
+            "displayName": "Target",
+            "name": "target",
+            "kind": "Measure",
+            "description": "Optional target in score units or days. LTR keeps its survey bands.",
+            "requiredTypes": [{ "numeric": true }]
+        },
+        {
+            "displayName": "Tooltips",
+            "name": "tooltips",
+            "kind": "Measure",
+            "description": "Additional measures to show with the score."
         }
     ],
     "objects": {
@@ -81,14 +95,23 @@
     "dataViewMappings": [
         {
             "conditions": [
-                {
-                    "score": {
-                        "max": 1
-                    }
-                }
+                { "score": { "max": 1 }, "target": { "max": 0 }, "tooltips": { "max": 0 } }
             ],
-            "single": {
-                "role": "score"
+            "single": { "role": "score" }
+        },
+        {
+            "conditions": [
+                { "score": { "max": 1 }, "target": { "min": 1, "max": 1 } },
+                { "score": { "max": 1 }, "target": { "max": 0 }, "tooltips": { "min": 1 } }
+            ],
+            "table": {
+                "rows": {
+                    "select": [
+                        { "for": { "in": "score" } },
+                        { "for": { "in": "target" } },
+                        { "for": { "in": "tooltips" } }
+                    ]
+                }
             }
         }
     ],
@@ -98,7 +121,7 @@
             "canvas": true
         },
         "roles": [
-            "score"
+            "tooltips"
         ]
     },
     "supportsKeyboardFocus": true,

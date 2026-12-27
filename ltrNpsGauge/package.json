@@ -1,7 +1,7 @@
 {
   "name": "ltr-nps-gauge",
   "description": "Power BI gauge for likelihood to recommend, Net Promoter Score and closed-loop response time in days.",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/mylokaye/power-bi-viz.git",

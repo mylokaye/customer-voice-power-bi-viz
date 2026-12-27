@@ -13,6 +13,7 @@ import IVisualEventService = powerbi.extensibility.IVisualEventService;
 import ISelectionManager = powerbi.extensibility.ISelectionManager;
 import VisualTooltipDataItem = powerbi.extensibility.VisualTooltipDataItem;
 
+import { displayMeasure, measureFormat, readMeasures, validTarget } from "./measures";
 import { VisualFormattingSettingsModel } from "./settings";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -282,33 +283,40 @@ export class Visual implements IVisual {
         });
 
         // Native Power BI Tooltips (supports default & Report Page Tooltips)
+        let tooltipOpen = false;
         const show = (x: number, y: number) => {
             if (!interactive() || !this.tooltipItems.length || !this.host.tooltipService.enabled()) return;
+            tooltipOpen = true;
             this.host.tooltipService.show({
                 dataItems: this.tooltipItems, identities: this.identities,
                 coordinates: [x, y], isTouchEvent: false
             });
         };
         const hide = () => {
+            if (!tooltipOpen) return;
+            tooltipOpen = false;
             if (interactive()) this.host.tooltipService.hide({ immediately: true, isTouchEvent: false });
         };
         this.svg.addEventListener("mouseenter", event => show(event.clientX, event.clientY));
         this.svg.addEventListener("mousemove", event => {
-            if (!interactive() || !this.tooltipItems.length || !this.host.tooltipService.enabled()) return;
+            if (!tooltipOpen || !interactive() || !this.tooltipItems.length || !this.host.tooltipService.enabled()) return;
             this.host.tooltipService.move({
                 dataItems: this.tooltipItems, identities: this.identities,
                 coordinates: [event.clientX, event.clientY], isTouchEvent: false
             });
         });
         this.svg.addEventListener("mouseleave", hide);
-        this.svg.addEventListener("focus", () => {
-            if (!this.svg.matches(":focus-visible")) return;
+        const showFromKeyboard = () => {
             const rect = this.scoreTextEl.getBoundingClientRect();
             show(rect.right, rect.top);
+        };
+        this.svg.addEventListener("focus", () => {
+            if (this.svg.matches(":focus-visible")) showFromKeyboard();
         });
         this.svg.addEventListener("blur", hide);
         this.svg.addEventListener("keydown", event => {
             if (event.key === "Escape") hide();
+            if (event.key === "Enter" && !event.repeat) showFromKeyboard();
         });
 
         const defs = createSvgEl("defs", {});
@@ -473,15 +481,7 @@ export class Visual implements IVisual {
         return container;
     }
 
-    private handleLandingPage(options: VisualUpdateOptions): boolean {
-        const hasBoundField = Boolean(
-            options.dataViews &&
-            options.dataViews[0] &&
-            options.dataViews[0].metadata &&
-            options.dataViews[0].metadata.columns &&
-            options.dataViews[0].metadata.columns.length > 0
-        );
-
+    private handleLandingPage(hasBoundField: boolean): boolean {
         if (!hasBoundField) {
             if (!this.isLandingPageOn) {
                 this.isLandingPageOn = true;
@@ -553,7 +553,8 @@ export class Visual implements IVisual {
             }
             this.identities = [];
             // Show onboarding landing page when no Score field is bound
-            if (this.handleLandingPage(options)) {
+            const { score, target, extras } = readMeasures(dataView);
+            if (this.handleLandingPage(Boolean(score))) {
                 this.events.renderingFinished(options);
                 return;
             }
@@ -568,11 +569,21 @@ export class Visual implements IVisual {
             const okayHex = normalizeHex(this.formattingSettings.colorsCard.okayColor.value?.value, "#D69E36");
             const badHex = normalizeHex(this.formattingSettings.colorsCard.badColor.value?.value, "#DF7A7A");
 
-            const scoreColumn = dataView?.metadata?.columns?.[0];
-            const measureDisplayName = scoreColumn?.displayName || "Score";
-            const formatString = valueFormatter.getFormatString(scoreColumn,
-                { objectName: "general", propertyName: "formatString" }, true) || scoreColumn?.format;
-            const rawVal = dataView?.single?.value;
+            const scoreColumn = score.column;
+            const measureDisplayName = scoreColumn.displayName || "Score";
+            const formatString = measureFormat(scoreColumn);
+            const rawVal = score.value;
+            const minimum = isClosedLoop ? minDays : isNps ? -100 : 0;
+            const maximum = isClosedLoop ? maxDays : isNps ? 100 : 10;
+            const goal = validTarget(target, minimum, maximum);
+            const locale = this.host.locale || "en-US";
+            const details: VisualTooltipDataItem[] = [];
+            if (target) {
+                const name = target.column.displayName || "Target";
+                const text = displayMeasure(target, locale);
+                const fallback = goal === undefined ? " (ignored, using saved bands)" : "";
+                details.push({ displayName: name, value: text + fallback });
+            }
             const hasValue = typeof rawVal === "number" && Number.isFinite(rawVal);
 
             if (hasValue && scoreColumn?.queryName) {
@@ -622,7 +633,18 @@ export class Visual implements IVisual {
 
             this.badgeRectEl.setAttribute("stroke", isHighContrast ? palette.foreground.value : "none");
             const bounds = `Minimum ${this.minLabelEl.textContent}, maximum ${this.maxLabelEl.textContent}`;
-            this.svg.setAttribute("aria-description", bounds);
+            const setDetails = (range?: string) => {
+                for (const extra of extras) {
+                    details.push({ displayName: extra.column.displayName, value: displayMeasure(extra, locale) });
+                }
+                if (range) details.unshift({ displayName: "Range", value: range });
+                this.tooltipItems.push(...details);
+                const description = [bounds, ...details.map(item => item.displayName + ": " + item.value)];
+                this.svg.setAttribute("aria-description", description.join(". "));
+            };
+            if (isClosedLoop && (rawMinDays !== minDays || rawMaxDays !== maxDays)) {
+                details.push({ displayName: "Scale adjusted", value: bounds });
+            }
             if (!hasValue) {
                 this.activePath.style.display = "none";
                 this.markerEl.style.display = "none";
@@ -635,22 +657,36 @@ export class Visual implements IVisual {
                 this.badgeRectEl.setAttribute("x", "78");
                 this.badgeRectEl.setAttribute("width", "84");
                 this.badgeRectEl.setAttribute("fill", isHighContrast ? "transparent" : "rgba(148,163,184,0.16)");
-                this.badgeTextEl.textContent = "No data";
+                const message = rawVal == null ? "No data" : "Invalid score";
+                this.badgeTextEl.textContent = message;
+                if (rawVal != null) {
+                    this.badgeRectEl.setAttribute("x", "68");
+                    this.badgeRectEl.setAttribute("width", "104");
+                }
                 this.badgeTextEl.setAttribute("fill", scaleColor);
                 this.tooltipItems = [
-                    { displayName: measureDisplayName, value: "No data" }
+                    { displayName: measureDisplayName, value: message }
                 ];
-                this.svg.setAttribute("aria-label", `${measureDisplayName}: No data`);
+                setDetails();
+                this.svg.setAttribute("aria-label", `${measureDisplayName}: ${message}`);
                 this.events.renderingFinished(options);
                 return;
             }
 
             const numericVal = rawVal as number;
-            const locale = this.host.locale || "en-US";
             const formatted = formatString
                 ? valueFormatter.format(numericVal, formatString, false, locale)
                 : formatNumberLocale(numericVal, locale, 0, 2, true);
             const scoreText = isNps && !formatString && numericVal > 0 ? "+" + formatted : formatted;
+
+            if (numericVal < minimum || numericVal > maximum) {
+                details.push({ displayName: "Outside scale", value: "Marker at " + (numericVal < minimum ? minimum : maximum) });
+            }
+            if (goal !== undefined) {
+                const result = isClosedLoop ? (numericVal <= goal ? "Within target" : "Overdue")
+                    : numericVal === goal ? "Met" : numericVal > goal ? "Above" : "Below";
+                details.push({ displayName: "Target comparison", value: result });
+            }
 
             let band: Band;
             let label: string;
@@ -661,7 +697,10 @@ export class Visual implements IVisual {
 
             if (isClosedLoop) {
                 const rawOnMax = this.formattingSettings.closedLoopCard.onTargetMax.value ?? 7;
-                const onMax = clamp(Number.isFinite(rawOnMax) ? rawOnMax : 7, minDays, maxDays);
+                const onMax = goal ?? clamp(Number.isFinite(rawOnMax) ? rawOnMax : 7, minDays, maxDays);
+                if (goal === undefined && onMax !== rawOnMax) {
+                    details.push({ displayName: "Threshold adjusted", value: String(onMax) });
+                }
 
                 const clamped = clamp(numericVal, minDays, maxDays);
                 const daysToDeg = (v: number) => START_DEG + ((v - minDays) / (maxDays - minDays)) * SWEEP_DEG;
@@ -680,10 +719,26 @@ export class Visual implements IVisual {
                     pillD = arcDeg(daysToDeg(onMax), daysToDeg(maxDays));
                     targetRangeText = `> ${onMax} Days (max ${maxDays})`;
                 }
+            } else if (isNps && goal !== undefined) {
+                const angle = (value: number) => START_DEG + ((clamp(value, -100, 100) + 100) / 200) * SWEEP_DEG;
+                deg = angle(numericVal);
+                const matched = numericVal === goal;
+                const above = numericVal > goal;
+                band = matched ? "okay" : above ? "good" : "bad";
+                label = matched ? "On target" : above ? "Above target" : "Off target";
+                badgeW = above ? 104 : 88;
+                pillD = matched ? arcDeg(angle(goal - 1), angle(goal + 1))
+                    : above ? arcDeg(angle(goal), angle(100)) : arcDeg(angle(-100), angle(goal));
+                targetRangeText = (matched ? "= " : above ? "> " : "< ") + displayMeasure(target, locale);
             } else if (isNps) {
-                const offMax = clamp(this.formattingSettings.npsThresholdsCard.offTargetMax.value ?? 18, -100, 98);
-                const onMax = clamp(this.formattingSettings.npsThresholdsCard.onTargetMax.value ?? 29, offMax + 1, 99);
-
+                const saved = this.formattingSettings.npsThresholdsCard;
+                const off = saved.offTargetMax.value;
+                const on = saved.onTargetMax.value;
+                const offMax = clamp(Number.isFinite(off) ? off : 18, -100, 98);
+                const onMax = clamp(Number.isFinite(on) ? on : 29, offMax + 1, 99);
+                if (offMax !== saved.offTargetMax.value || onMax !== saved.onTargetMax.value) {
+                    details.push({ displayName: "Thresholds adjusted", value: offMax + " / " + onMax });
+                }
                 const clamped = clamp(numericVal, -100, 100);
                 const npsToDeg = (v: number) => START_DEG + ((v + 100) / 200) * SWEEP_DEG;
                 deg = npsToDeg(clamped);
@@ -763,7 +818,7 @@ export class Visual implements IVisual {
                 this.scoreTextEl.setAttribute("font-size", String(scoreSize * 118 / textWidth));
             }
 
-            this.unitTextEl.style.display = isClosedLoop ? "" : "none";
+            this.unitTextEl.style.display = isClosedLoop && !/\bdays?\b/i.test(scoreText) ? "" : "none";
             this.unitTextEl.setAttribute("fill", pair.text);
 
             const bx = (120 - badgeW / 2).toFixed(1);
@@ -775,18 +830,15 @@ export class Visual implements IVisual {
             this.badgeTextEl.textContent = label;
             this.badgeTextEl.setAttribute("fill", pair.text);
 
-            const exactTooltipVal = isClosedLoop && !formatString ? `${formatted} Days` : formatted;
+            const exactTooltipVal = isClosedLoop && !/\bdays?\b/i.test(scoreText) ? `${scoreText} Days` : scoreText;
 
             this.tooltipItems = [
                 { displayName: measureDisplayName, value: exactTooltipVal },
-                { displayName: "Status", value: label },
-                { displayName: "Range", value: targetRangeText }
+                { displayName: "Status", value: label }
             ];
 
-            this.svg.setAttribute("aria-description", `${bounds}. Range: ${targetRangeText}`);
-            this.svg.setAttribute("aria-label", isClosedLoop
-                ? `${measureDisplayName}: ${scoreText} Days, ${label}`
-                : `${measureDisplayName}: ${scoreText}, ${label}`);
+            setDetails(targetRangeText);
+            this.svg.setAttribute("aria-label", `${measureDisplayName}: ${exactTooltipVal}, ${label}`);
 
             this.events.renderingFinished(options);
         } catch (error) {

@@ -9,7 +9,20 @@ const chrome = process.env.CHROME_PATH || (process.platform === "darwin"
     ? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" : "google-chrome");
 const { version } = JSON.parse(readFileSync("package.json"));
 const file = "../pbiviz-exports/LtrNpsGauge-" + version + ".pbiviz";
-const { content } = JSON.parse(execFileSync("unzip", ["-p", file, "resources/*.json"], { maxBuffer: 8e6 }));
+const { content, capabilities } = JSON.parse(execFileSync("unzip", ["-p", file, "resources/*.json"], { maxBuffer: 8e6 }));
+for (const role of ["score", "target"]) {
+    if (!capabilities.dataRoles.find(r => r.name === role)?.requiredTypes?.some(t => t.numeric)) {
+        throw Error("Missing numeric validation for " + role);
+    }
+}
+for (const count of [{ score: 1, target: 0, tooltips: 0 }, { score: 1, target: 1, tooltips: 0 },
+    { score: 1, target: 0, tooltips: 2 }, { score: 1, target: 1, tooltips: 2 }]) {
+    const matches = capabilities.dataViewMappings.filter(mapping => mapping.conditions.some(condition =>
+        Object.entries(condition).every(([role, limits]) =>
+            count[role] >= (limits.min ?? 0) && count[role] <= (limits.max ?? Infinity))));
+    const expected = count.target || count.tooltips ? "table" : "single";
+    if (matches.length !== 1 || !matches[0][expected]) throw Error("Unexpected mapping for " + JSON.stringify(count));
+}
 const dir = mkdtempSync(join(tmpdir(), "gauge-"));
 try {
     writeFileSync(join(dir, "visual.js"), content.js);
@@ -38,7 +51,7 @@ function test() {
         eventService: { renderingStarted() {}, renderingFinished() {}, renderingFailed(o, m) { throw Error(m); } },
         createSelectionManager: () => ({ showContextMenu: id => calls.push(id) }),
         createSelectionIdBuilder: () => ({ withMeasure: q => ({ createSelectionId: () => ({ q }) }) }),
-        tooltipService: { enabled: () => true, show: o => calls.push(o), hide() {}, move() {} }
+        tooltipService: { enabled: () => true, show: o => calls.push(o), hide() { calls.push("hide"); }, move() { calls.push("move"); } }
     };
     const visual = Object.values(powerbi.visuals.plugins)[0].create({ element: root, host });
     const svg = root.querySelector('[role="img"]');
@@ -85,5 +98,52 @@ function test() {
     check(marker.getAttribute("fill") === "#ffffff", "high contrast");
     update(null);
     check(svg.ariaLabel.includes("No data"), "blank");
+    host.colorPalette.isHighContrast = false;
+    const score = { ...column, roles: { score: true } };
+    const target = { displayName: "Goal", roles: { target: true }, format: "0.0" };
+    const share = { displayName: "Share", roles: { tooltips: true }, format: "0%" };
+    const count = { displayName: "Responses", roles: { tooltips: true }, format: "#,0" };
+    function table(mode, columns, values, settings = {}) {
+        visual.update({ viewport: { width: 240, height: 168 }, dataViews: [{
+            metadata: { columns, objects: { gaugeMode: { mode }, ...settings } },
+            table: { columns, rows: [values] }
+        }] });
+    }
+    table("nps", [share, target, score, count], [0.42, 35, 25, 1234]);
+    check(svg.ariaLabel.includes("25.0, Off target"), "NPS below dynamic target");
+    svg.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));
+    const tooltip = calls.at(-1);
+    check(tooltip.identities[0].q === "score", "table score identity");
+    for (const [name, text] of [["Share", "42%"], ["Responses", "1,234"], ["Goal", "35.0"]]) {
+        check(tooltip.dataItems.some(i => i.displayName === name && i.value === text)
+            && svg.ariaDescription.includes(name + ": " + text), "accessible " + name);
+    }
+    svg.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    svg.dispatchEvent(new MouseEvent("mousemove"));
+    check(calls.at(-1) === "hide", "dismiss tooltip");
+    table("nps", [score, target], [0, 0]);
+    check(svg.ariaLabel.includes("On target") && !svg.ariaDescription.includes("Share"), "zero and reset");
+    table("nps", [score, target], [-10, -20]);
+    check(svg.ariaLabel.includes("Above target"), "negative goal");
+    table("nps", [score, target], [25, null]);
+    check(svg.ariaLabel.includes("On target") && svg.ariaDescription.includes("ignored"), "blank fallback");
+    table("closedLoop", [score, target], [8, 9]);
+    check(svg.ariaLabel.includes("8.0 Days, On target"), "dynamic days");
+    table("closedLoop", [score, target], [8, 15]);
+    check(svg.ariaLabel.includes("Off target") && svg.ariaDescription.includes("ignored"), "invalid goal");
+    table("ltr", [score, target], [8.5, 6]);
+    check(svg.ariaLabel.includes("Passive") && svg.ariaDescription.includes("Above"), "fixed LTR bands");
+    table("ltr", [score, share], [null, 0]);
+    check(svg.ariaLabel.includes("No data") && svg.ariaDescription.includes("Share: 0%"), "blank with extras");
+    table("ltr", [target], [9]);
+    check(svg.style.display === "none", "target without score");
+    update("invalid");
+    check(svg.ariaLabel.includes("Invalid score"), "non-numeric score");
+    update(12);
+    check(svg.ariaDescription.includes("Outside scale"), "out of range");
+    update(22, 240, { gaugeMode: { mode: "nps" }, npsThresholds: { offTargetMax: 25, onTargetMax: 20 } });
+    check(svg.ariaDescription.includes("Thresholds adjusted"), "inverted thresholds");
+    update(9);
+    check(!svg.ariaDescription.includes("Goal") && svg.ariaLabel.includes("Promoter"), "restore score only");
     document.getElementById("result").textContent = "PASS";
 }

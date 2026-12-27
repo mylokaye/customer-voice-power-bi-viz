@@ -2,6 +2,24 @@
 
 Download the [latest Power BI visual](https://github.com/mylokaye/power-bi-viz/releases/latest) and choose **Import a visual from a file** in Power BI. Bind one numeric measure to **Score** and choose the gauge mode. This visual has a separate GUID from Readiness Gauge. Existing Readiness Gauge instances require a separate visual and field binding to migrate.
 
+## Build the gauge
+
+| Field | What to add |
+| --- | --- |
+| **Score** | One numeric measure, such as NPS points or days to follow up. |
+| **Target** | An optional numeric measure on the same scale. Use a measure that varies by region, reporting period or other filters. |
+| **Tooltips** | Optional measures such as response count, promoter share or total cases. Each uses its own format string. |
+
+Existing score-only gauges keep their configured bands. With a valid target, the comparison uses unrounded values.
+
+- **NPS** shows Off target below the goal, On target at equality and Above target above it. For example, a score of +25 against +35 is Off target.
+- **Closed loop** treats the target as the maximum number of days. Eight days against a nine-day target is On target.
+- **LTR** keeps the standard survey bands. A score of 8 remains Passive even when it exceeds a target of 7. The tooltip shows the comparison.
+
+A blank, nonnumeric or out-of-scale target falls back to the configured bands. Zero is valid when within the scale. Power BI may supply an unsupported field as a blank. Out-of-scale scores keep their actual value with the marker at the nearest endpoint.
+
+Hover over the gauge or focus it and press **Enter** to show the native tooltip. Press **Escape** to dismiss it. Report-page tooltips use the layout of the selected report page.
+
 ## Gauge examples
 
 Choose **Format visual → Visual → Gauge settings → Visual mode** to switch between these three views. The examples use the default thresholds.
