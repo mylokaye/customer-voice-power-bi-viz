@@ -24,4 +24,4 @@ Download the .pbiviz from the [latest release](https://github.com/mylokaye/power
 
 See the [changelog](CHANGELOG.md). Update it and commit the release changes before running `npm version patch`, `npm version minor` or `npm version major` from a clean checkout. npm creates the version commit and tag. The version script maps v1.0.0 to Power BI 1.0.0.0 and keeps the visual GUID stable.
 
-Run `npm run build` to check the versions and package the visual. Push the commit and matching tag, then attach the corresponding .pbiviz from dist to the GitHub release.
+Run `npm run build` to check the versions and package the visual. Push the commit and matching tag together to main. The release workflow publishes the package for new versions.

@@ -1,0 +1,30 @@
+name: Publish gauge
+on:
+  push:
+    branches: [main]
+    paths: [package.json, .github/workflows/release.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: npm run build
+      - name: Publish new version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          tag="v$version"
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          file="ReadinessGauge-$version.pbiviz"
+          cp dist/*."$version".0.pbiviz "$file"
+          gh release create "$tag" "$file" --target "$GITHUB_SHA" --title "Readiness Gauge $version" --notes-file CHANGELOG.md
