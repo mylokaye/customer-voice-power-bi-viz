@@ -1,5 +1,10 @@
 # Customer Voice Gauge
 
+## 1.8.5 — 2026-12-28
+
+- Package a 256 × 256 transparent gauge icon for high-density displays.
+- Remove the standalone preview, score SVGs and Adaptive Card assets.
+
 ## 1.8.4 — 2026-12-28
 
 - Replace the Visualizations pane icon with a transparent three-colour gauge. Include the 2048 × 2048 master in the repository.

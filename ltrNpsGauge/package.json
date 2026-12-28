@@ -1,7 +1,7 @@
 {
   "name": "customer-voice-gauge",
   "description": "Customer Voice Gauge for Power BI displays LTR, NPS, NPS Mix and closed-loop response time. Calculate NPS directly from response counts.",
-  "version": "1.8.4",
+  "version": "1.8.5",
   "repository": {
     "type": "git",
     "url": "https://github.com/mylokaye/customer-voice-power-bi-viz.git",
