@@ -2,7 +2,7 @@ name: Publish Customer Voice Gauge
 on:
   push:
     branches: [main]
-    paths: [ltrNpsGauge/package.json, .github/workflows/release.yml]
+    paths: [CustomerVoiceGauge/package.json, .github/workflows/release.yml]
   workflow_dispatch:
 permissions:
   contents: write
@@ -17,20 +17,20 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version-file: ltrNpsGauge/.nvmrc
+          node-version-file: CustomerVoiceGauge/.nvmrc
       - run: npm ci
-        working-directory: ltrNpsGauge
+        working-directory: CustomerVoiceGauge
       - run: npm run build
-        working-directory: ltrNpsGauge
+        working-directory: CustomerVoiceGauge
       - name: Test packaged gauge in Chrome
         run: node tests/package-smoke.mjs
-        working-directory: ltrNpsGauge
+        working-directory: CustomerVoiceGauge
       - name: Publish versioned visual
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          version=$(node -p "require('./ltrNpsGauge/package.json').version")
+          version=$(node -p "require('./CustomerVoiceGauge/package.json').version")
           tag="v$version"
           file="pbiviz-exports/CustomerVoiceGauge-$version.pbiviz"
           if ! gh release view "$tag" >/dev/null 2>&1; then
