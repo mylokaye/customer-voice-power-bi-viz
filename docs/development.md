@@ -48,3 +48,10 @@ Preserve the visual GUID and saved formatting property names for upgrades. Keep 
 3. Run the build and tests above. Review the source, tests, documentation, package manifest, lockfile and Power BI manifest before committing. Keep generated packages out of Git.
 4. Pushing a change to `ltrNpsGauge/package.json` on `main` triggers the [release workflow](../.github/workflows/release.yml). It builds and tests the package, then publishes the GitHub release if the tag has no existing release.
 5. Check the tag and download the published package from [Releases](https://github.com/mylokaye/customer-voice-power-bi-viz/releases). [Historical LTR packages](https://github.com/mylokaye/customer-voice-power-bi-viz/releases/tag/ltr-historical) are retained separately.
+
+## Preview and supporting files
+
+Open [index.html](../index.html) locally in a browser to try LTR, NPS and Closed loop with colours and targets. For NPS Mix, use the packaged visual in Power BI. Its SVG previews and generated @2x PNG previews share the same gauge renderer. The standalone SVGs and Adaptive Card PNG assets contain fixed artwork.
+
+- [LTR SVG](../ltr-score.svg) and [NPS SVG](../nps-score.svg) include named views for integer scores.
+- [Adaptive Card template](../adaptive-card/ltr-card.json) uses the [LTR PNGs](../adaptive-card/). Supply `score` (integer 0–10), `category`, `customerName`, `submittedAt`, `accountName`, `comment` and `responseUrl`. The card host must allow images from `raw.githubusercontent.com`.
