@@ -1,12 +1,12 @@
 # Power BI regression fixture
 
-## Customer Voice Gauge sample
+## Customer Voice Gauge with report data
 
-Import [CustomerFeedback.csv](../../docs/CustomerFeedback.csv) and follow the [field assignments](../../README.md#get-started). Check the new name in Visualizations and on the empty gauge. Verify the default fonts and test a saved gauge font and a per-label override.
+Use the [field assignments](../../README.md#get-started) with your own model. Check the visual name, default fonts and saved font overrides.
 
-1. Compare NPS and NPS Mix at equal sizes. Expect NPS 0 and 18 responses. Hover each segment for counts of 7, 4 and 7. Confirm the arcs and badges align.
-2. Add Region to both Drill-through fields and select Europe in a single-select slicer. Expect NPS +50 and 6 responses.
-3. Add Region as a drill-through filter on a separate page with a customer table. Right-click each gauge value, drill through and verify six European records. Repeat with Americas and APAC.
+1. Compare NPS and NPS Mix at equal sizes. Check each segment against the corresponding count in a native table. Confirm the arcs and badges align.
+2. Add the same category to both gauges’ Drill-through fields. Select one category in a slicer and check that the counts, response total and NPS agree with the filtered table.
+3. Add the category to the destination page’s drill-through filters. Right-click each gauge value and verify that the destination shows only records for the selected category.
 
 ## Measure formatting
 

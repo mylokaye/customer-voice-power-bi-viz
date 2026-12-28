@@ -13,26 +13,26 @@ Show how customers rate a service, how those ratings break down and how quickly 
 
 1. In **Visualizations → … → Import a visual from a file**, select the downloaded `.pbiviz`. The former LTR, NPS & Closed Loop Gauge uses the same visual ID. Accept the update prompt to keep existing field bindings.
 2. Add **Customer Voice Gauge** to the canvas. Under **Format visual → Visual → Gauge settings → Visual mode**, choose a mode.
-3. Import the [18 example responses](docs/CustomerFeedback.csv) or [paste the tab-separated data](docs/CustomerFeedback.tsv). Use the following field assignments.
+3. Drag fields from your own semantic model into the wells below. Use the same report filters for the score and its target.
 
 | Mode | Score | Response fields | Optional Target |
 | --- | --- | --- | --- |
-| LTR | Average of LTR | — | Rating goal |
-| NPS | Leave empty for calculated NPS | Sum of Detractors, Passives and Promoters separately | Average of NPSTarget |
-| Closed loop | Average of ClosedLoopDays | — | Average of ClosedLoopTarget |
-| NPS Mix | Leave empty | Same three sums as NPS | Ignored |
+| LTR | Individual rating or average rating | — | Rating goal |
+| NPS | Existing NPS measure or leave empty to calculate | Three group counts when Score is empty | NPS goal |
+| Closed loop | Follow-up time in days | — | Maximum days |
+| NPS Mix | Leave empty | Three group counts | Ignored |
 
-With no filters, expect 7 detractors, 4 passives and 7 promoters, giving NPS 0. Select Europe to see 6 responses and NPS +50. The sample’s precomputed NPS column is fixed per region. Use the counts for dynamic filtering. Add extra measures to **Tooltips** to retain their model formatting.
+Add extra measures to **Tooltips** to retain their model formatting.
 
 If you use the earlier Readiness Gauge, add this visual separately and rebind the fields. The two visuals have different identifiers.
 
 ## Calculate NPS from counts (v1.8.1)
 
-Select **NPS**, leave **Score** empty and bind **Detractors**, **Passives** and **Promoters**. Use **Sum** for the three 0/1 columns in [CustomerFeedback.csv](docs/CustomerFeedback.csv). The gauge calculates 100 × (promoters − detractors) / total responses after filtering. A zero total shows No data. A bound Score takes priority even if its result is blank. Target and threshold settings work as before.
+Select **NPS**, leave **Score** empty and bind **Detractors**, **Passives** and **Promoters**. Use one count measure per group, or **Sum** each group’s 0/1 indicator column if your model has one row per response. Count each valid response exactly once. The gauge calculates 100 × (promoters − detractors) / total responses after filtering. A zero total shows No data. A bound Score takes priority even if its result is blank. Target and threshold settings work as before.
 
 ## NPS Mix (v1.8.0)
 
-Add **Detractors** (LTR 0–6), **Passives** (7–8) and **Promoters** (9–10) as three whole-number count measures. Select **Gauge settings → Visual mode → NPS Mix**. Score and Target are ignored. For [sample data](docs/nps-mix-test.csv), sum each count column and filter Region to one row. Clear the filter for 200 responses and NPS +35. Leave Drill-through empty for this aggregate test.
+Add **Detractors** (LTR 0–6), **Passives** (7–8) and **Promoters** (9–10) as three whole-number count measures. Select **Gauge settings → Visual mode → NPS Mix**. Score and Target are ignored.
 
 Each segment represents its share of the total. Hover for counts and percentages, or focus the gauge and use the left and right arrows. Enter returns to the summary and Escape dismisses the tooltip. Use default tooltips for the segment details. The centre shows the total or 100 × (promoters − detractors) / responses. The label follows the selected value.
 
