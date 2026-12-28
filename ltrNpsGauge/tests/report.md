@@ -70,9 +70,9 @@ Format Test share as a percentage. Bind Test goal to Target and Test share to To
 4. Test the current-score marker and tooltip switches. Check high contrast with custom colours.
 5. Repeat in the five supported Power BI languages. Check the onboarding hint, field names, format pane, compact status, day label and blank score.
 
-## Title, icon and target line (1.6.2)
+## Title, icon and target line
 
-- Confirm the Visualizations pane shows a dark arc and green marker. Enable the native title and resize the gauge. Only one title should appear.
+- Confirm the Visualizations pane shows a coral, amber and teal gauge with rounded ends. Enable the native title and resize the gauge. Only one title should appear.
 - With Decimal selected, choose Promoter. The LTR score and goal both equal 9. Check the line crosses the arc behind the score dot. Switch to Boundary to separate them.
 - Change target thickness and colour, then hide the target line. Confirm the score dot, tooltip and classification are unchanged.
 - Select Percent to return a blank goal. Check that the line disappears and the configured bands apply. Repeat with a goal beyond the axis maximum.

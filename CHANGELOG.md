@@ -1,5 +1,9 @@
 # Customer Voice Gauge
 
+## 1.8.4 — 2026-12-28
+
+- Replace the Visualizations pane icon with a transparent three-colour gauge. Include the 2048 × 2048 master in the repository.
+
 ## 1.8.3 — 2026-12-28
 
 - Rename the visual and release package to Customer Voice Gauge. Keep the existing Power BI identifier so reports can upgrade in place.
