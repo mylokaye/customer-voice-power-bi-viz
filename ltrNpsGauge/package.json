@@ -1,10 +1,10 @@
 {
-  "name": "ltr-nps-gauge",
-  "description": "Power BI gauge for likelihood to recommend, Net Promoter Score and closed-loop response time in days.",
-  "version": "1.6.3",
+  "name": "customer-voice-gauge",
+  "description": "Customer Voice Gauge for Power BI displays LTR, NPS, NPS Mix and closed-loop response time. Calculate NPS directly from response counts.",
+  "version": "1.8.3",
   "repository": {
     "type": "git",
-    "url": "https://github.com/mylokaye/power-bi-viz.git",
+    "url": "https://github.com/mylokaye/customer-voice-power-bi-viz.git",
     "directory": "ltrNpsGauge"
   },
   "license": "MIT",

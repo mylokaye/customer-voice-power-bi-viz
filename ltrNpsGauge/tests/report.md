@@ -1,5 +1,15 @@
 # Power BI regression fixture
 
+## Customer Voice Gauge sample
+
+Import [CustomerFeedback.csv](../../docs/CustomerFeedback.csv) and follow the [field assignments](../../README.md#get-started). Check the new name in Visualizations and on the empty gauge. Verify the default fonts and test a saved gauge font and a per-label override.
+
+1. Compare NPS and NPS Mix at equal sizes. Expect NPS 0 and 18 responses. Hover each segment for counts of 7, 4 and 7. Confirm the arcs and badges align.
+2. Add Region to both Drill-through fields and select Europe in a single-select slicer. Expect NPS +50 and 6 responses.
+3. Add Region as a drill-through filter on a separate page with a customer table. Right-click each gauge value, drill through and verify six European records. Repeat with Americas and APAC.
+
+## Measure formatting
+
 Create a blank Desktop report. Use New table for each expression.
 
 ```dax
@@ -23,7 +33,7 @@ Test score = SELECTEDVALUE(Scores[Points])
 SWITCH(SELECTEDVALUE('Display'[Style]), "Percent", "0%", "0.0")
 ```
 
-Use single-select slicers for Case and Style. Bind Test score to a native card and three gauges, one per mode. For upgrade tests, save a copy with the earlier package before importing the build under test. Repeat the checks after publishing to a test workspace.
+Use single-select slicers for Case and Style. Bind Test score to a native card and three gauges for LTR, NPS and Closed loop. For upgrade tests, save a copy with the earlier package before importing the build under test. Repeat the checks after publishing to a test workspace.
 
 - Compare the card, gauge and tooltip while changing Style on One. Expect 1.0 and 100% in en-US. The LTR band stays Detractor. Repeat with a calculation group that changes the format if available.
 - Check Blank, Zero, Negative and Over. Only Blank shows No data. Out-of-range values remain visible with the marker at a limit. Boundary is Passive for LTR.

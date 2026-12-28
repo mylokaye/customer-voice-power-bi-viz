@@ -1,4 +1,31 @@
-# LTR, NPS & Closed Loop Gauge
+# Customer Voice Gauge
+
+## 1.8.3 — 2026-12-28
+
+- Rename the visual and release package to Customer Voice Gauge. Keep the existing Power BI identifier so reports can upgrade in place.
+- Use Segoe UI for labels and DIN for numbers with system fallbacks. Remove bundled fonts and remote font requests.
+- Update setup instructions, sample data and package tests for all four modes.
+
+## 1.8.2 — 2026-12-28
+
+- Align the NPS Mix arc, callout and badge with the other gauges by sharing the scale row and responsive text sizing.
+
+## 1.8.1 — 2026-12-28
+
+- Calculate NPS from the three NPS Mix counts when Score is unbound.
+
+## 1.8.0 — 2026-12-28
+
+- Add NPS Mix with three count fields, segmented arcs, native hover tooltips and keyboard navigation.
+- Configure the centre, segment colours, spacing, highlighting and tooltip percentages. Hide markers and scale labels in Mix mode.
+
+## 1.7.0 — 2026-12-28
+
+- Pass a single category to the native context menu for drill-through. Use model totals or request a single value for multiple categories.
+
+## 1.6.4 — 2026-12-28
+
+- Reduce whitespace around the gauge and reclaim the space below it when scale labels are hidden.
 
 ## 1.6.3 — 2026-12-27
 

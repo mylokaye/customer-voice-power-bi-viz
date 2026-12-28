@@ -20,7 +20,7 @@
     },
     {
       "type": "Image",
-      "url": "https://raw.githubusercontent.com/mylokaye/power-bi-viz/046bd0ac406a628faabe1413c63cf1ea4eca87ef/adaptive-card/ltr-${score}.png",
+      "url": "https://raw.githubusercontent.com/mylokaye/customer-voice-power-bi-viz/046bd0ac406a628faabe1413c63cf1ea4eca87ef/adaptive-card/ltr-${score}.png",
       "altText": "LTR score ${score} out of 10 (${category})",
       "width": "240px",
       "horizontalAlignment": "Center",

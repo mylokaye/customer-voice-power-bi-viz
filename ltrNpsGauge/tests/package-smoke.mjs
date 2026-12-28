@@ -8,19 +8,23 @@ import { pathToFileURL } from "node:url";
 const chrome = process.env.CHROME_PATH || (process.platform === "darwin"
     ? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" : "google-chrome");
 const { version } = JSON.parse(readFileSync("package.json"));
-const file = "../pbiviz-exports/LtrNpsGauge-" + version + ".pbiviz";
-const { content, capabilities, stringResources } = JSON.parse(execFileSync("unzip", ["-p", file, "resources/*.json"], { maxBuffer: 8e6 }));
-for (const role of ["score", "target"]) {
+const file = "../pbiviz-exports/CustomerVoiceGauge-" + version + ".pbiviz";
+const { visual: manifest, content, capabilities, stringResources } = JSON.parse(execFileSync("unzip", ["-p", file, "resources/*.json"], { maxBuffer: 8e6 }));
+if (manifest.displayName !== "Customer Voice Gauge" || manifest.version !== version + ".0"
+    || manifest.guid !== "ltrNpsGauge69DBCAFAD19B4257BB284C6A068281B8") throw Error("Unexpected gauge identity");
+if (/@font-face|data:font|fonts\.googleapis/.test(content.css + content.js)) throw Error("Unexpected embedded or remote font");
+const groups = { detractors: 1, passives: 1, promoters: 1 };
+for (const role of ["score", "target", ...Object.keys(groups)]) {
     if (!capabilities.dataRoles.find(r => r.name === role)?.requiredTypes?.some(t => t.numeric)) {
         throw Error("Missing numeric validation for " + role);
     }
 }
-for (const count of [{ score: 1, target: 0, tooltips: 0 }, { score: 1, target: 1, tooltips: 0 },
+for (const count of [groups, { ...groups, target: 1, drillCategory: 1 }, { score: 1, target: 0, tooltips: 0 }, { score: 1, target: 1, tooltips: 0 },
     { score: 1, target: 0, tooltips: 2 }, { score: 1, target: 1, tooltips: 2 }]) {
     const matches = capabilities.dataViewMappings.filter(mapping => mapping.conditions.some(condition =>
         Object.entries(condition).every(([role, limits]) =>
-            count[role] >= (limits.min ?? 0) && count[role] <= (limits.max ?? Infinity))));
-    const expected = count.target || count.tooltips ? "table" : "single";
+            (count[role] ?? 0) >= (limits.min ?? 0) && (count[role] ?? 0) <= (limits.max ?? Infinity))));
+    const expected = count.target || count.tooltips || count.detractors ? "table" : "single";
     if (matches.length !== 1 || !matches[0][expected]) throw Error("Unexpected mapping for " + JSON.stringify(count));
 }
 const dir = mkdtempSync(join(tmpdir(), "gauge-"));
@@ -56,7 +60,10 @@ function test(resources) {
         colorPalette: { background: { value: "#121212" }, foreground: { value: "#ffffff" }, positive: { value: "#00cc88" } },
         eventService: { renderingStarted() {}, renderingFinished() {}, renderingFailed(o, m) { throw Error(m); } },
         createSelectionManager: () => ({ showContextMenu: id => calls.push(id) }),
-        createSelectionIdBuilder: () => ({ withMeasure: q => ({ createSelectionId: () => ({ q }) }) }),
+        createSelectionIdBuilder: () => ({
+            withMeasure: q => ({ createSelectionId: () => ({ q }) }),
+            withTable: (table, index) => ({ createSelectionId: () => table.identity[index] })
+        }),
         tooltipService: { enabled: () => true, show: o => calls.push(o), hide() { calls.push("hide"); }, move() { calls.push("move"); } }
     };
     const visual = Object.values(powerbi.visuals.plugins)[0].create({ element: root, host });
@@ -72,11 +79,14 @@ function test(resources) {
     function check(ok, label) { if (!ok) throw Error(label + " " + svg.getAttribute("aria-label")); }
     function interact() {
         marker.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, button: 2 }));
-        svg.dispatchEvent(new MouseEvent("mouseenter"));
+        svg.dispatchEvent(new MouseEvent("mouseover"));
     }
     update();
     check(svg.style.display === "none", "landing");
+    check(root.querySelector(".landing-title").textContent === "Customer Voice Gauge", "landing title");
     update(9, 150);
+    check(getComputedStyle(svg.querySelector("rect + text")).fontFamily.includes("Segoe UI")
+        && getComputedStyle(svg.querySelector('text[x="120"]')).fontFamily.startsWith("DIN"), "default fonts");
     check(root.firstChild.classList.contains("dark") && marker.getAttribute("fill") === "#00cc88", "theme");
     check(svg.querySelector("rect").style.display === "none", "compact");
     interact();
@@ -193,7 +203,7 @@ function test(resources) {
     check(status.style.fontStyle === "italic" && status.style.textDecoration.includes("underline"), "status style");
     check(marker.getAttribute("r") === "8" && marker.getAttribute("fill") === "#123456", "marker override");
     const before = calls.length;
-    svg.dispatchEvent(new MouseEvent("mouseenter"));
+    svg.dispatchEvent(new MouseEvent("mouseover"));
     check(calls.length === before, "tooltips off");
     update(9, 240, { statusLabel: { bold: true } });
     check(getComputedStyle(status).fontWeight === "600", "explicit bold status");
@@ -203,6 +213,34 @@ function test(resources) {
     update(1234, 240, { callout: { displayUnits: "1000", decimals: 1 }, marker: { show: false } });
     check(callout.textContent.includes("1.2") && marker.style.display === "none", "units " + callout.textContent);
     check(svg.ariaLabel.includes("Promoter"), "classification stays numeric");
+    const groups = ["detractors", "passives", "promoters"].map(name =>
+        ({ displayName: name, roles: { [name]: true } }));
+    table("nps", groups, [40, 50, 110]);
+    check(callout.textContent === "+35", "dynamic NPS");
+    const frame = svg.getAttribute("viewBox");
+    table("mix", groups, [40, 50, 110]);
+    check(callout.textContent === "200" && status.textContent === "Responses", "mix total");
+    check(svg.getAttribute("viewBox") === frame && marker.style.display === "none"
+        && targetGroup.style.display === "none", "mix alignment and markers");
+    const segments = svg.querySelectorAll("g path");
+    check(segments.length === 3, "mix segments");
+    segments[2].dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
+    check(calls.at(-1).dataItems[0].value === "110 (55%)", "promoter tooltip");
+    table("nps", groups, [0, 0, 0]);
+    check(status.textContent === "No data", "empty NPS");
+    table("nps", [score, ...groups], [12, 40, 50, 110]);
+    check(callout.textContent === "12.0", "bound score takes priority");
+    const columns = [{ displayName: "Region", roles: { drillCategory: true } }, ...groups];
+    const grouped = { columns, rows: [["Europe", 1, 1, 4]], identity: [{ region: "Europe" }] };
+    const byRegion = () => visual.update({ viewport: { width: 240, height: 168 }, dataViews: [{
+        metadata: { columns, objects: { gaugeMode: { mode: "nps" } } }, table: grouped
+    }] });
+    byRegion();
+    callout.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, button: 2 }));
+    check(calls.at(-1).region === "Europe" && callout.textContent === "+50", "regional context menu");
+    grouped.rows.push(["APAC", 4, 1, 1]);
+    byRegion();
+    check(status.textContent === "Select one value", "ambiguous region");
     for (const locale of ["en-US", "fr-FR", "da-DK", "de-DE", "es-ES"]) {
         host.locale = locale;
         const strings = resources[locale];

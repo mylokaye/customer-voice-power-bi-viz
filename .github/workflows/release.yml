@@ -1,4 +1,4 @@
-name: Publish LTR gauge
+name: Publish Customer Voice Gauge
 on:
   push:
     branches: [main]
@@ -32,9 +32,9 @@ jobs:
           set -euo pipefail
           version=$(node -p "require('./ltrNpsGauge/package.json').version")
           tag="v$version"
-          file="pbiviz-exports/LtrNpsGauge-$version.pbiviz"
+          file="pbiviz-exports/CustomerVoiceGauge-$version.pbiviz"
           if ! gh release view "$tag" >/dev/null 2>&1; then
-            gh release create "$tag" "$file" --target "$GITHUB_SHA" --title "LTR, NPS & Closed Loop Gauge $version" --notes-file CHANGELOG.md
+            gh release create "$tag" "$file" --target "$GITHUB_SHA" --title "Customer Voice Gauge $version" --notes-file CHANGELOG.md
           fi
       - name: Preserve pre-release-workflow exports
         env:

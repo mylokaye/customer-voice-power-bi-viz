@@ -9,14 +9,28 @@ export interface Measure {
 export function readMeasures(view?: powerbi.DataView) {
     const table = view?.table;
     const columns = table?.columns ?? view?.metadata?.columns ?? [];
+    const category = columns.findIndex(column => column.roles?.drillCategory);
+    const grouped = category >= 0;
+    const rows = table?.rows ?? [];
+    const multiple = grouped && (rows.length > 1 || Boolean(view?.metadata.segment));
+    // NPS and other non-additive scores must be evaluated by the model.
+    const row = multiple ? table?.totals : rows[0];
+    const drillTable = grouped && !multiple && row?.[category] != null && table?.identity?.[0]
+        ? table : undefined;
     const measures = columns.map((column, index) => ({
         column,
-        value: table ? table.rows?.[0]?.[index] : view.single?.value
+        value: table ? row?.[index] : view.single?.value
     }));
     const score = measures.find(m => m.column.roles?.score)
         ?? (!table && !measures[0]?.column.roles ? measures[0] : undefined);
+    const counts = ["detractors", "passives", "promoters"].map(role =>
+        measures.find(m => m.column.roles?.[role]));
     return {
+        counts,
+        multiple,
         score,
+        drillTable,
+        needsSelection: multiple && row?.[columns.indexOf(score?.column)] === undefined,
         target: measures.find(m => m.column.roles?.target),
         extras: measures.filter(m => m.column.roles?.tooltips)
     };

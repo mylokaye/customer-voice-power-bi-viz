@@ -14,16 +14,52 @@
             "requiredTypes": [{ "numeric": true }]
         },
         {
+            "displayName": "Drill-through", "displayNameKey": "Gauge_Drill",
+            "name": "drillCategory",
+            "kind": "Grouping",
+            "description": "Use the same column on the destination page and filter to one value."
+        },
+        {
             "displayName": "Tooltips", "displayNameKey": "Gauge_Tooltips",
             "name": "tooltips",
             "kind": "Measure",
             "description": "Additional measures to show with the score."
+        },
+        {
+            "displayName": "Detractors", "displayNameKey": "Mix_Detractors",
+            "name": "detractors", "kind": "Measure", "description": "NPS and NPS Mix: detractors count",
+            "requiredTypes": [{ "numeric": true }]
+        },
+        {
+            "displayName": "Passives", "displayNameKey": "Mix_Passives",
+            "name": "passives", "kind": "Measure", "description": "NPS and NPS Mix: passives count",
+            "requiredTypes": [{ "numeric": true }]
+        },
+        {
+            "displayName": "Promoters", "displayNameKey": "Mix_Promoters",
+            "name": "promoters", "kind": "Measure", "description": "NPS and NPS Mix: promoters count",
+            "requiredTypes": [{ "numeric": true }]
         }
     ],
     "objects": {
         "general": {
             "properties": {
                 "formatString": { "type": { "formatting": { "formatString": true } } }
+            }
+        },
+        "mix": {
+            "properties": {
+                "centre": { "type": { "enumeration": [
+                    { "displayName": "Response count", "displayNameKey": "Mix_Count", "value": "count" },
+                    { "displayName": "NPS score", "displayNameKey": "Mix_NpsScore", "value": "nps" }
+                ] } },
+                "showCount": { "type": { "bool": true } },
+                "showPercent": { "type": { "bool": true } },
+                "highlight": { "type": { "bool": true } },
+                "gap": { "type": { "numeric": true } },
+                "detractors": { "type": { "fill": { "solid": { "color": true } } } },
+                "passives": { "type": { "fill": { "solid": { "color": true } } } },
+                "promoters": { "type": { "fill": { "solid": { "color": true } } } }
             }
         },
         "gaugeMode": {
@@ -33,7 +69,8 @@
                         "enumeration": [
                             { "displayName": "LTR (0–10)", "displayNameKey": "Gauge_LTR010", "value": "ltr" },
                             { "displayName": "NPS (-100 to +100)", "displayNameKey": "Gauge_NPS100to100", "value": "nps" },
-                            { "displayName": "Closed loop (Days)", "displayNameKey": "Gauge_ClosedloopDays", "value": "closedLoop" }
+                            { "displayName": "Closed loop (Days)", "displayNameKey": "Gauge_ClosedloopDays", "value": "closedLoop" },
+                            { "displayName": "NPS Mix", "value": "mix" }
                         ]
                     }
                 },
@@ -147,21 +184,29 @@
     "dataViewMappings": [
         {
             "conditions": [
-                { "score": { "max": 1 }, "target": { "max": 0 }, "tooltips": { "max": 0 } }
+                {"drillCategory": {"max": 0}, "score": {"max": 1}, "target": {"max": 0}, "tooltips": {"max": 0}, "detractors": {"max": 0}, "passives": {"max": 0}, "promoters": {"max": 0}}
             ],
             "single": { "role": "score" }
         },
         {
             "conditions": [
-                { "score": { "max": 1 }, "target": { "min": 1, "max": 1 } },
-                { "score": { "max": 1 }, "target": { "max": 0 }, "tooltips": { "min": 1 } }
+                {"drillCategory": {"min": 1, "max": 1}, "score": {"max": 1}, "target": {"max": 1}, "detractors": {"max": 1}, "passives": {"max": 1}, "promoters": {"max": 1}},
+                {"drillCategory": {"max": 0}, "score": {"max": 1}, "target": {"min": 1, "max": 1}, "detractors": {"max": 1}, "passives": {"max": 1}, "promoters": {"max": 1}},
+                {"drillCategory": {"max": 0}, "score": {"max": 1}, "target": {"max": 0}, "tooltips": {"min": 1}, "detractors": {"max": 1}, "passives": {"max": 1}, "promoters": {"max": 1}},
+                {"drillCategory": {"max": 0}, "score": {"max": 1}, "target": {"max": 0}, "tooltips": {"max": 0}, "detractors": {"min": 1, "max": 1}, "passives": {"max": 1}, "promoters": {"max": 1}},
+                {"drillCategory": {"max": 0}, "score": {"max": 1}, "target": {"max": 0}, "tooltips": {"max": 0}, "detractors": {"max": 0}, "passives": {"min": 1, "max": 1}, "promoters": {"max": 1}},
+                {"drillCategory": {"max": 0}, "score": {"max": 1}, "target": {"max": 0}, "tooltips": {"max": 0}, "detractors": {"max": 0}, "passives": {"max": 0}, "promoters": {"min": 1, "max": 1}}
             ],
             "table": {
                 "rows": {
                     "select": [
+                        { "for": { "in": "drillCategory" } },
                         { "for": { "in": "score" } },
                         { "for": { "in": "target" } },
-                        { "for": { "in": "tooltips" } }
+                        { "for": { "in": "tooltips" } },
+                        { "for": { "in": "detractors" } },
+                        { "for": { "in": "passives" } },
+                        { "for": { "in": "promoters" } }
                     ]
                 }
             }

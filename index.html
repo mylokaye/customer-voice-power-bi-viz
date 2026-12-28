@@ -3,16 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LTR, NPS &amp; Closed Loop Live Preview</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap" rel="stylesheet" />
+  <title>Customer Voice Gauge | Live Preview</title>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
       padding: 32px 24px;
-      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Segoe UI", system-ui, sans-serif;
       background: #F4F6FA;
       color: #1E2430;
       transition: background 180ms ease, color 180ms ease;
@@ -723,7 +720,7 @@
         <text x="191.42" y="163" text-anchor="middle" fill="${scaleFill}" style="font-size:11px;font-weight:500;font-variant-numeric:tabular-nums;">${maxLabel}</text>
         ${targetTick(goal, Number(minLabel), Number(maxLabel))}
         <circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="6.6" fill="${pair.dot}" stroke="#FFFFFF" stroke-width="2.5" filter="url(#live-dot-shadow)"/>
-        <text x="120" y="${scoreY}" text-anchor="middle" fill="${pair.text}" style="font-size:${scoreSize};font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-0.02em;">${scoreText}</text>
+        <text x="120" y="${scoreY}" text-anchor="middle" fill="${pair.text}" style="font-family:DIN, Segoe UI, system-ui, sans-serif;font-size:${scoreSize};font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-0.02em;">${scoreText}</text>
         ${unitMarkup}
         <rect x="${bx}" y="126" width="${badgeW}" height="24" rx="12" fill="${pair.badgeBg}"/>
         <text x="120" y="142.5" text-anchor="middle" fill="${pair.text}" style="font-size:13px;font-weight:500;">${label}</text>
@@ -958,6 +955,7 @@
         cl: 'Closed Loop Live Preview',
       };
       document.getElementById('pageTitle').textContent = titles[tab];
+      document.title = 'Customer Voice Gauge | ' + titles[tab];
       for (const t of ['ltr', 'nps', 'cl']) {
         document.getElementById(`tab-${t}`).setAttribute('aria-selected', String(tab === t));
         document.getElementById(`panel-${t}`).hidden = tab !== t;

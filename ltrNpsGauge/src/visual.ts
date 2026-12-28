@@ -13,8 +13,9 @@ import IVisualEventService = powerbi.extensibility.IVisualEventService;
 import ISelectionManager = powerbi.extensibility.ISelectionManager;
 import VisualTooltipDataItem = powerbi.extensibility.VisualTooltipDataItem;
 
+import { mixPaths, responseMix } from "./mix";
 import { displayMeasure, measureFormat, readMeasures, validTarget } from "./measures";
-import { TextCard, VisualFormattingSettingsModel } from "./settings";
+import { labelFont, numberFont, TextCard, VisualFormattingSettingsModel } from "./settings";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const ARC_CX = 120;
@@ -233,6 +234,9 @@ export class Visual implements IVisual {
     private badgeTextEl: SVGTextElement;
 
     private identities: powerbi.extensibility.ISelectionId[] = [];
+    private readonly mixLayer = createSvgEl("g", {});
+    private readonly segmentTips = new Map<SVGPathElement, VisualTooltipDataItem[]>();
+    private resetHover: () => void;
     private tooltipItems: VisualTooltipDataItem[] = [];
     private isLandingPageOn: boolean = false;
     private readonly localization: powerbi.extensibility.ILocalizationManager;
@@ -270,7 +274,7 @@ export class Visual implements IVisual {
         this.root.addEventListener("contextmenu", (event: MouseEvent) => {
             if (!interactive()) return;
             event.preventDefault();
-            const point = [this.targetOutline, this.targetLine, this.activePath, this.markerEl, this.scoreTextEl, this.unitTextEl,
+            const point = this.mixLayer.contains(event.target as Node) || [this.targetOutline, this.targetLine, this.trackPath, this.activePath, this.markerEl, this.scoreTextEl, this.unitTextEl,
                 this.badgeRectEl, this.badgeTextEl].some(el => el === event.target);
             const keyboard = event.target === this.svg && event.button !== 2;
             const identity = point || keyboard ? this.identities[0] : undefined;
@@ -290,16 +294,18 @@ export class Visual implements IVisual {
             preserveAspectRatio: "xMidYMid meet",
             role: "img",
             tabindex: "0",
-            "aria-label": "LTR, NPS & Closed Loop Gauge"
+            "aria-label": "Customer Voice Gauge"
         });
 
         // Native Power BI Tooltips (supports default & Report Page Tooltips)
         let tooltipOpen = false;
+        let segment: SVGPathElement;
+        const tips = () => this.segmentTips.get(segment) ?? this.tooltipItems;
         const show = (x: number, y: number) => {
             if (!interactive() || !this.formattingSettings.tooltipSettings.show.value || !this.tooltipItems.length || !this.host.tooltipService.enabled()) return;
             tooltipOpen = true;
             this.host.tooltipService.show({
-                dataItems: this.tooltipItems, identities: this.identities,
+                dataItems: tips(), identities: this.identities,
                 coordinates: [x, y], isTouchEvent: false
             });
         };
@@ -308,15 +314,34 @@ export class Visual implements IVisual {
             tooltipOpen = false;
             if (interactive()) this.host.tooltipService.hide({ immediately: true, isTouchEvent: false });
         };
-        this.svg.addEventListener("mouseenter", event => show(event.clientX, event.clientY));
+        const highlight = (current?: SVGPathElement) => {
+            segment = current;
+            const fade = current && this.formattingSettings.mix.highlight.value && !this.host.colorPalette.isHighContrast;
+            this.segmentTips.forEach((_, path) => {
+                path.style.opacity = fade && current !== path ? "0.45" : "1";
+            });
+        };
+        this.resetHover = () => {
+            hide();
+            highlight();
+        };
+        this.svg.addEventListener("mouseover", event => {
+            if (!interactive()) return;
+            const target = event.target as SVGPathElement;
+            const next = this.segmentTips.has(target) ? target : undefined;
+            if (next === segment && event.relatedTarget instanceof Node && this.svg.contains(event.relatedTarget)) return;
+            hide();
+            highlight(next);
+            show(event.clientX, event.clientY);
+        });
         this.svg.addEventListener("mousemove", event => {
             if (!tooltipOpen || !interactive() || !this.formattingSettings.tooltipSettings.show.value || !this.tooltipItems.length || !this.host.tooltipService.enabled()) return;
             this.host.tooltipService.move({
-                dataItems: this.tooltipItems, identities: this.identities,
+                dataItems: tips(), identities: this.identities,
                 coordinates: [event.clientX, event.clientY], isTouchEvent: false
             });
         });
-        this.svg.addEventListener("mouseleave", hide);
+        this.svg.addEventListener("mouseleave", this.resetHover);
         const showFromKeyboard = () => {
             const rect = this.scoreTextEl.getBoundingClientRect();
             show(rect.right, rect.top);
@@ -324,10 +349,24 @@ export class Visual implements IVisual {
         this.svg.addEventListener("focus", () => {
             if (this.svg.matches(":focus-visible")) showFromKeyboard();
         });
-        this.svg.addEventListener("blur", hide);
+        this.svg.addEventListener("blur", this.resetHover);
         this.svg.addEventListener("keydown", event => {
-            if (event.key === "Escape") hide();
-            if (event.key === "Enter" && !event.repeat) showFromKeyboard();
+            if (event.key === "Escape") this.resetHover();
+            if (this.segmentTips.size && interactive() && ["ArrowLeft", "ArrowRight"].includes(event.key)) {
+                event.preventDefault();
+                const paths = [...this.segmentTips.keys()];
+                const index = paths.indexOf(segment);
+                const step = event.key === "ArrowRight" ? 1 : -1;
+                const next = paths[((index < 0 && step < 0 ? 0 : index) + step + paths.length) % paths.length];
+                hide();
+                highlight(next);
+                const rect = next.getBoundingClientRect();
+                show(rect.right, rect.top);
+            }
+            if (event.key === "Enter" && !event.repeat) {
+                this.resetHover();
+                showFromKeyboard();
+            }
         });
 
         const defs = createSvgEl("defs", {});
@@ -357,6 +396,7 @@ export class Visual implements IVisual {
             "stroke-linecap": "round"
         });
         this.svg.appendChild(this.trackPath);
+        this.svg.appendChild(this.mixLayer);
 
         this.activePath = createSvgEl("path", {
             d: "",
@@ -483,12 +523,12 @@ export class Visual implements IVisual {
 
         const title = document.createElement("div");
         title.className = "landing-title";
-        title.textContent = "LTR, NPS & Closed Loop";
+        title.textContent = "Customer Voice Gauge";
         container.appendChild(title);
 
         const hint = document.createElement("div");
         hint.className = "landing-hint";
-        hint.textContent = this.text("Gauge_LandingHint", "Drag a measure into the Score field, then choose a mode in Format visual.");
+        hint.textContent = this.text("Gauge_LandingHint", "Choose a mode in Format visual. Add a score or the three response counts for NPS or NPS Mix.");
         container.appendChild(hint);
 
         return container;
@@ -513,6 +553,91 @@ export class Visual implements IVisual {
         return false;
     }
 
+    private countError(reason: ReturnType<typeof responseMix>["error"]): string {
+        if (!reason) return "";
+        const errors = {
+            missing: this.text("Mix_AddCounts", "Add three counts"),
+            multiple: this.text("Gauge_SelectOne", "Select one value"),
+            invalid: this.text("Mix_InvalidCounts", "Invalid counts")
+        };
+        return errors[reason];
+    }
+
+    private renderMix(data: ReturnType<typeof readMeasures>, dark: boolean, compact: boolean, scoreSize: number) {
+        const { mix, callout, statusLabel, gaugeModeCard } = this.formattingSettings;
+        const palette = this.host.colorPalette;
+        const contrast = palette.isHighContrast;
+        const locale = this.host.locale || "en-US";
+        const result = responseMix(data.counts, data.multiple);
+        const responses = this.text("Mix_Responses", "Responses");
+        const names = ["Detractors", "Passives", "Promoters"].map(name => this.text("Mix_" + name, name));
+        const error = this.countError(result.error);
+        const total = result.total ?? 0;
+        const counts = result.counts ?? [0, 0, 0];
+        const countText = total.toLocaleString(locale);
+        const score = result.nps == null ? "—" : result.nps.toLocaleString(locale, {
+            maximumFractionDigits: 1, signDisplay: "exceptZero"
+        });
+        const useNps = mix.centre.value?.value === "nps";
+        const caption = error || (useNps ? "NPS" : responses);
+        const value = error ? "—" : useNps ? score : countText;
+        const showValue = callout.show.value && (useNps || mix.showCount.value);
+        const showBadge = Boolean(error) || (showValue && gaugeModeCard.showBadge.value);
+        for (const el of [this.activePath, this.targetGroup, this.markerEl, this.unitTextEl,
+            this.minLabelEl, this.maxLabelEl]) el.style.display = "none";
+        this.trackPath.style.display = total ? "none" : "";
+        this.trackPath.setAttribute("stroke", contrast ? palette.foreground.value : "#94A3B8");
+        this.trackPath.setAttribute("stroke-opacity", "0.25");
+        this.scoreTextEl.style.display = showValue ? "" : "none";
+        this.scoreTextEl.setAttribute("y", "112");
+        this.scoreTextEl.textContent = value;
+        this.scoreTextEl.setAttribute("fill", contrast ? palette.foreground.value :
+            normalizeHex(callout.color.value?.value, dark ? "#F6F8FC" : "#232A36"));
+        const fit = (el: SVGTextElement, size: number, limit: number) => {
+            el.setAttribute("font-size", String(size));
+            const fitted = size * limit / Math.max(limit, el.getComputedTextLength());
+            el.setAttribute("font-size", String(fitted));
+            return fitted;
+        };
+        fit(this.scoreTextEl, scoreSize, 118);
+        this.badgeTextEl.style.display = showBadge ? "" : "none";
+        this.badgeRectEl.style.display = showBadge && !compact ? "" : "none";
+        this.badgeTextEl.textContent = caption;
+        const size = fit(this.badgeTextEl, clamp(statusLabel.font.fontSize.value + (compact ? 2 : 0), 8, 17), 108);
+        // Keep the short badge centred with consistent side padding.
+        const width = Math.max(this.badgeTextEl.getComputedTextLength(), Math.min(108, caption.length * size * 0.59)) + 24;
+
+        this.badgeTextEl.setAttribute("y", String(138 + size * 0.34));
+        this.badgeRectEl.setAttribute("width", String(width));
+        this.badgeRectEl.setAttribute("x", String(120 - width / 2));
+        this.badgeRectEl.setAttribute("stroke", contrast ? palette.foreground.value : "none");
+        this.badgeRectEl.setAttribute("fill", contrast ? palette.background.value : dark ? "#343C4A" : "#EEF1F6");
+        this.badgeTextEl.setAttribute("fill", contrast ? palette.foreground.value :
+            normalizeHex(statusLabel.color.value?.value, dark ? "#E2E8F0" : "#606C80"));
+
+        if (data.drillTable && total) this.identities = [this.host.createSelectionIdBuilder()
+            .withTable(data.drillTable, 0).createSelectionId()];
+        const extras = data.extras.map(m => ({ displayName: m.column.displayName,
+            value: displayMeasure(m, locale, this.text("Gauge_Nodata", "No data")) }));
+        const colors = [mix.detractors, mix.passives, mix.promoters];
+        const items = counts.map((n, i) => {
+            const percent = total && mix.showPercent.value
+                ? " (" + (n / total).toLocaleString(locale, { style: "percent", maximumFractionDigits: 1 }) + ")" : "";
+            return { displayName: names[i], value: n.toLocaleString(locale) + percent };
+        });
+        this.tooltipItems = error ? [{ displayName: "NPS Mix", value: error }] :
+            [{ displayName: responses, value: countText }, { displayName: "NPS", value: score }, ...extras];
+        this.svg.setAttribute("aria-label", "NPS Mix: " + (error || countText + " " + responses + ", NPS " + score));
+        this.svg.setAttribute("aria-description", error ? "" : items.map(i => i.displayName + ": " + i.value).join(", "));
+        const paths = mixPaths(counts, total, contrast ? Math.max(1, mix.gap.value) : mix.gap.value);
+        paths.forEach((d, i) => {
+            if (!d) return;
+            const path = createSvgEl("path", { d, fill: contrast ? palette.foreground.value : colors[i].value.value });
+            this.mixLayer.appendChild(path);
+            this.segmentTips.set(path, [items[i], ...extras]);
+        });
+    }
+
     public update(options: VisualUpdateOptions): void {
         this.events.renderingStarted(options);
 
@@ -533,7 +658,7 @@ export class Visual implements IVisual {
             const background = normalizeHex(palette.background?.value, "#FFFFFF");
             const isDark = surface === "dark" ||
                 (surface === "auto" && relLuminance(hexToRgb(background)) < 0.18);
-            this.root.style.setProperty("--gauge-font", gauge.fontFamily.value || "Inter");
+            this.root.style.setProperty("--gauge-font", gauge.fontFamily.value || labelFont);
 
             // Use the report's sentiment palette only for unset colour pickers.
             const colors = this.formattingSettings.colorsCard;
@@ -547,8 +672,13 @@ export class Visual implements IVisual {
             const { width, height } = options.viewport;
             const compact = width < 210 || height < 147;
             const expanded = width >= 360 && height >= 252;
-            this.svg.setAttribute("viewBox", compact ? "27 19 186 136" : "0 0 240 168");
+            const scoreSize = clamp(this.formattingSettings.callout.font.fontSize.value + (compact ? 4 : expanded ? -4 : 0)
+                - (isClosedLoop ? 2 : 0), 8, expanded ? (isClosedLoop ? 36 : 38) : 56);
             const showScale = !compact && Boolean(gauge.showScaleLabels.value);
+            // The arc spans x=33..207 and starts at y=25. Keep eight units
+            // around it, including room for the widest target outline.
+            // Reserve the same scale row for Mix even though it has no endpoint labels.
+            this.svg.setAttribute("viewBox", showScale ? "25 17 190 154" : "25 17 190 141");
             const showBadge = Boolean(this.formattingSettings.gaugeModeCard.showBadge.value);
 
             this.root.classList.toggle("dark", isDark);
@@ -569,8 +699,10 @@ export class Visual implements IVisual {
             const objects = dataView?.metadata?.objects;
             const styleText = (element: SVGTextElement, card: TextCard) => {
                 const font = card.font;
-                if (objects?.[card.name]?.fontFamily == null) font.fontFamily.value = gauge.fontFamily.value;
-                element.style.fontFamily = font.fontFamily.value || "Inter";
+                if (objects?.[card.name]?.fontFamily == null && objects?.gaugeMode?.fontFamily != null) {
+                    font.fontFamily.value = gauge.fontFamily.value;
+                }
+                element.style.fontFamily = font.fontFamily.value || (card === statusLabel ? labelFont : numberFont);
                 element.style.fontWeight = font.bold.value ? "600" : "500";
                 element.style.fontStyle = font.italic.value ? "italic" : "normal";
                 element.style.textDecoration = font.underline.value ? "underline" : "none";
@@ -585,8 +717,22 @@ export class Visual implements IVisual {
                 : normalizeHex(custom, standard);
             this.identities = [];
             // Show onboarding landing page when no Score field is bound
-            const { score, target, extras } = readMeasures(dataView);
-            if (this.handleLandingPage(Boolean(score))) {
+            this.resetHover();
+            this.segmentTips.clear();
+            this.mixLayer.replaceChildren();
+            this.trackPath.style.display = "";
+            const data = readMeasures(dataView);
+            if (mode === "mix") {
+                this.handleLandingPage(true);
+                this.renderMix(data, isDark, compact, scoreSize);
+                this.events.renderingFinished(options);
+                return;
+            }
+            const { score, target, extras, drillTable, needsSelection } = data;
+            // A bound Score owns the result, including intentional BLANKs.
+            const derived = isNps && !score && data.counts.some(Boolean)
+                ? responseMix(data.counts, data.multiple) : undefined;
+            if (this.handleLandingPage(Boolean(score || derived))) {
                 this.events.renderingFinished(options);
                 return;
             }
@@ -601,10 +747,10 @@ export class Visual implements IVisual {
             const okayHex = normalizeHex(this.formattingSettings.colorsCard.okayColor.value?.value, "#D69E36");
             const badHex = normalizeHex(this.formattingSettings.colorsCard.badColor.value?.value, "#DF7A7A");
 
-            const scoreColumn = score.column;
-            const measureDisplayName = scoreColumn.displayName || this.text("Gauge_Score", "Score");
-            const formatString = measureFormat(scoreColumn);
-            const rawVal = score.value;
+            const scoreColumn = score?.column;
+            const measureDisplayName = derived ? "NPS" : scoreColumn.displayName || this.text("Gauge_Score", "Score");
+            const formatString = derived ? undefined : measureFormat(scoreColumn);
+            const rawVal = derived ? derived.nps : score.value;
             const minimum = isClosedLoop ? minDays : isNps ? -100 : 0;
             const maximum = isClosedLoop ? maxDays : isNps ? 100 : 10;
             const goal = validTarget(target, minimum, maximum);
@@ -634,7 +780,10 @@ export class Visual implements IVisual {
                 this.targetLine.setAttribute("stroke-width", String(thickness));
             }
 
-            if (hasValue && scoreColumn?.queryName) {
+            if (hasValue && drillTable) {
+                this.identities = [this.host.createSelectionIdBuilder()
+                    .withTable(drillTable, 0).createSelectionId()];
+            } else if (hasValue && scoreColumn?.queryName) {
                 this.identities = [this.host.createSelectionIdBuilder()
                     .withMeasure(scoreColumn.queryName).createSelectionId()];
             }
@@ -659,14 +808,19 @@ export class Visual implements IVisual {
                 this.badgeTextEl.setAttribute("font-size", String(size));
                 const width = this.badgeTextEl.getComputedTextLength();
                 const badgeWidth = clamp(width + 16, minWidth, 132);
-                const fitted = width > 116 ? size * 116 / width : size;
+                let fitted = size;
+                // System fonts can round glyph widths differently at smaller sizes.
+                for (let pass = 0; pass < 3; pass++) {
+                    const measured = this.badgeTextEl.getComputedTextLength();
+                    if (measured <= 116) break;
+                    fitted *= 114 / measured;
+                    this.badgeTextEl.setAttribute("font-size", String(fitted));
+                }
                 this.badgeTextEl.setAttribute("font-size", String(fitted));
                 this.badgeTextEl.setAttribute("y", String(138 + fitted * 0.34));
                 this.badgeRectEl.setAttribute("x", String(120 - badgeWidth / 2));
                 this.badgeRectEl.setAttribute("width", String(badgeWidth));
             };
-            const scoreSize = clamp(callout.font.fontSize.value + (compact ? 4 : expanded ? -4 : 0)
-                - (isClosedLoop ? 2 : 0), 8, expanded ? (isClosedLoop ? 36 : 38) : 56);
             // Center score & unit positioning
             this.scoreTextEl.setAttribute("y", isClosedLoop ? "101" : "112");
             this.scoreTextEl.setAttribute("font-size", String(scoreSize));
@@ -703,7 +857,9 @@ export class Visual implements IVisual {
                 this.badgeRectEl.setAttribute("x", "78");
                 this.badgeRectEl.setAttribute("width", "84");
                 this.badgeRectEl.setAttribute("fill", isHighContrast ? "transparent" : "rgba(148,163,184,0.16)");
-                const message = rawVal == null ? this.text("Gauge_Nodata", "No data") : this.text("Gauge_Invalidscore", "Invalid score");
+                const message = derived?.error ? this.countError(derived.error)
+                    : needsSelection ? this.text("Gauge_SelectOne", "Select one value")
+                    : rawVal == null ? this.text("Gauge_Nodata", "No data") : this.text("Gauge_Invalidscore", "Invalid score");
                 fitBadge(message, 84);
                 this.badgeTextEl.setAttribute("fill", scaleColor);
                 this.tooltipItems = [
@@ -900,7 +1056,12 @@ export class Visual implements IVisual {
         const mode = String(this.formattingSettings.gaugeModeCard.mode.value?.value ?? "ltr");
         this.formattingSettings.npsThresholdsCard.visible = mode === "nps";
         this.formattingSettings.closedLoopCard.visible = mode === "closedLoop";
-        this.formattingSettings.colorsCard.setMode(mode);
+        const { mix, gaugeModeCard, callout, scaleLabels, marker, targetMarker, colorsCard } = this.formattingSettings;
+        mix.visible = mode === "mix";
+        mix.showCount.visible = mix.centre.value?.value !== "nps";
+        for (const option of [gaugeModeCard.showScaleLabels, callout.displayUnits, callout.decimals,
+            scaleLabels, marker, targetMarker, colorsCard]) option.visible = !mix.visible;
+        colorsCard.setMode(mode);
         return this.formattingSettingsService.buildFormattingModel(this.formattingSettings);
     }
 }

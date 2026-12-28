@@ -8,10 +8,14 @@ import FormattingSettingsSlice = formattingSettings.Slice;
 import FormattingSettingsModel = formattingSettings.Model;
 import VisualEnumerationInstanceKinds = powerbi.VisualEnumerationInstanceKinds;
 
+export const labelFont = '"Segoe UI", system-ui, sans-serif';
+export const numberFont = 'DIN, "Segoe UI", system-ui, sans-serif';
+
 const modeOptions = [
     { displayName: "LTR (0–10)", displayNameKey: "Gauge_LTR010", value: "ltr" },
     { displayName: "NPS (-100 to +100)", displayNameKey: "Gauge_NPS100to100", value: "nps" },
-    { displayName: "Closed loop (Days)", displayNameKey: "Gauge_ClosedloopDays", value: "closedLoop" }
+    { displayName: "Closed loop (Days)", displayNameKey: "Gauge_ClosedloopDays", value: "closedLoop" },
+    { displayName: "NPS Mix", displayNameKey: "Mix_Title", value: "mix" }
 ];
 
 const surfaceThemeOptions = [
@@ -38,7 +42,7 @@ class GaugeModeCardSettings extends FormattingSettingsCard {
     fontFamily = new formattingSettings.FontPicker({
         name: "fontFamily",
         displayName: "Font", displayNameKey: "Gauge_Font",
-        value: "Inter"
+        value: labelFont
     });
 
     showScaleLabels = new formattingSettings.ToggleSwitch({
@@ -222,7 +226,7 @@ export class TextCard extends FormattingSettingsCard {
         super();
         this.font = new formattingSettings.FontControl({
             name: "font", displayName: "Font", displayNameKey: "Gauge_Font",
-            fontFamily: new formattingSettings.FontPicker({ name: "fontFamily", value: "Inter" }),
+            fontFamily: new formattingSettings.FontPicker({ name: "fontFamily", value: name === "statusLabel" ? labelFont : numberFont }),
             fontSize: size("fontSize", defaultSize, 8, name === "callout" ? 56 : name === "statusLabel" ? 17 : 18),
             bold: toggle("bold", bold), italic: toggle("italic", false), underline: toggle("underline", false)
         });
@@ -282,6 +286,41 @@ class TargetMarkerCard extends FormattingSettingsCard {
     slices = [this.show, this.thickness, this.color];
 }
 
+const centres = [
+    { displayName: "Response count", displayNameKey: "Mix_Count", value: "count" },
+    { displayName: "NPS score", displayNameKey: "Mix_NpsScore", value: "nps" }
+];
+
+function mixColor(name: string, displayName: string, value: string) {
+    return new formattingSettings.ColorPicker({
+        name, displayName, displayNameKey: "Mix_" + displayName, value: { value }
+    });
+}
+
+class MixCard extends FormattingSettingsCard {
+    name = "mix";
+    displayName = "NPS Mix";
+    centre = new formattingSettings.ItemDropdown({
+        name: "centre", displayName: "Centre value", displayNameKey: "Mix_Centre",
+        items: centres, value: centres[0]
+    });
+    showCount = new formattingSettings.ToggleSwitch({
+        name: "showCount", displayName: "Show response count", displayNameKey: "Mix_ShowCount", value: true
+    });
+    showPercent = new formattingSettings.ToggleSwitch({
+        name: "showPercent", displayName: "Show percentage in tooltip", displayNameKey: "Mix_ShowPercent", value: true
+    });
+    highlight = new formattingSettings.ToggleSwitch({
+        name: "highlight", displayName: "Highlight on hover", displayNameKey: "Mix_Highlight", value: true
+    });
+    gap = Object.assign(size("gap", 1.2, 0, 8), { displayName: "Segment spacing", displayNameKey: "Mix_Gap" });
+    detractors = mixColor("detractors", "Detractors", "#F5B5BC");
+    passives = mixColor("passives", "Passives", "#F5DFAF");
+    promoters = mixColor("promoters", "Promoters", "#A5E3CB");
+    slices = [this.centre, this.showCount, this.showPercent, this.highlight, this.gap,
+        this.detractors, this.passives, this.promoters];
+}
+
 class TooltipCard extends FormattingSettingsCard {
     name = "tooltipSettings";
     displayName = "Tooltips";
@@ -291,6 +330,7 @@ class TooltipCard extends FormattingSettingsCard {
 }
 
 export class VisualFormattingSettingsModel extends FormattingSettingsModel {
+    mix = new MixCard();
     gaugeModeCard = new GaugeModeCardSettings();
     npsThresholdsCard = new NpsThresholdsCardSettings();
     closedLoopCard = new ClosedLoopCardSettings();
@@ -304,7 +344,7 @@ export class VisualFormattingSettingsModel extends FormattingSettingsModel {
     tooltipSettings = new TooltipCard();
 
     localizeOptions(manager: powerbi.extensibility.ILocalizationManager): void {
-        for (const dropdown of [this.gaugeModeCard.mode, this.gaugeModeCard.surfaceTheme, this.callout.displayUnits]) {
+        for (const dropdown of [this.gaugeModeCard.mode, this.gaugeModeCard.surfaceTheme, this.callout.displayUnits, this.mix.centre]) {
             dropdown.items = dropdown.items.map(item => {
                 const key = (item as powerbi.IEnumMember & { displayNameKey: string }).displayNameKey;
                 const text = manager.getDisplayName(key);
@@ -315,7 +355,7 @@ export class VisualFormattingSettingsModel extends FormattingSettingsModel {
     }
 
     cards = [
-        this.gaugeModeCard,
+        this.gaugeModeCard, this.mix,
         this.npsThresholdsCard,
         this.closedLoopCard,
         this.colorsCard,
