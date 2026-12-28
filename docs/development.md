@@ -37,9 +37,8 @@ The smoke test needs Chrome and `unzip`. Set `CHROME_PATH` if Chrome is installe
 | [src/settings.ts](../ltrNpsGauge/src/settings.ts) and [capabilities.json](../ltrNpsGauge/capabilities.json) | Format cards, field roles and data mappings |
 | [stringResources](../ltrNpsGauge/stringResources/) | Localised strings for all five languages |
 | [pbiviz.json](../ltrNpsGauge/pbiviz.json) | Visual identity, metadata, icon and version |
-| [Theme](../themes/LtrNpsGauge.json) | Native title and subtitle defaults scoped to the gauge GUID |
 
-Preserve the visual GUID and saved formatting property names for upgrades. Keep all locale files in sync when introducing a new label. Keep the active visual separate from the [archived Readiness Gauge](../archived/).
+Preserve the visual GUID and saved formatting property names for upgrades. Keep all locale files in sync when introducing a new label. The historical Readiness Gauge was removed from Git and is ignored locally.
 
 ## Publish a release
 

@@ -1,6 +1,6 @@
 # LTR, NPS & Closed Loop Gauge
 
-## 1.6.3
+## 1.6.3 — 2026-12-27
 
 - Match colour labels to the selected mode and hide the unused middle colour in Closed Loop.
 - Turn off Bold by default for the status label. Preserve explicit formatting and the callout weight.
@@ -10,7 +10,7 @@
 - Preview target lines in the live LTR, NPS and Closed Loop examples.
 - Draw the Target measure as a radial line behind the current score dot in all three modes. Add independent visibility, thickness and colour controls with high-contrast support.
 
-### Included from the local 1.6.1 build
+## 1.6.1 — 2026-12-27
 
 - Use a charcoal arc and green marker for better visibility in the Power BI Visualizations pane.
 - Remove the duplicate measure caption in large gauges. Keep the native Power BI title, tooltip and accessible label.

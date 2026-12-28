@@ -1,6 +1,6 @@
 # LTR, NPS & Closed Loop Gauge for Power BI
 
-Bring Power BI to life with a modern, Apple-inspired gauge. Likelihood to Recommend (LTR) ratings, Net Promoter Score (NPS), and closed loop gauges. Clean typography, subtle colours and precise target markers make it easy to spot where follow-up matters most
+Bring Customer Voice feedback to life in Power BI with a modern, Apple-inspired gauge. Track Likelihood to Recommend (LTR), compare Net Promoter Score (NPS) with dynamic goals, and see how quickly your team closes the loop with customers. Clean typography, refined colours and a clear target marker help teams spot where customer follow-up matters most.
 
 [Download the latest release](https://github.com/mylokaye/power-bi-viz/releases/latest) · [Release notes](CHANGELOG.md) · [Developer guide](docs/development.md)
 
@@ -57,18 +57,27 @@ Under **Format visual → Visual → Target marker**, set visibility, thickness 
 
 ## Set native title and subtitle sizes
 
-The optional [gauge theme](themes/LtrNpsGauge.json) sets Power BI’s native **title to 14 pt** and **subtitle to 10 pt** for all three gauge modes. It leaves the score and status label inside the gauge unchanged.
+To set Power BI’s native title to **14 pt** and subtitle to **10 pt**, merge this visual-specific style into your report theme’s `visualStyles` object. It leaves the callout and status label inside the gauge unchanged.
 
-1. [Download LtrNpsGauge.json](https://raw.githubusercontent.com/mylokaye/power-bi-viz/main/themes/LtrNpsGauge.json). If the browser displays the JSON, save it as a file with the `.json` extension.
-2. **If the report already uses a custom theme**, save a copy of that theme first. Copy the `ltrNpsGauge69DBCAFAD19B4257BB284C6A068281B8` entry into its `visualStyles` object alongside the existing visual types. If the gauge already has an entry, merge only the `title` and `subTitle` settings under `"*"`. Import the merged file to keep your other report styles.
-3. In Power BI Desktop, open **View → Themes → Browse for themes** and select the JSON file.
-4. Select the gauge and open **Format visual → General → Title**. Enable the title and subtitle as needed and enter the text. If a size was set manually, reset that size to its default to use the theme.
+1. Save a copy of the current report theme.
+2. Add this entry inside its existing `visualStyles` object. If the visual GUID already has an entry, merge the title and subtitle properties into the existing `"*"` style.
+3. Save the theme as JSON and choose **View → Themes → Browse for themes** in Power BI Desktop.
+4. Select the gauge and open **Format visual → General → Title**. Enable the title and subtitle, enter their text, and reset manually set sizes to use the theme defaults.
+
+The style entry is:
+
+    "ltrNpsGauge69DBCAFAD19B4257BB284C6A068281B8": {
+      "*": {
+        "title": [{ "fontSize": 14 }],
+        "subTitle": [{ "fontSize": 10 }]
+      }
+    }
 
 The theme supplies size defaults only. You can override them on individual gauges.
 
 ## Preview and supporting files
 
-Open [index.html](index.html) locally in a browser to try the three modes, colours and target settings. The live SVG previews show the target line. The exported PNGs and standalone SVG files have fixed artwork.
+Open [index.html](index.html) locally in a browser to try all three modes, colours and targets. Its SVG previews and generated @2x PNG previews share the same gauge renderer. The standalone SVGs and Adaptive Card PNG assets contain fixed artwork.
 
 - [LTR SVG](ltr-score.svg) and [NPS SVG](nps-score.svg) include named views for integer scores.
 - [Adaptive Card template](adaptive-card/ltr-card.json) uses the [LTR PNGs](adaptive-card/). Supply `score` (integer 0–10), `category`, `customerName`, `submittedAt`, `accountName`, `comment` and `responseUrl`. The card host must allow images from `raw.githubusercontent.com`.
