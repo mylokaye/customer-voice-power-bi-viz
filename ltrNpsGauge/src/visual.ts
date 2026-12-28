@@ -406,8 +406,8 @@ export class Visual implements IVisual {
             x: "120",
             y: "112",
             "text-anchor": "middle",
-            "font-size": "40",
-            "font-weight": "600",
+            "font-size": "30",
+            "font-weight": "400",
             "letter-spacing": "-0.02em"
         });
         this.scoreTextEl.style.fontVariantNumeric = "tabular-nums";

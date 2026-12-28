@@ -646,6 +646,24 @@
       };
     }
 
+    async function svgAsPng(markup, width, height) {
+      const url = URL.createObjectURL(new Blob([markup], { type: 'image/svg+xml;charset=utf-8' }));
+      try {
+        const image = new Image();
+        image.src = url;
+        await image.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const context = canvas.getContext('2d');
+        if (!context) throw new Error('Canvas is unavailable');
+        context.drawImage(image, 0, 0, width, height);
+        return canvas.toDataURL('image/png');
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
+
     // --- SVG Geometry & Rendering ---
     function ptDeg(deg) {
       const rad = (deg * Math.PI) / 180;
@@ -795,7 +813,9 @@
       });
     }
 
-    function renderAll() {
+    let renderVersion = 0;
+    async function renderAll() {
+      const version = ++renderVersion;
       const pairs = {
         good: buildColorPair(state.colors.good, state.dark),
         okay: buildColorPair(state.colors.okay, state.dark),
@@ -840,13 +860,17 @@
           <div class="card" onclick="setScore(${i})">${renderLtrSvg(i, pairs)}<code>#ltr${i}</code></div>
         `).join('');
       } else {
-        const src = `adaptive-card/ltr-${state.ltrScore}.png`;
-        ltrWrap.innerHTML = `<img src="${src}" width="240" height="168" alt="LTR ${state.ltrScore}" />`;
-        codePreview.textContent = `<img src="${src}" width="240" height="168">`;
-        gridHeading.textContent = 'All 11 exported @2x PNGs (480×336)';
-        ltrGrid.innerHTML = Array.from({ length: 11 }, (_, i) => `
-          <div class="card" onclick="setScore(${i})"><img src="adaptive-card/ltr-${i}.png" alt="LTR ${i}" /><code>ltr-${i}.png</code></div>
-        `).join('');
+        const dataUrl = await svgAsPng(renderLtrSvg(state.ltrScore, pairs), 480, 336);
+        if (version !== renderVersion) return;
+        ltrWrap.innerHTML = `<img src="${dataUrl}" width="240" height="168" alt="LTR ${state.ltrScore}">`;
+        codePreview.textContent = 'PNG preview rendered from the shared SVG at 480 × 336 px.';
+        gridHeading.textContent = 'All 11 states (generated from the shared SVG)';
+        const tiles = await Promise.all(Array.from({ length: 11 }, async (_, i) => {
+          const png = await svgAsPng(renderLtrSvg(i, pairs), 480, 336);
+          return `<div class="card" onclick="setScore(${i})"><img src="${png}" width="240" height="168" alt="LTR ${i}"><code>#ltr${i} · 2× PNG</code></div>`;
+        }));
+        if (version !== renderVersion) return;
+        ltrGrid.innerHTML = tiles.join('');
       }
 
       // Update NPS hero & grid
@@ -895,19 +919,19 @@
 
     function setScore(n) {
       state.ltrScore = Number(n);
-      renderAll();
+      void renderAll();
     }
     function setNps(n) {
       state.npsScore = Number(n);
-      renderAll();
+      void renderAll();
     }
     function setClDays(d) {
       state.clDays = Number(d);
-      renderAll();
+      void renderAll();
     }
     function setMode(nextMode) {
       state.mode = nextMode;
-      renderAll();
+      void renderAll();
     }
     function syncTargetBar() {
       document.getElementById('targetBar').hidden = state.tab === 'ltr' && state.mode === 'png';
@@ -944,7 +968,7 @@
       document.body.classList.toggle('dark', state.dark);
       document.getElementById('btnLight').setAttribute('aria-pressed', String(!state.dark));
       document.getElementById('btnDark').setAttribute('aria-pressed', String(state.dark));
-      renderAll();
+      void renderAll();
     }
     function resetColors() {
       state.targetColor = null;
@@ -954,24 +978,24 @@
       document.getElementById('pickGood').value = DEFAULTS.good;
       document.getElementById('pickOkay').value = DEFAULTS.okay;
       document.getElementById('pickBad').value = DEFAULTS.bad;
-      renderAll();
+      void renderAll();
     }
 
     document.getElementById('targetBar').addEventListener('input', event => {
       if (event.target.id === 'targetColor') state.targetColor = event.target.value;
-      renderAll();
+      void renderAll();
     });
     document.getElementById('slider').addEventListener('input', (e) => setScore(e.target.value));
     document.getElementById('npsSlider').addEventListener('input', (e) => setNps(e.target.value));
     document.getElementById('clSlider').addEventListener('input', (e) => setClDays(e.target.value));
-    document.getElementById('clMin').addEventListener('input', (e) => { state.clMin = Number(e.target.value) || 0; renderAll(); });
-    document.getElementById('clMax').addEventListener('input', (e) => { state.clMax = Number(e.target.value) || 1; renderAll(); });
-    document.getElementById('clOnMax').addEventListener('input', (e) => { state.clOnMax = Number(e.target.value) || 0; renderAll(); });
-    document.getElementById('pickGood').addEventListener('input', (e) => { state.colors.good = e.target.value; renderAll(); });
-    document.getElementById('pickOkay').addEventListener('input', (e) => { state.colors.okay = e.target.value; renderAll(); });
-    document.getElementById('pickBad').addEventListener('input', (e) => { state.colors.bad = e.target.value; renderAll(); });
+    document.getElementById('clMin').addEventListener('input', (e) => { state.clMin = Number(e.target.value) || 0; void renderAll(); });
+    document.getElementById('clMax').addEventListener('input', (e) => { state.clMax = Number(e.target.value) || 1; void renderAll(); });
+    document.getElementById('clOnMax').addEventListener('input', (e) => { state.clOnMax = Number(e.target.value) || 0; void renderAll(); });
+    document.getElementById('pickGood').addEventListener('input', (e) => { state.colors.good = e.target.value; void renderAll(); });
+    document.getElementById('pickOkay').addEventListener('input', (e) => { state.colors.okay = e.target.value; void renderAll(); });
+    document.getElementById('pickBad').addEventListener('input', (e) => { state.colors.bad = e.target.value; void renderAll(); });
 
-    renderAll();
+    void renderAll();
   </script>
 </body>
 </html>
