@@ -16,8 +16,6 @@ Under **NPS Mix**, set the centre, response count visibility, percentage visibil
 
 NPS Mix reserves space for the scale labels so the arcs align in equal-sized tiles.
 
-![NPS Mix and NPS side by side](images/nps-alignment.png)
-
 ## Drill-through
 
 Add an unaggregated column such as Region to **Drill-through** on the gauge and to the destination page’s **Drill-through** filters. Filter the gauge to one nonblank region with a slicer, then right-click the score and choose **Drill through** and the destination. Power BI supplies the menu when a matching destination and row identity are available.

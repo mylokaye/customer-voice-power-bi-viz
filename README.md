@@ -1,10 +1,10 @@
 # Customer Voice Gauge for Power BI
 
+![Customer Voice Gauge for Power BI showing an LTR of 9, a mix of 200 responses, NPS of +35 and a four-day follow-up time](docs/graphics/Customer-Voice-Gauge.png)
+
 Show how customers rated their experience and how quickly your team followed up. Choose **Likelihood to Recommend (LTR)**, **Net Promoter Score (NPS)**, **NPS Mix** or **Closed loop** in the same visual.
 
 [Download the Power BI visual](https://github.com/mylokaye/customer-voice-power-bi-viz/releases/latest) · [Get started](#get-started) · [Report settings](docs/report-setup.md)
-
-![NPS Mix showing 18 responses next to an NPS of zero and a target marker](docs/images/nps-alignment.png)
 
 ## Core features
 
@@ -19,10 +19,6 @@ Two teams can have the same NPS and very different customer feedback. NPS Mix sh
 ### Compare performance with a target
 
 The dot marks the current score and the line marks your goal. Use a target measure to vary the goal by team or period. Closed loop measures follow-up time in days, where a lower value is better.
-
-| LTR | NPS | Closed loop |
-| --- | --- | --- |
-| ![Rating of 9, Promoter](docs/images/ltr.png) | ![NPS of +25, On target](docs/images/nps.png) | ![10 days against a 7-day goal, Off target](docs/images/closedLoop.png) |
 
 ## Get started
 
