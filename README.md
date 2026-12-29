@@ -37,6 +37,8 @@ Add extra measures to **Tooltips** to retain their model formatting.
 
 For count-based NPS and NPS Mix, use **Detractors** (ratings 0–6), **Passives** (7–8) and **Promoters** (9–10). If your model has one row per response and a 0/1 column for each group, select **Sum** for each column.
 
+Starting with individual ratings? [Copy the DAX measures](docs/report-setup.md#dax-measures-for-individual-ratings) or [troubleshoot the gauge](docs/report-setup.md#troubleshooting).
+
 ## Other features
 
 - Drill through to a detail page for a single selected category.

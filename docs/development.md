@@ -20,19 +20,22 @@ Stop the development server before packaging. Run these commands from `CustomerV
 
 ```sh
 npm run build
-node tests/package-smoke.mjs
+npm test
 npm audit
 ```
 
 The build runs ESLint, TypeScript and version checks, packages the visual with all locales and copies it to `../pbiviz-exports/CustomerVoiceGauge-<version>.pbiviz`. Import that copy to test an unreleased change.
 
-The smoke test needs Chrome and `unzip`. Set `CHROME_PATH` if Chrome is installed elsewhere. It runs the compiled package against a simulated host. Use the [manual checks](../CustomerVoiceGauge/tests/report.md) for Power BI formatting, report interactions and upgrades.
+`npm test` checks the scoring rules first, then runs the package smoke test. The smoke test needs Chrome and `unzip`. Set `CHROME_PATH` if Chrome is installed elsewhere. It runs the compiled package against a simulated host. Use the [manual checks](../CustomerVoiceGauge/tests/report.md) for Power BI formatting, report interactions and upgrades.
 
 ## Project map
 
 | Location | Purpose |
 | --- | --- |
-| [src/visual.ts](../CustomerVoiceGauge/src/visual.ts) | Gauge geometry, score bands, rendering and host events |
+| [src/visual.ts](../CustomerVoiceGauge/src/visual.ts) | Gauge geometry, rendering and host events |
+| [src/scoring.ts](../CustomerVoiceGauge/src/scoring.ts) | Scale limits, score classification and threshold adjustments |
+| [src/colors.ts](../CustomerVoiceGauge/src/colors.ts) | Colour conversion, contrast and gauge palettes |
+| [src/formatting.ts](../CustomerVoiceGauge/src/formatting.ts) and [src/numbers.ts](../CustomerVoiceGauge/src/numbers.ts) | Callout and summary precision, localised ranges and numeric helpers |
 | [src/mix.ts](../CustomerVoiceGauge/src/mix.ts) | Count validation, NPS calculation and segment geometry |
 | [src/measures.ts](../CustomerVoiceGauge/src/measures.ts) | Scores, counts, targets, tooltips and drill-through identities |
 | [src/settings.ts](../CustomerVoiceGauge/src/settings.ts) and [capabilities.json](../CustomerVoiceGauge/capabilities.json) | Format cards, field roles and data mappings |

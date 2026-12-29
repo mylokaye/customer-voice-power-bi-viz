@@ -56,7 +56,7 @@
   "Gauge_Thousands": "Tausend",
   "Gauge_Millions": "Millionen",
   "Gauge_Billions": "Milliarden",
-  "Gauge_LandingHint": "Wählen Sie im Formatbereich einen Modus. Fügen Sie einen Wert oder für NPS und NPS Mix die drei Gruppenanzahlen hinzu.",
+  "Gauge_LandingHint": "Modus im Formatbereich wählen. Wert oder für NPS und NPS Mix die drei Gruppengrößen angeben.",
   "Gauge_Days": "Tage",
   "Gauge_Nodata": "Keine Daten",
   "Gauge_Invalidscore": "Ungültiger Wert",

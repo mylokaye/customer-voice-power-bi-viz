@@ -1,5 +1,13 @@
 # Customer Voice Gauge
 
+## 1.8.6 — 2026-12-29
+
+- Show **No data** for count-based NPS when the model returns zero total responses across multiple categories.
+- Use the same default NPS precision in both modes and enable decimal places when NPS is the centre of NPS Mix.
+- Fit the setup instructions to compact tiles in all five languages.
+- Separate scoring, colour and formatting logic from rendering and remove unused D3 dependencies.
+- Add DAX examples and a troubleshooting guide for report authors.
+
 ## 1.8.5 — 2026-12-28
 
 - Package a 256 × 256 transparent gauge icon for high-density displays.

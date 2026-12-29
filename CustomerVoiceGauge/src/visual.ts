@@ -1,6 +1,9 @@
 "use strict";
 
-import { valueFormatter } from "powerbi-visuals-utils-formattingutils";
+import { buildColorPair, isDarkColor, normalizeHex, outlineColor } from "./colors";
+import { clamp, formatNumberLocale } from "./numbers";
+import { classifyScore, scaleFor, type ScoreMode } from "./scoring";
+import { describeBand, formatScore } from "./formatting";
 import powerbi from "powerbi-visuals-api";
 import { FormattingSettingsService } from "powerbi-visuals-utils-formattingmodel";
 import "./../style/visual.less";
@@ -24,31 +27,6 @@ const ARC_R = 76;
 const START_DEG = 160;
 const SWEEP_DEG = 220;
 
-interface ColorPair {
-    dot: string;
-    arc: string;
-    text: string;
-    badgeBg: string;
-}
-
-type Band = "bad" | "okay" | "good";
-
-function clamp(val: number, min: number, max: number): number {
-    return Math.min(max, Math.max(min, val));
-}
-
-function formatNumberLocale(val: number, locale: string, minFrac: number, maxFrac: number, useGrouping: boolean): string {
-    try {
-        return new Intl.NumberFormat(locale || undefined, {
-            minimumFractionDigits: minFrac,
-            maximumFractionDigits: maxFrac,
-            useGrouping
-        }).format(val);
-    } catch {
-        return val.toFixed(maxFrac);
-    }
-}
-
 function ptDeg(deg: number): [number, number] {
     const rad = (deg * Math.PI) / 180;
     return [ARC_CX + ARC_R * Math.cos(rad), ARC_CY + ARC_R * Math.sin(rad)];
@@ -59,145 +37,6 @@ function arcDeg(d1: number, d2: number): string {
     const [x2, y2] = ptDeg(d2);
     const largeArc = d2 - d1 > 180 ? 1 : 0;
     return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${ARC_R} ${ARC_R} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
-}
-
-function normalizeHex(input: string | undefined, fallback: string): string {
-    if (!input) {
-        return fallback;
-    }
-    const trimmed = input.trim();
-    if (/^#[0-9a-fA-F]{6}$/.test(trimmed)) {
-        return trimmed;
-    }
-    if (/^#[0-9a-fA-F]{3}$/.test(trimmed)) {
-        return `#${trimmed[1]}${trimmed[1]}${trimmed[2]}${trimmed[2]}${trimmed[3]}${trimmed[3]}`;
-    }
-    return fallback;
-}
-
-function hexToRgb(hex: string): [number, number, number] {
-    const n = parseInt(hex.slice(1), 16);
-    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-}
-
-function rgbToHex(r: number, g: number, b: number): string {
-    const toHex = (v: number) => Math.round(clamp(v, 0, 255)).toString(16).padStart(2, "0");
-    return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
-}
-
-function rgbToHsl(r: number, g: number, b: number): [number, number, number] {
-    const rn = r / 255;
-    const gn = g / 255;
-    const bn = b / 255;
-    const max = Math.max(rn, gn, bn);
-    const min = Math.min(rn, gn, bn);
-    let h = 0;
-    let s = 0;
-    const l = (max + min) / 2;
-
-    if (max !== min) {
-        const d = max - min;
-        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-        if (max === rn) {
-            h = ((gn - bn) / d + (gn < bn ? 6 : 0)) / 6;
-        } else if (max === gn) {
-            h = ((bn - rn) / d + 2) / 6;
-        } else {
-            h = ((rn - gn) / d + 4) / 6;
-        }
-    }
-    return [h * 360, s, l];
-}
-
-function hslToRgb(h: number, s: number, l: number): [number, number, number] {
-    const hn = (((h % 360) + 360) % 360) / 360;
-    if (s === 0) {
-        const v = Math.round(l * 255);
-        return [v, v, v];
-    }
-    const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
-    const p = 2 * l - q;
-    const hue2rgb = (tIn: number): number => {
-        let t = tIn;
-        if (t < 0) { t += 1; }
-        if (t > 1) { t -= 1; }
-        if (t < 1 / 6) { return p + (q - p) * 6 * t; }
-        if (t < 1 / 2) { return q; }
-        if (t < 2 / 3) { return p + (q - p) * (2 / 3 - t) * 6; }
-        return p;
-    };
-    return [
-        hue2rgb(hn + 1 / 3) * 255,
-        hue2rgb(hn) * 255,
-        hue2rgb(hn - 1 / 3) * 255
-    ];
-}
-
-function relLuminance([r, g, b]: [number, number, number]): number {
-    const f = (c: number) => {
-        const cn = c / 255;
-        return cn <= 0.03928 ? cn / 12.92 : Math.pow((cn + 0.055) / 1.055, 2.4);
-    };
-    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
-}
-
-function contrastRatio(a: [number, number, number], b: [number, number, number]): number {
-    const l1 = relLuminance(a);
-    const l2 = relLuminance(b);
-    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
-}
-
-function blendRgba(fg: [number, number, number], alpha: number, bg: [number, number, number]): [number, number, number] {
-    return [
-        fg[0] * alpha + bg[0] * (1 - alpha),
-        fg[1] * alpha + bg[1] * (1 - alpha),
-        fg[2] * alpha + bg[2] * (1 - alpha)
-    ];
-}
-
-function buildColorPair(baseHex: string, isDark: boolean): ColorPair {
-    const rgb = hexToRgb(baseHex);
-    const [h, s] = rgbToHsl(rgb[0], rgb[1], rgb[2]);
-    const surfaceRgb: [number, number, number] = isDark ? [28, 32, 43] : [255, 255, 255];
-    const badgeAlpha = isDark ? 0.22 : 0.16;
-    const badgeComposite = blendRgba(rgb, badgeAlpha, surfaceRgb);
-
-    const arcSat = s < 0.08 ? s : clamp(s, 0.42, 0.74);
-    const arcLight = isDark ? 0.34 : 0.84;
-    const arcRgb = hslToRgb(h, arcSat, arcLight);
-
-    const targetContrast = 4.8;
-    const textSat = s < 0.08 ? s : clamp(s, 0.38, 0.78);
-    let lo = isDark ? 0.52 : 0.12;
-    let hi = isDark ? 0.94 : 0.58;
-    let bestRgb = hslToRgb(h, textSat, isDark ? 0.80 : 0.32);
-
-    for (let step = 0; step < 20; step++) {
-        const mid = (lo + hi) / 2;
-        const cand = hslToRgb(h, textSat, mid);
-        const minC = Math.min(contrastRatio(cand, surfaceRgb), contrastRatio(cand, badgeComposite));
-        if (minC >= targetContrast) {
-            bestRgb = cand;
-            if (isDark) {
-                hi = mid;
-            } else {
-                lo = mid;
-            }
-        } else {
-            if (isDark) {
-                lo = mid;
-            } else {
-                hi = mid;
-            }
-        }
-    }
-
-    return {
-        dot: baseHex,
-        arc: rgbToHex(arcRgb[0], arcRgb[1], arcRgb[2]),
-        text: rgbToHex(bestRgb[0], bestRgb[1], bestRgb[2]),
-        badgeBg: `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${badgeAlpha})`
-    };
 }
 
 function createSvgEl<K extends keyof SVGElementTagNameMap>(
@@ -250,11 +89,7 @@ export class Visual implements IVisual {
     private formattingSettingsService: FormattingSettingsService;
 
     private readonly trackD: string = arcDeg(START_DEG, START_DEG + SWEEP_DEG);
-    private readonly ltrPills: Record<Band, string> = {
-        bad: arcDeg(160.0, 293.2),
-        okay: arcDeg(312.8, 337.2),
-        good: arcDeg(356.8, 380.0)
-    };
+    private readonly promoterArc = arcDeg(356.8, 380);
 
     constructor(options: VisualConstructorOptions) {
         this.host = options.host;
@@ -504,7 +339,7 @@ export class Visual implements IVisual {
             "stroke-linecap": "round"
         }));
         iconSvg.appendChild(createSvgEl("path", {
-            d: this.ltrPills.good,
+            d: this.promoterArc,
             fill: "none",
             stroke: "#B6E6CF",
             "stroke-width": "22",
@@ -528,7 +363,7 @@ export class Visual implements IVisual {
 
         const hint = document.createElement("div");
         hint.className = "landing-hint";
-        hint.textContent = this.text("Gauge_LandingHint", "Choose a mode in Format visual. Add a score or the three response counts for NPS or NPS Mix.");
+        hint.textContent = this.text("Gauge_LandingHint", "Choose a mode in Format visual. Add a score or three counts for NPS or NPS Mix.");
         container.appendChild(hint);
 
         return container;
@@ -575,12 +410,12 @@ export class Visual implements IVisual {
         const total = result.total ?? 0;
         const counts = result.counts ?? [0, 0, 0];
         const countText = total.toLocaleString(locale);
-        const score = result.nps == null ? "—" : result.nps.toLocaleString(locale, {
-            maximumFractionDigits: 1, signDisplay: "exceptZero"
-        });
+        const nps = result.nps == null ? undefined : formatScore(result.nps, "nps", locale, undefined,
+            callout.decimals.value);
+        const score = nps?.summary ?? "—";
         const useNps = mix.centre.value?.value === "nps";
         const caption = error || (useNps ? "NPS" : responses);
-        const value = error ? "—" : useNps ? score : countText;
+        const value = error ? "—" : useNps ? (nps?.callout ?? "—") : countText;
         const showValue = callout.show.value && (useNps || mix.showCount.value);
         const showBadge = Boolean(error) || (showValue && gaugeModeCard.showBadge.value);
         for (const el of [this.activePath, this.targetGroup, this.markerEl, this.unitTextEl,
@@ -657,7 +492,7 @@ export class Visual implements IVisual {
             const surface = gauge.surfaceTheme.value?.value ?? "auto";
             const background = normalizeHex(palette.background?.value, "#FFFFFF");
             const isDark = surface === "dark" ||
-                (surface === "auto" && relLuminance(hexToRgb(background)) < 0.18);
+                (surface === "auto" && isDarkColor(background));
             this.root.style.setProperty("--gauge-font", gauge.fontFamily.value || labelFont);
 
             // Use the report's sentiment palette only for unset colour pickers.
@@ -737,31 +572,30 @@ export class Visual implements IVisual {
                 return;
             }
 
-            // Closed loop min/max sanitized upfront so scale labels stay accurate even on BLANK()
-            const rawMinDays = this.formattingSettings.closedLoopCard.minDays.value ?? 0;
-            const rawMaxDays = this.formattingSettings.closedLoopCard.maxDays.value ?? 14;
-            const minDays = Math.max(0, Number.isFinite(rawMinDays) ? rawMinDays : 0);
-            const maxDays = Math.max(minDays + 1, Number.isFinite(rawMaxDays) ? rawMaxDays : 14);
+            const scoreMode: ScoreMode = isClosedLoop ? "closedLoop" : isNps ? "nps" : "ltr";
+            const days = this.formattingSettings.closedLoopCard;
+            const scale = scaleFor(scoreMode, days.minDays.value ?? 0, days.maxDays.value ?? 14);
+            const { minimum, maximum } = scale;
+            const angle = (v: number) => START_DEG + (clamp(v, minimum, maximum) - minimum) / (maximum - minimum) * SWEEP_DEG;
 
-            const goodHex = normalizeHex(this.formattingSettings.colorsCard.goodColor.value?.value, "#4EA680");
-            const okayHex = normalizeHex(this.formattingSettings.colorsCard.okayColor.value?.value, "#D69E36");
-            const badHex = normalizeHex(this.formattingSettings.colorsCard.badColor.value?.value, "#DF7A7A");
+            const goodHex = normalizeHex(colors.goodColor.value?.value, "#4EA680");
+            const okayHex = normalizeHex(colors.okayColor.value?.value, "#D69E36");
+            const badHex = normalizeHex(colors.badColor.value?.value, "#DF7A7A");
 
             const scoreColumn = score?.column;
             const measureDisplayName = derived ? "NPS" : scoreColumn.displayName || this.text("Gauge_Score", "Score");
             const formatString = derived ? undefined : measureFormat(scoreColumn);
             const rawVal = derived ? derived.nps : score.value;
-            const minimum = isClosedLoop ? minDays : isNps ? -100 : 0;
-            const maximum = isClosedLoop ? maxDays : isNps ? 100 : 10;
             const goal = validTarget(target, minimum, maximum);
             const locale = this.host.locale || "en-US";
             const number = (value: number) => formatNumberLocale(value, locale, 0, 10, false);
             const details: VisualTooltipDataItem[] = [];
+            let targetText: string | undefined;
             if (target) {
                 const name = target.column.displayName || this.text("Gauge_Target", "Target");
-                const text = displayMeasure(target, locale, this.text("Gauge_Nodata", "No data"));
+                targetText = displayMeasure(target, locale, this.text("Gauge_Nodata", "No data"));
                 const fallback = goal === undefined ? " (" + this.text("Gauge_ignoredusingsavedbands", "ignored, using saved bands") + ")" : "";
-                details.push({ displayName: name, value: text + fallback });
+                details.push({ displayName: name, value: targetText + fallback });
             }
             const hasValue = typeof rawVal === "number" && Number.isFinite(rawVal);
 
@@ -769,11 +603,10 @@ export class Visual implements IVisual {
             const showTarget = hasValue && goal !== undefined && targetStyle.show.value;
             this.targetGroup.style.display = showTarget ? "" : "none";
             if (showTarget) {
-                const angle = START_DEG + (goal - minimum) / (maximum - minimum) * SWEEP_DEG;
-                this.targetGroup.setAttribute("transform", `translate(${ARC_CX} ${ARC_CY}) rotate(${angle})`);
+                this.targetGroup.setAttribute("transform", `translate(${ARC_CX} ${ARC_CY}) rotate(${angle(goal)})`);
                 const thickness = clamp(targetStyle.thickness.value, 1, 6);
                 const stroke = ink(targetStyle.color.value?.value, isDark ? "#F1F5F9" : "#334155");
-                const outline = relLuminance(hexToRgb(stroke)) > 0.18 ? "#0F172A" : "#FFFFFF";
+                const outline = outlineColor(stroke);
                 this.targetOutline.setAttribute("stroke", isHighContrast ? palette.background.value : outline);
                 this.targetOutline.setAttribute("stroke-width", String(thickness + 3));
                 this.targetLine.setAttribute("stroke", stroke);
@@ -789,8 +622,8 @@ export class Visual implements IVisual {
             }
 
             // Scale labels
-            this.minLabelEl.textContent = isClosedLoop ? number(minDays) : (isNps ? "-100" : "0");
-            this.maxLabelEl.textContent = isClosedLoop ? number(maxDays) : (isNps ? "+100" : "10");
+            this.minLabelEl.textContent = number(minimum);
+            this.maxLabelEl.textContent = isNps ? "+100" : number(maximum);
             const scaleColor = isHighContrast
                 ? palette.foreground.value
                 : (isDark ? "#94A3B8" : "#8A94A6");
@@ -842,7 +675,7 @@ export class Visual implements IVisual {
                 const description = [bounds, ...details.map(item => item.displayName + ": " + item.value)];
                 this.svg.setAttribute("aria-description", description.join(". "));
             };
-            if (isClosedLoop && (rawMinDays !== minDays || rawMaxDays !== maxDays)) {
+            if (scale.adjusted) {
                 details.push({ displayName: this.text("Gauge_Scaleadjusted", "Scale adjusted"), value: bounds });
             }
             if (!hasValue) {
@@ -871,12 +704,9 @@ export class Visual implements IVisual {
                 return;
             }
 
-            const to = this.text("Gauge_to", "to");
             const numericVal = rawVal as number;
-            const formatted = formatString
-                ? valueFormatter.format(numericVal, formatString, false, locale)
-                : formatNumberLocale(numericVal, locale, 0, 2, true);
-            const scoreText = isNps && !formatString && numericVal > 0 ? "+" + formatted : formatted;
+            const { summary: scoreText, callout: calloutText } = formatScore(numericVal, scoreMode, locale,
+                formatString, callout.decimals.value, callout.displayUnits.value?.value);
 
             if (numericVal < minimum || numericVal > maximum) {
                 details.push({ displayName: this.text("Gauge_Outsidescale", "Outside scale"), value: this.text("Gauge_Markerat", "Marker at") + " " + (numericVal < minimum ? minimum : maximum) });
@@ -887,109 +717,34 @@ export class Visual implements IVisual {
                 details.push({ displayName: this.text("Gauge_Targetcomparison", "Target comparison"), value: result });
             }
 
-            let band: Band;
-            let label: string;
-            let badgeW: number;
-            let deg: number;
+            const thresholds = this.formattingSettings.npsThresholdsCard;
+            const classification = classifyScore(scoreMode, numericVal, scale, goal, {
+                offMax: thresholds.offTargetMax.value, onMax: thresholds.onTargetMax.value, days: days.onTargetMax.value ?? 7
+            });
+            const { band, from, to, adjustedThresholds } = classification;
+            if (adjustedThresholds) {
+                details.push({
+                    displayName: isClosedLoop ? this.text("Gauge_Thresholdadjusted", "Threshold adjusted")
+                        : this.text("Gauge_Thresholdsadjusted", "Thresholds adjusted"),
+                    value: adjustedThresholds.map(number).join(" / ")
+                });
+            }
+            const { label, range, badgeWidth } = describeBand(scoreMode, classification,
+                this.text.bind(this), number, this.unitTextEl.textContent, goal === undefined ? undefined : targetText);
+            const deg = angle(numericVal);
+            // Preserve the rounded LTR artwork and keep a visible band at an exact NPS goal.
             let pillD: string;
-            let targetRangeText: string;
-
-            if (isClosedLoop) {
-                const rawOnMax = this.formattingSettings.closedLoopCard.onTargetMax.value ?? 7;
-                const onMax = goal ?? clamp(Number.isFinite(rawOnMax) ? rawOnMax : 7, minDays, maxDays);
-                if (goal === undefined && onMax !== rawOnMax) {
-                    details.push({ displayName: this.text("Gauge_Thresholdadjusted", "Threshold adjusted"), value: number(onMax) });
-                }
-
-                const clamped = clamp(numericVal, minDays, maxDays);
-                const daysToDeg = (v: number) => START_DEG + ((v - minDays) / (maxDays - minDays)) * SWEEP_DEG;
-                deg = daysToDeg(clamped);
-
-                if (numericVal <= onMax) {
-                    band = "good";
-                    label = this.text("Gauge_Ontarget", "On target");
-                    badgeW = 84;
-                    pillD = arcDeg(daysToDeg(minDays), daysToDeg(onMax));
-                    targetRangeText = `${number(minDays)}–${number(onMax)} ${this.unitTextEl.textContent}`;
-                } else {
-                    band = "bad";
-                    label = this.text("Gauge_Offtarget", "Off target");
-                    badgeW = 88;
-                    pillD = arcDeg(daysToDeg(onMax), daysToDeg(maxDays));
-                    targetRangeText = `> ${number(onMax)} ${this.unitTextEl.textContent} (≤ ${number(maxDays)})`;
-                }
-            } else if (isNps && goal !== undefined) {
-                const angle = (value: number) => START_DEG + ((clamp(value, -100, 100) + 100) / 200) * SWEEP_DEG;
-                deg = angle(numericVal);
-                const matched = numericVal === goal;
-                const above = numericVal > goal;
-                band = matched ? "okay" : above ? "good" : "bad";
-                label = matched ? this.text("Gauge_Ontarget", "On target") : above ? this.text("Gauge_Abovetarget", "Above target") : this.text("Gauge_Offtarget", "Off target");
-                badgeW = above ? 104 : 88;
-                pillD = matched ? arcDeg(angle(goal - 1), angle(goal + 1))
-                    : above ? arcDeg(angle(goal), angle(100)) : arcDeg(angle(-100), angle(goal));
-                targetRangeText = (matched ? "= " : above ? "> " : "< ") + displayMeasure(target, locale, this.text("Gauge_Nodata", "No data"));
-            } else if (isNps) {
-                const saved = this.formattingSettings.npsThresholdsCard;
-                const off = saved.offTargetMax.value;
-                const on = saved.onTargetMax.value;
-                const offMax = clamp(Number.isFinite(off) ? off : 18, -100, 98);
-                const onMax = clamp(Number.isFinite(on) ? on : 29, offMax + 1, 99);
-                if (offMax !== saved.offTargetMax.value || onMax !== saved.onTargetMax.value) {
-                    details.push({ displayName: this.text("Gauge_Thresholdsadjusted", "Thresholds adjusted"), value: number(offMax) + " / " + number(onMax) });
-                }
-                const clamped = clamp(numericVal, -100, 100);
-                const npsToDeg = (v: number) => START_DEG + ((v + 100) / 200) * SWEEP_DEG;
-                deg = npsToDeg(clamped);
-
-                if (numericVal <= offMax) {
-                    band = "bad";
-                    label = this.text("Gauge_Offtarget", "Off target");
-                    badgeW = 88;
-                    pillD = arcDeg(npsToDeg(-100), npsToDeg(offMax));
-                    targetRangeText = `-100 ${to} ${offMax > 0 ? `+${number(offMax)}` : number(offMax)}`;
-                } else if (numericVal <= onMax) {
-                    band = "okay";
-                    label = this.text("Gauge_Ontarget", "On target");
-                    badgeW = 84;
-                    pillD = arcDeg(npsToDeg(offMax), npsToDeg(onMax));
-                    targetRangeText = `> ${number(offMax)} ${to} ${number(onMax)}`;
-                } else {
-                    band = "good";
-                    label = this.text("Gauge_Abovetarget", "Above target");
-                    badgeW = 104;
-                    pillD = arcDeg(npsToDeg(onMax), npsToDeg(100));
-                    targetRangeText = `> ${number(onMax)} ${to} +100`;
-                }
-            } else {
-                // LTR (0–10) with locked thresholds: 0–6 Detractor, 7–8 Passive, 9–10 Promoter
-                const clamped = clamp(numericVal, 0, 10);
-                deg = START_DEG + (clamped / 10) * SWEEP_DEG;
-
-                if (numericVal < 7) {
-                    band = "bad";
-                    label = this.text("Gauge_Detractor", "Detractor");
-                    badgeW = 88;
-                    targetRangeText = `0 ${to} <7`;
-                } else if (numericVal < 9) {
-                    band = "okay";
-                    label = this.text("Gauge_Passive", "Passive");
-                    badgeW = 74;
-                    targetRangeText = `7 ${to} <9`;
-                } else {
-                    band = "good";
-                    label = this.text("Gauge_Promoter", "Promoter");
-                    badgeW = 86;
-                    targetRangeText = "9–10";
-                }
-                // Extend the integer artwork to the marker for fractional scores near a boundary.
+            if (scoreMode === "ltr") {
                 pillD = band === "bad" ? arcDeg(START_DEG, Math.max(293.2, deg))
-                    : band === "okay" ? arcDeg(312.8, Math.max(337.2, deg))
-                    : this.ltrPills.good;
+                    : band === "okay" ? arcDeg(312.8, Math.max(337.2, deg)) : this.promoterArc;
+            } else if (isNps && goal !== undefined && band === "okay") {
+                pillD = arcDeg(angle(goal - 1), angle(goal + 1));
+            } else {
+                pillD = arcDeg(angle(from), angle(to));
             }
 
             const baseHex = band === "good" ? goodHex : band === "okay" ? okayHex : badHex;
-            const pair: ColorPair = isHighContrast
+            const pair = isHighContrast
                 ? {
                     dot: palette.foreground.value,
                     arc: palette.foreground.value,
@@ -1010,15 +765,7 @@ export class Visual implements IVisual {
             this.markerEl.setAttribute("fill", ink(marker.color.value?.value, pair.dot));
             this.markerEl.setAttribute("stroke", isHighContrast ? palette.background.value : "#FFFFFF");
 
-            const selection = callout.displayUnits.value?.value;
-            const units = selection === "auto" ? Math.max(1, Math.abs(numericVal)) : Number(selection) || 1;
-            const precision = callout.decimals.value;
-            const customFormat = units > 1 || precision != null;
-            const calloutText = customFormat ? valueFormatter.create({
-                value: units, format: formatString || "0.##", cultureSelector: locale,
-                precision: precision == null ? undefined : clamp(Math.round(precision), 0, 10)
-            }).format(numericVal) : formatted;
-            this.scoreTextEl.textContent = isNps && !formatString && numericVal > 0 ? "+" + calloutText : calloutText;
+            this.scoreTextEl.textContent = calloutText;
             this.scoreTextEl.setAttribute("fill", ink(callout.color.value?.value, pair.text));
             const textWidth = this.scoreTextEl.getComputedTextLength();
             if (textWidth > 118) {
@@ -1033,7 +780,7 @@ export class Visual implements IVisual {
             this.badgeTextEl.style.display = showBadge ? "" : "none";
 
             this.badgeRectEl.setAttribute("fill", pair.badgeBg);
-            fitBadge(label, badgeW);
+            fitBadge(label, badgeWidth);
             this.badgeTextEl.setAttribute("fill", ink(statusLabel.color.value?.value, pair.text));
 
             const exactTooltipVal = isClosedLoop && !hasDays ? `${scoreText} ${this.unitTextEl.textContent}` : scoreText;
@@ -1043,7 +790,7 @@ export class Visual implements IVisual {
                 { displayName: this.text("Gauge_Status", "Status"), value: label }
             ];
 
-            setDetails(targetRangeText);
+            setDetails(range);
             this.svg.setAttribute("aria-label", `${measureDisplayName}: ${exactTooltipVal}, ${label}`);
 
             this.events.renderingFinished(options);
@@ -1059,7 +806,8 @@ export class Visual implements IVisual {
         const { mix, gaugeModeCard, callout, scaleLabels, marker, targetMarker, colorsCard } = this.formattingSettings;
         mix.visible = mode === "mix";
         mix.showCount.visible = mix.centre.value?.value !== "nps";
-        for (const option of [gaugeModeCard.showScaleLabels, callout.displayUnits, callout.decimals,
+        callout.decimals.visible = !mix.visible || mix.centre.value?.value === "nps";
+        for (const option of [gaugeModeCard.showScaleLabels, callout.displayUnits,
             scaleLabels, marker, targetMarker, colorsCard]) option.visible = !mix.visible;
         colorsCard.setMode(mode);
         return this.formattingSettingsService.buildFormattingModel(this.formattingSettings);

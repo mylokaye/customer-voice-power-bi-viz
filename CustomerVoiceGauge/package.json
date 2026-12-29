@@ -1,7 +1,7 @@
 {
   "name": "customer-voice-gauge",
   "description": "Customer Voice Gauge for Power BI displays LTR, NPS, NPS Mix and closed-loop response time. Calculate NPS directly from response counts.",
-  "version": "1.8.5",
+  "version": "1.8.6",
   "repository": {
     "type": "git",
     "url": "https://github.com/mylokaye/customer-voice-power-bi-viz.git",
@@ -13,14 +13,13 @@
     "start": "pbiviz start --all-locales",
     "package": "pbiviz package --all-locales && node scripts/export.mjs",
     "lint": "eslint src",
+    "test": "node --test tests/scoring.test.mjs && node tests/package-smoke.mjs",
     "typecheck": "tsc --noEmit",
     "build": "npm run lint && npm run typecheck && npm run package",
     "version": "node scripts/version.mjs && git add pbiviz.json",
     "prepackage": "node scripts/version.mjs --check"
   },
   "dependencies": {
-    "@types/d3": "7.4.3",
-    "d3": "7.9.0",
     "powerbi-visuals-api": "5.11.1",
     "powerbi-visuals-utils-formattingmodel": "6.0.4",
     "powerbi-visuals-utils-formattingutils": "^7.0.0"

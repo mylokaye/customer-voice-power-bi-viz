@@ -230,6 +230,8 @@ function test(resources) {
     check(status.textContent === "No data", "empty NPS");
     table("nps", [score, ...groups], [12, 40, 50, 110]);
     check(callout.textContent === "12.0", "bound score takes priority");
+    table("nps", [score, ...groups], [null, 40, 50, 110]);
+    check(status.textContent === "No data", "bound blank score takes priority");
     const columns = [{ displayName: "Region", roles: { drillCategory: true } }, ...groups];
     const grouped = { columns, rows: [["Europe", 1, 1, 4]], identity: [{ region: "Europe" }] };
     const byRegion = () => visual.update({ viewport: { width: 240, height: 168 }, dataViews: [{
@@ -241,10 +243,59 @@ function test(resources) {
     grouped.rows.push(["APAC", 4, 1, 1]);
     byRegion();
     check(status.textContent === "Select one value", "ambiguous region");
+    grouped.totals = [null, 5, 2, 5];
+    byRegion();
+    check(callout.textContent === "0" && status.textContent === "Off target", "valid zero NPS");
+    grouped.rows = [["Europe", 0, 0, 0], ["APAC", 0, 0, 0]];
+    grouped.totals = [null, 0, 0, 0];
+    byRegion();
+    check(status.textContent === "No data" && svg.ariaLabel.includes("No data"), "empty regional totals");
+    grouped.totals = [null, 0, 0];
+    byRegion();
+    check(status.textContent === "Select one value", "incomplete regional totals");
+    for (const [counts, decimals, expected] of [
+        [[1, 0, 2], null, "+33.33"], [[2, 0, 1], 1, "-33.3"],
+        [[1, 0, 2], 0, "+33"], [[1, 1, 2], 2, "+25.00"], [[1, 0, 1], null, "0"]
+    ]) {
+        for (const mode of ["nps", "mix"]) {
+            table(mode, groups, counts, { mix: { centre: "nps" }, callout: { decimals } });
+            check(callout.textContent === expected, mode + " precision " + callout.textContent);
+            const card = visual.getFormattingModel().cards.find(c => c.displayName === "Callout value");
+            check(card.groups.some(g => g.slices.some(s => s.displayName === "Decimal places")), "decimal control " + mode);
+            if (decimals === 0) check(svg.ariaLabel.includes("+33.33"), "unrounded summary " + mode);
+        }
+    }
+    table("mix", groups, [1, 0, 2], { callout: { decimals: 2 } });
+    check(callout.textContent === "3", "integer count");
+    const countCard = visual.getFormattingModel().cards.find(c => c.displayName === "Callout value");
+    check(!countCard.groups.some(g => g.slices.some(s => s.displayName === "Decimal places")), "no decimals on counts");
     for (const locale of ["en-US", "fr-FR", "da-DK", "de-DE", "es-ES"]) {
         host.locale = locale;
         const strings = resources[locale];
         check(Object.keys(resources["en-US"]).every(key => strings[key]), "resource parity " + locale);
+        // The onboarding content is translated when Power BI constructs a visual.
+        const tile = document.createElement("div");
+        root.after(tile);
+        const landing = Object.values(powerbi.visuals.plugins)[0].create({ element: tile, host });
+        for (const width of [150, 210, 240, 400]) {
+            const height = width * 0.7;
+            tile.style.cssText = "width:" + width + "px;height:" + height + "px";
+            landing.update({ viewport: { width, height }, dataViews: [] });
+            const hint = tile.querySelector(".landing-hint");
+            const landingPage = tile.querySelector(".landing-page");
+            const box = tile.getBoundingClientRect();
+            const rect = hint.getBoundingClientRect();
+            check(hint.textContent === strings.Gauge_LandingHint && rect.height > 0 &&
+                landingPage.scrollHeight <= landingPage.clientHeight && rect.top >= box.top &&
+                rect.bottom <= box.bottom && rect.left >= box.left &&
+                rect.right <= box.right && hint.scrollWidth <= hint.clientWidth,
+                "landing fit " + locale + " " + width);
+        }
+        tile.remove();
+        table("nps", groups, [1, 0, 2]);
+        const localScore = callout.textContent;
+        table("mix", groups, [1, 0, 2], { mix: { centre: "nps" } });
+        check(callout.textContent === localScore, "localised NPS parity " + locale);
         for (const [mode, expected] of [
             ["nps", ["Abovetarget", "Ontarget", "Offtarget"]],
             ["closedLoop", ["Ontarget", "Offtarget"]],

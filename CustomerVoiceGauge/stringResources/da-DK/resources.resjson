@@ -56,7 +56,7 @@
   "Gauge_Thousands": "Tusinder",
   "Gauge_Millions": "Millioner",
   "Gauge_Billions": "Milliarder",
-  "Gauge_LandingHint": "Vælg en tilstand i formatruden. Tilføj en score eller antal svar i hver af de tre grupper for NPS eller NPS Mix.",
+  "Gauge_LandingHint": "Vælg visning i formatruden. Angiv en score eller antal svar pr. gruppe for NPS eller NPS Mix.",
   "Gauge_Days": "Dage",
   "Gauge_Nodata": "Ingen data",
   "Gauge_Invalidscore": "Ugyldig score",

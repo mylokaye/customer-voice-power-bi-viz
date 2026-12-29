@@ -30,7 +30,7 @@ export function readMeasures(view?: powerbi.DataView) {
         multiple,
         score,
         drillTable,
-        needsSelection: multiple && row?.[columns.indexOf(score?.column)] === undefined,
+        needsSelection: multiple && score !== undefined && score.value === undefined,
         target: measures.find(m => m.column.roles?.target),
         extras: measures.filter(m => m.column.roles?.tooltips)
     };

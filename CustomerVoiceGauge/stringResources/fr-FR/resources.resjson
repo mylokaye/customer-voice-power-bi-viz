@@ -56,7 +56,7 @@
   "Gauge_Thousands": "Milliers",
   "Gauge_Millions": "Millions",
   "Gauge_Billions": "Milliards",
-  "Gauge_LandingHint": "Choisissez un mode dans le volet Format. Ajoutez un score ou les trois effectifs pour NPS ou NPS Mix.",
+  "Gauge_LandingHint": "Choisissez un mode dans Format. Ajoutez un score ou trois effectifs pour NPS ou NPS Mix.",
   "Gauge_Days": "Jours",
   "Gauge_Nodata": "Aucune donnée",
   "Gauge_Invalidscore": "Score invalide",
