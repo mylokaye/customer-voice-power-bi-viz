@@ -42,7 +42,7 @@ The build runs ESLint, TypeScript and version checks, packages the visual with a
 | [stringResources](../CustomerVoiceGauge/stringResources/) | Localised strings for all five languages |
 | [pbiviz.json](../CustomerVoiceGauge/pbiviz.json) | Visual identity, metadata, icon and version |
 
-Preserve the visual GUID and saved formatting property names for upgrades. Keep all locale files in sync when introducing a new label. The historical Readiness Gauge was removed from Git and is ignored locally.
+Preserve the visual GUID and saved formatting property names for upgrades. Keep all locale files in sync when introducing a new label.
 
 ## Publish a release
 

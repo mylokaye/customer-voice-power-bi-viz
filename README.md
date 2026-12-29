@@ -1,6 +1,6 @@
 # Customer Voice Gauge for Power BI
 
-![Customer Voice Gauge for Power BI banner](docs/graphics/Customer-Voice-Banner.jpg)
+![Customer Voice Gauge for Power BI banner](docs/images/Customer-Voice-Banner.jpg)
 
 Show how customers rated their experience and how quickly your team followed up. Choose **Likelihood to Recommend (LTR)**, **Net Promoter Score (NPS)**, **NPS Mix** or **Closed loop** in the same visual.
 
