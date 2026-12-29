@@ -1,6 +1,6 @@
 # Customer Voice Gauge for Power BI
 
-![Customer Voice Gauge for Power BI showing an LTR of 9, a mix of 200 responses, NPS of +35 and a four-day follow-up time](docs/graphics/Customer-Voice-Gauge.png)
+![Customer Voice Gauge for Power BI banner](docs/graphics/Customer-Voice-Banner.jpg)
 
 Show how customers rated their experience and how quickly your team followed up. Choose **Likelihood to Recommend (LTR)**, **Net Promoter Score (NPS)**, **NPS Mix** or **Closed loop** in the same visual.
 
