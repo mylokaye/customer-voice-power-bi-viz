@@ -1,5 +1,7 @@
 # Power BI regression fixture
 
+[Certification results](#certification-checklist) · [Desktop tests still to run](#desktop-tests-still-to-run)
+
 ## Customer Voice Gauge with report data
 
 Use the [field assignments](../../README.md#get-started) with your own model. Check the visual name, default fonts and saved font overrides.
@@ -80,11 +82,91 @@ Format Test share as a percentage. Bind Test goal to Target and Test share to To
 
 ## Certification checklist
 
-Run [Microsoft’s submission tests](https://learn.microsoft.com/en-us/power-bi/developer/visuals/submission-testing) in Power BI Desktop and the Service using the [Microsoft sample report](https://github.com/PowerBi-Projects/PowerBI-visuals/tree/gh-pages/assets). Record the commit, package SHA-256, host version, language, results and any exceptions for each run.
+**1.8.6 · Desktop validation pending.** Automated checks passed. The Service tests below cover the installed visual in **CV Visual test**. Its binary identity could not be confirmed. The earlier release and test build share a GUID and version, so repeat the core checks with the exact candidate before submission.
 
-- [ ] Convert a stacked column chart and native gauge to this visual and back. Check field assignments.
-- [ ] Try every mode with valid, missing, excessive, blank and invalid fields. Remove fields in different orders and open the Format pane after each change.
-- [ ] Test visual, page and report filters, slicers, selections from other charts, modifier keys and drill-through. Verify totals against a table.
-- [ ] Resize to minimum and large sizes in every page view. Check multiple instances across pages and pin a tile to a dashboard.
-- [ ] Run the formatting, localisation, high contrast and upgrade checks above. Compare saved settings and formatted numbers against the previous release.
-- [ ] Check keyboard navigation, tooltips, PDF and PowerPoint output. Confirm completed renders with no missing elements, console exceptions or external requests from the visual.
+| Candidate | Evidence |
+| --- | --- |
+| Source | [557cda9](https://github.com/mylokaye/customer-voice-power-bi-viz/commit/557cda966bfbc91d0bf4e6043465b9a6fd005d8b) · Power BI API 5.11.2 · tools 7.2.2 · formattingutils 6.1.2 |
+| Local test file | `pbiviz-exports/CustomerVoiceGauge-1.8.6-certification-test.pbiviz` (ignored by Git) |
+| SHA-256 | `7b0bf9bda3cd2bb8f35a3346ee97df5a3049f32940321761477131b6d0059407` |
+| Build instructions | [Developer guide](../../docs/development.md#certification-checks) · [GitHub Actions passed](https://github.com/mylokaye/customer-voice-power-bi-viz/actions/runs/52577625228) |
+
+### Automated results
+
+- [x] Clean installs with `npm install` and `npm ci`. Dependency audit found zero vulnerabilities.
+- [x] Microsoft ESLint configuration, repository lint command, TypeScript and version checks passed.
+- [x] Plain `pbiviz package` and audited all-locale packaging passed. The audit detected no external requests. Live network monitoring is still outstanding.
+- [x] Audited exports matched byte for byte across clean installs after normalising ZIP timestamps. The test archive passed integrity checks.
+- [x] All six unit tests and the Chrome package smoke test passed using a simulated host. The packager flagged Highlight Data and Selection Across Visuals as recommended features.
+
+### Power BI Service results
+
+Tested in reading and editing views. Temporary changes were discarded. The saved **Gauge tests** page retains the all-region baseline. **Drill-through tests** opens with UK and Boundary selected.
+
+- [x] All 14 score scenarios passed for LTR and Closed Loop. Blank showed No data. The numeric cases were −100, −24, 0, 1, 6, 7, 8, 8.5, 9, 10, 35, 100 and 111. LTR changed bands at 7 and 9. Seven days met the default deadline. Out-of-range values stayed visible.
+- [x] With zero decimals, LTR displayed 9 for 8.5 and retained Passive. The accessible description exposed the extra percentage as 42%. Direct hover and keyboard tooltip tests were inconclusive.
+- [x] Supplied NPS handled blank, negative, zero, positive, scale endpoints and 111. A bound score took precedence over counts, including a blank result. Removing Score restored automatic NPS.
+- [x] Missing Mix fields prompted for three counts. Negative and fractional counts showed Invalid counts. A blank group counted as zero alongside valid counts. Valid values restored the display.
+- [x] Removing Score with Target and Tooltips still bound allowed the Format pane to open. Removing all fields restored setup instructions. Rebinding Score restored rendering.
+- [x] Scenario and Region slicers, native table cross-filtering, multi-selection, clearing selections, Reset to default, page navigation, four simultaneous gauges and reopening the saved page worked.
+- [x] Native three-value Gauge and stacked column chart (Region and Promoters) converted to the custom visual and back without display errors. Mix requested missing counts where appropriate.
+- [x] LTR focus mode and rendering at Actual size, Fit to page and Fit to width worked. Pointer accuracy at each zoom remains unverified. No console errors were observed during the runs.
+
+#### NPS and NPS Mix
+
+Both gauges agreed with the native NPS card and count table. The all-region Mix description reported 30% detractors, 29.2% passives and 40.8% promoters.
+
+| Selection | Detractors | Passives | Promoters | Responses | Verified NPS |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| UK | 20 | 25 | 55 | 100 | +35 |
+| Germany | 10 | 20 | 70 | 100 | +60 |
+| France | 50 | 30 | 20 | 100 | −30 |
+| Denmark | 0 | 0 | 100 | 100 | +100 |
+| Spain | 100 | 0 | 0 | 100 | −100 |
+| Italy | 0 | 100 | 0 | 100 | 0 |
+| UK and Germany | 30 | 45 | 125 | 200 | +47.5 |
+| All regions | 180 | 175 | 245 | 600 | +10.83 |
+| No responses | 0 | 0 | 0 | 0 | Blank |
+
+For zero total responses, NPS displayed **No data**. Mix displayed **0 Responses** with an unavailable NPS. A valid zero NPS remained distinct from an empty total.
+
+#### Target and drill-through results
+
+| Score against target 9 | LTR | NPS | Closed Loop |
+| --- | --- | --- | --- |
+| 8 and 8.5 | Passive | Off target | On target |
+| 9 | Promoter | On target | On target |
+| 10 | Promoter | Above target | Off target |
+
+Removing the Closed Loop target or supplying a blank target restored the seven-day deadline. At 8.5 days the status returned to Off target.
+
+- [x] **Eight of eight drill-through paths passed.** From each of LTR, NPS, Closed Loop and NPS Mix, right-clicking the gauge and opening **Response details** returned only the selected region. UK carried score 8.5 and Germany carried 7. Counts and NPS matched the table above. Back preserved the selections.
+- [x] With UK and Germany selected together, each bound gauge displayed Select one value and withheld drill-through. Keep the separate aggregate test page free of the Region binding.
+- [x] For the No responses region, LTR and Closed Loop offered navigation with a valid scenario score. Count-based NPS and Mix withheld navigation.
+
+#### Open layout issue
+
+**Reproduced at 150 × 105 with the native title enabled.** Power BI left 0 px of drawing height for LTR and NPS, 1 px for Closed Loop and 17 px for Mix. Turning the title off restored 73 px in each mode. Use short titles or disable the native title on compact tiles until Desktop behaviour is confirmed.
+
+With titles off, visible labels stayed within the SVG bounds across the four modes at 100 × 70, 150 × 105, 240 × 168, 400 × 280, 600 × 420, 800 × 200 and 200 × 600. Check legibility and overlaps visually in Desktop.
+
+### Desktop tests still to run
+
+Use a copy of the test report and [Microsoft’s sample report](https://github.com/PowerBi-Projects/PowerBI-visuals/tree/gh-pages/assets). Record Desktop version, language, package hash, result and screenshots of failures. Follow [Microsoft’s submission tests](https://learn.microsoft.com/en-us/power-bi/developer/visuals/submission-testing).
+
+1. [ ] **Confirm the build.** Check the file against the SHA-256 above. Import it into a blank report. If an AppSource version can override the local build, enable Developer mode for the session. Record any uncertainty about which package loaded.
+2. [ ] **Recheck the open issue.** At 150 × 105 compare each gauge with title and subtitle enabled, shortened and disabled. Repeat the seven sizes above, minimum page size, focus and mobile layouts. Look for clipping, overlaps, extra scrollbars and misplaced markers. Check pointer accuracy in all three page views.
+3. [ ] **Confirm calculations.** Repeat the score, count and target matrices above. Check markers at both scale limits, overlapping target and score, blank and out-of-range targets, conflicting thresholds and custom Closed Loop scales.
+4. [ ] **Exercise bindings.** Convert a native three-measure Gauge and stacked column chart both ways. Try missing, excessive and reordered fields, multiple tooltip measures, text, dates, negative and fractional counts, blanks, extreme and non-finite values where possible. Open Format after each change. Check recovery without stale values or exceptions.
+5. [ ] **Test filtering.** Apply visual, page and report filters, slicers and chart selections. Check Ctrl, Alt and Shift, Edit interactions, bookmarks and clearing filters. Compare gauge and tooltip totals with a native table.
+6. [ ] **Repeat drill-through.** Bind the same unaggregated Region column on all four gauges and the destination. Keep all filters enabled. Repeat UK, Germany, multiple regions and No responses. Check Back, background versus score menus and removal of the drill-through field.
+7. [ ] **Validate formatting and tooltips.** Run the [dynamic format fixture](#measure-formatting) above. Compare decimals, percentages, currencies, thousands separators, display units and custom formats against native cards. Test calculation groups if available. Hover each Mix segment and verify counts, percentages, highlighting and zero segments. Check report-page tooltip context.
+8. [ ] **Check appearance and accessibility.** Exercise each formatting card and reset, font overrides, line thickness, marker visibility, Mix spacing and centre value, theme inheritance, light, dark and Windows high contrast. Check Tab, Enter, Escape, focus visibility, Narrator and disabled tooltips. Repeat key checks in English, Danish, German, Spanish and French.
+9. [ ] **Check upgrades and persistence.** Capture an older report before importing the candidate into a copy. Confirm fields, formatting and interactions survive. Duplicate gauges across pages, change one independently, save, fully close Desktop and reopen the PBIX.
+10. [ ] **Check output and performance.** Inspect PDF output. Use Performance Analyzer with representative data, ten or more gauges, rapid filtering and resizing. Record slowdowns, incomplete renders and host export restrictions separately.
+
+### Remaining Service and submission checks
+
+- [ ] Verify the exact candidate in the Service. Check Chrome and Edge, keyboard and pointer tooltips, report-page filters, dashboard pinning, refresh, PDF and PowerPoint export where permitted. Monitor live network and console activity.
+- [ ] Record Desktop findings and resolve or document the compact-title issue. Confirm Partner Center approval and review [Microsoft’s certification requirements](https://learn.microsoft.com/en-us/power-bi/developer/visuals/power-bi-custom-visuals-certified#certification-requirements).
+- [ ] At submission time only, freeze the tested source on the lowercase `certification` branch and retain the exact submitted package and hash.
