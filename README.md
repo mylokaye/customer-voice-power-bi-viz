@@ -48,4 +48,4 @@ Starting with individual ratings? [Copy the DAX measures](docs/report-setup.md#d
 - Navigate tooltips by keyboard and use compact layouts for small tiles.
 - Display controls in English, Danish, French, German or Spanish.
 
-[Detailed settings](docs/report-setup.md) · [Developer guide](docs/development.md) · [Release notes](CHANGELOG.md)
+[Detailed settings](docs/report-setup.md) · [Developer guide](docs/development.md) · [Release notes](CHANGELOG.md) · [Support](SUPPORT.md) · [Privacy policy](PRIVACY.md)
