@@ -36,7 +36,7 @@
         svg, .landing-title { display: none; }
 
         .landing-title {
-            font-size: 16px;
+            font-size: 14px;
             line-height: 1.2;
             font-weight: 600;
             color: #1E2430;
@@ -53,16 +53,15 @@
 
     @container (min-width: 210px) and (min-height: 147px) {
         .landing-page {
-            padding: 8px;
             .landing-title { display: block; }
-            .landing-hint { font-size: 14px; }
+            .landing-hint { font-size: 13px; }
         }
     }
 
     @container (min-width: 240px) and (min-height: 168px) {
         .landing-page svg {
             display: block;
-            inline-size: 64px;
+            inline-size: 56px;
             block-size: auto;
             margin-inline: auto;
             margin-block-end: 4px;
@@ -71,8 +70,10 @@
 
     @container (min-width: 320px) and (min-height: 220px) {
         .landing-page {
+            padding: 8px;
             svg { inline-size: 96px; }
             .landing-title { font-size: 18px; }
+            .landing-hint { font-size: 14px; }
         }
     }
 
