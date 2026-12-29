@@ -24,9 +24,28 @@ npm test
 npm audit
 ```
 
-The build runs ESLint, TypeScript and version checks, packages the visual with all locales and copies it to `../pbiviz-exports/CustomerVoiceGauge-<version>.pbiviz`. Import that copy to test an unreleased change.
+The build runs ESLint, TypeScript and version checks, packages the visual with all locales and exports it to `../pbiviz-exports/CustomerVoiceGauge-<version>.pbiviz`. Import that copy to test an unreleased change.
 
 `npm test` checks the scoring rules first, then runs the package smoke test. The smoke test needs Chrome and `unzip`. Set `CHROME_PATH` if Chrome is installed elsewhere. It runs the compiled package against a simulated host. Use the [manual checks](../CustomerVoiceGauge/tests/report.md) for Power BI formatting, report interactions and upgrades.
+
+## Certification checks
+
+From `CustomerVoiceGauge/`, run `npm ci` and the commands below with Node 24.
+
+```sh
+npm audit --audit-level=moderate
+npm run eslint
+npm run pbiviz -- package
+npm run audit:visual
+npm run build
+npm test
+```
+
+Check that the audit reports no external requests. The release workflow requires that result and compares the audited all-locale export with a second build byte for byte. The export script fixes ZIP timestamps because the packager uses the current time. Keep the tested file from `pbiviz-exports/` and its SHA-256 digest for submission. The raw archive under `dist/` still has build timestamps.
+
+Keep formattingutils at 6.1.2 until the default localisation loader supports the ES module locale file shipped in 7.0.0. Test both plain packaging and all-locale packaging before changing this dependency.
+
+Complete the [manual submission checklist](../CustomerVoiceGauge/tests/report.md#certification-checklist) and review [Microsoft’s certification requirements](https://learn.microsoft.com/en-us/power-bi/developer/visuals/power-bi-custom-visuals-certified#certification-requirements). Confirm Partner Center approval. When ready to submit, create the lowercase `certification` branch from the exact tested commit and keep it frozen until the next submission.
 
 ## Project map
 

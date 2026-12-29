@@ -77,3 +77,14 @@ Format Test share as a percentage. Bind Test goal to Target and Test share to To
 - Change target thickness and colour, then hide the target line. Confirm the score dot, tooltip and classification are unchanged.
 - Select Percent to return a blank goal. Check that the line disappears and the configured bands apply. Repeat with a goal beyond the axis maximum.
 - Check the line in high contrast, at both scale limits and with a custom Closed Loop scale.
+
+## Certification checklist
+
+Run [Microsoft’s submission tests](https://learn.microsoft.com/en-us/power-bi/developer/visuals/submission-testing) in Power BI Desktop and the Service using the [Microsoft sample report](https://github.com/PowerBi-Projects/PowerBI-visuals/tree/gh-pages/assets). Record the commit, package SHA-256, host version, language, results and any exceptions for each run.
+
+- [ ] Convert a stacked column chart and native gauge to this visual and back. Check field assignments.
+- [ ] Try every mode with valid, missing, excessive, blank and invalid fields. Remove fields in different orders and open the Format pane after each change.
+- [ ] Test visual, page and report filters, slicers, selections from other charts, modifier keys and drill-through. Verify totals against a table.
+- [ ] Resize to minimum and large sizes in every page view. Check multiple instances across pages and pin a tile to a dashboard.
+- [ ] Run the formatting, localisation, high contrast and upgrade checks above. Compare saved settings and formatted numbers against the previous release.
+- [ ] Check keyboard navigation, tooltips, PDF and PowerPoint output. Confirm completed renders with no missing elements, console exceptions or external requests from the visual.

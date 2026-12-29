@@ -20,11 +20,23 @@ jobs:
           node-version-file: CustomerVoiceGauge/.nvmrc
       - run: npm ci
         working-directory: CustomerVoiceGauge
-      - run: npm run build
+      - name: Check certification requirements and test the release package
         working-directory: CustomerVoiceGauge
-      - name: Test packaged gauge in Chrome
-        run: node tests/package-smoke.mjs
-        working-directory: CustomerVoiceGauge
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm audit --audit-level=moderate
+          npm run eslint
+          npm run pbiviz -- package
+          npm run audit:visual 2>&1 | tee "$RUNNER_TEMP/visual-audit.log"
+          grep -Fq 'No external requests found in the visual.' "$RUNNER_TEMP/visual-audit.log"
+          node scripts/export.mjs
+          version=$(node -p "require('./package.json').version")
+          file="../pbiviz-exports/CustomerVoiceGauge-$version.pbiviz"
+          cp "$file" "$RUNNER_TEMP/audited.pbiviz"
+          npm run build
+          cmp "$RUNNER_TEMP/audited.pbiviz" "$file"
+          npm test
       - name: Publish versioned visual
         env:
           GH_TOKEN: ${{ github.token }}
