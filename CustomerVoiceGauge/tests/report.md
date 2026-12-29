@@ -167,6 +167,13 @@ Use a copy of the test report and [Microsoft’s sample report](https://github.c
 
 ### Remaining Service and submission checks
 
-- [ ] Verify the exact candidate in the Service. Check Chrome and Edge, keyboard and pointer tooltips, report-page filters, dashboard pinning, refresh, PDF and PowerPoint export where permitted. Monitor live network and console activity.
+- [x] Service PDF export completed, but the exported report displayed “This visual does not support exporting” in place of the candidate gauge. The scenario slicer rendered. Microsoft documents that uncertified custom visuals are unsupported for PDF export. Repeat and inspect the gauge after certification. See [PDF export limitations](https://learn.microsoft.com/en-us/power-bi/collaborate-share/end-user-pdf?tabs=powerbi-desktop#visuals-that-arent-supported).
+- [x] Imported the hash-verified candidate into a fresh Service report. LTR displayed 8.5 as Passive and exposed the correct accessible range. The Service did not expose a runtime package hash, so the running binary could not be independently verified.
+- [x] In the candidate report, the scenario slicer changed 8.5 to 8. A page-level filter held 8 after clearing the slicer. Refresh visuals retained the value. No browser console errors were observed during the checks.
+- [x] Pinned the LTR visual to a dedicated test dashboard. The tile rendered 8 as Passive. This check covers LTR only.
+- [x] Chrome displayed the LTR candidate at 8.5 as Passive. Hover showed Test Score 8.5, Passive and range 7 to <9. NPS displayed 8.5 Off target and Closed Loop displayed 8.5 days Off target. Mix displayed Add three counts with no count fields. Temporary mode changes were discarded.
+- [x] Static PowerPoint export completed. Its slide image showed the scenario slicer but the gauge area was blank. Repeat after certification and inspect the full presentation. The exported file is local to Downloads.
+- [ ] Test Edge, keyboard tooltip activation and dismissal, report-page tooltip context, and populated NPS Mix against the candidate. Keyboard activation attempts through the browser automation could not reach the gauge. Repeat PDF and PowerPoint export after certification.
+- [ ] Attribute live network traffic to the visual. During report loading, the browser observed Microsoft and host-related destinations, but the capture did not distinguish requests from the custom visual. The packaging audit previously found no external requests.
 - [ ] Record Desktop findings and resolve or document the compact-title issue. Confirm Partner Center approval and review [Microsoft’s certification requirements](https://learn.microsoft.com/en-us/power-bi/developer/visuals/power-bi-custom-visuals-certified#certification-requirements).
 - [ ] At submission time only, freeze the tested source on the lowercase `certification` branch and retain the exact submitted package and hash.
