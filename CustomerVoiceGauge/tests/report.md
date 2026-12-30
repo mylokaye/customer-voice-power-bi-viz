@@ -95,7 +95,7 @@ Format Test share as a percentage. Bind Test goal to Target and Test share to To
 
 - [x] Clean installs with `npm install` and `npm ci`. Dependency audit found zero vulnerabilities.
 - [x] Microsoft ESLint configuration, repository lint command, TypeScript and version checks passed.
-- [x] Plain `pbiviz package` and audited all-locale packaging passed. The audit detected no external requests. Live network monitoring is still outstanding.
+- [x] Plain `pbiviz package` and audited all-locale packaging passed. The audit detected no external requests. See the Service checks below for live network coverage.
 - [x] Audited exports matched byte for byte across clean installs after normalising ZIP timestamps. The test archive passed integrity checks.
 - [x] All six unit tests and the Chrome package smoke test passed using a simulated host. The packager flagged Highlight Data and Selection Across Visuals as recommended features.
 
@@ -174,7 +174,12 @@ Use a copy of the test report and [Microsoft’s sample report](https://github.c
 - [x] Chrome displayed the LTR candidate at 8.5 as Passive. Hover showed Test Score 8.5, Passive and range 7 to <9. NPS displayed 8.5 Off target and Closed Loop displayed 8.5 days Off target. Mix displayed Add three counts with no count fields. Temporary mode changes were discarded.
 - [x] Populated NPS Mix in the candidate report with the three response fields. It displayed 600 responses and NPS +10.83. Its accessible description reported 180 detractors (30%), 175 passives (29.2%) and 245 promoters (40.8%). The temporary edit was discarded.
 - [x] Static PowerPoint export completed. Its slide image showed the scenario slicer but the gauge area was blank. Repeat after certification and inspect the full presentation. The exported file is local to Downloads.
-- [ ] Test Edge, keyboard tooltip activation and dismissal, segment hover tooltips and report-page tooltip context against the candidate. Edge was not available in the connected browser inventory. Keyboard activation attempts through the browser automation could not reach the gauge. Repeat PDF and PowerPoint export after certification.
-- [ ] Attribute live network traffic to the visual. During report loading, the browser observed Microsoft and host-related destinations, but the capture did not distinguish requests from the custom visual. The packaging audit previously found no external requests.
+- [x] Closed Loop in Service edit mode (in-app browser, Boundary). Hover and Enter both showed 8.5 Days, Off target and the range above 7 through 14 days. With the pointer outside, select the visual title, press Enter and Tab until the gauge outline appears. Enter opened the tooltip and Escape dismissed it, returning focus to the visual container.
+- [x] NPS Mix pointer sweep across the arcs showed Detractors 180 (30%), Passives 175 (29.2%) and Promoters 245 (40.8%). The summary showed 600 responses and NPS +10.83.
+- [x] Report-page filter context passed in Closed Loop. A temporary native Test Score card was blank on its own page and matched Boundary (8.5 by hover) and Eight (8 by keyboard) as a tooltip. Restored Auto, removed the temporary page and count bindings, and verified one page with Boundary at 8.5 Days. No report save.
+- [x] Monitored the active Closed Loop sandbox by matching the visual frame to its browser debugging session. No request starts or WebSocket creations were observed during pointer movement, keyboard tooltip activation and dismissal, and the change from Eight to Boundary. This covers that interaction window only.
+- [ ] Check startup and other modes with frame-specific network monitoring. The earlier report-load capture could not attribute host traffic to the visual.
+- [ ] Repeat in Edge, which was unavailable. Recheck pointer behaviour after slicer changes and rapid jumps between Mix arcs. Some automated moves showed a previous value or no tooltip. The continuous sweep passed. Also check resizing because the Mix gauge appeared clipped with a temporary viewport override and rendered fully again at the original size.
+- [ ] Repeat PDF and static PowerPoint exports after certification.
 - [ ] Record Desktop findings and resolve or document the compact-title issue. Confirm Partner Center approval and review [Microsoft’s certification requirements](https://learn.microsoft.com/en-us/power-bi/developer/visuals/power-bi-custom-visuals-certified#certification-requirements).
 - [x] Created and published lowercase `certification` at tested source commit `557cda966bfbc91d0bf4e6043465b9a6fd005d8b`. Keep the branch frozen and retain the exact submitted package and hash. If source changes before submission, rebuild and retest before updating the branch.
